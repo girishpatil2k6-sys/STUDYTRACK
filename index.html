@@ -1,0 +1,985 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDYTRACK | Student Workspace</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --blue: #315bea;
+  --navy: #172554;
+  --muted: #78849a;
+  --bg: #f5f7fc;
+  --line: #e9edf5;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--navy);
+  font-family: Inter, Arial, sans-serif;
+}
+
+button, input, select { font: inherit; }
+
+button { cursor: pointer; }
+
+.app {
+  min-height: 100vh;
+  display: flex;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 245px;
+  background: #fff;
+  border-right: 1px solid var(--line);
+  padding: 27px 18px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 800;
+  margin: 4px 8px 45px;
+  letter-spacing: -1px;
+}
+
+.logo-icon {
+  background: var(--blue);
+  color: white;
+  padding: 10px;
+  border-radius: 11px;
+}
+
+.nav-label {
+  color: #9aa5b7;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin: 20px 10px 12px;
+}
+
+.nav-link {
+  display: block;
+  padding: 13px 12px;
+  margin-bottom: 5px;
+  color: #68758c;
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nav-link:hover, .nav-link.active {
+  background: #edf2ff;
+  color: var(--blue);
+}
+
+.sidebar-bottom {
+  position: absolute;
+  bottom: 25px;
+  left: 20px;
+  right: 20px;
+  padding: 15px;
+  border-radius: 13px;
+  background: #f1f5ff;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* MAIN */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 30px 36px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.topbar small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.avatar {
+  background: #dce7ff;
+  color: var(--blue);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+}
+
+.welcome {
+  background: linear-gradient(115deg,#2448c8,#5479f4);
+  color: white;
+  padding: 32px;
+  border-radius: 19px;
+  margin-bottom: 25px;
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome h1 {
+  font-size: clamp(23px,4vw,32px);
+  margin: 0 0 10px;
+  letter-spacing: -1px;
+}
+
+.welcome p {
+  color: #e1e8ff;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.welcome-tag {
+  display: inline-block;
+  border: 1px solid #a9bdff;
+  padding: 7px 11px;
+  border-radius: 30px;
+  font-size: 10px;
+  margin-top: 8px;
+}
+
+/* STATS */
+
+.section-title {
+  font-size: 17px;
+  font-weight: 800;
+  margin: 30px 0 16px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px;
+}
+
+.stat {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.stat-icon {
+  font-size: 22px;
+}
+
+.stat h2 {
+  font-size: 28px;
+  margin: 17px 0 5px;
+}
+
+.stat p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 0;
+}
+
+/* PROGRESS */
+
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 23px;
+  margin-top: 22px;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.panel-heading h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.pill {
+  background: #edf2ff;
+  color: var(--blue);
+  padding: 7px 11px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.track {
+  background: #edf0f7;
+  height: 9px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.fill {
+  background: linear-gradient(90deg,#315bea,#7596ff);
+  height: 100%;
+  border-radius: 20px;
+  transition: width .3s;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin: 10px 0 17px;
+  color: var(--muted);
+}
+
+/* SUBJECT GRID */
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 17px;
+}
+
+.subject-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.subject-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.subject-icon {
+  background: #edf2ff;
+  border-radius: 11px;
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+}
+
+.subject-top h3 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.subject-top p {
+  color: var(--muted);
+  font-size: 10px;
+  margin: 5px 0 0;
+}
+
+.chapter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-top: 1px solid #f0f2f7;
+  font-size: 12px;
+  color: #536078;
+}
+
+.chapter input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--blue);
+}
+
+/* FORMS */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  min-width: 0;
+}
+
+.field.full {
+  grid-column: 1/-1;
+}
+
+.field label {
+  font-size: 11px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 7px;
+  color: #536078;
+}
+
+.field input, .field select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dfe4ef;
+  border-radius: 9px;
+  background: white;
+  outline: none;
+  font-size: 12px;
+  color: var(--navy);
+}
+
+.field input:focus, .field select:focus {
+  border-color: var(--blue);
+}
+
+.primary-btn {
+  background: var(--blue);
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 13px 18px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.primary-btn:hover { background: #2445bf; }
+
+.result {
+  border: 1px solid var(--line);
+  padding: 15px;
+  border-radius: 11px;
+  margin-top: 11px;
+}
+
+.result strong { font-size: 13px; }
+
+.result p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.result-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.delete-btn {
+  color: #dc4654;
+  background: #fff0f1;
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 10px;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 12px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 10px;
+  color: #929bad;
+  font-size: 11px;
+}
+
+@media(max-width:800px) {
+  .sidebar {
+    width: 190px;
+  }
+  .main {
+    padding: 23px 18px;
+  }
+}
+
+@media(max-width:600px) {
+  .app { display: block; }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    width: 100%;
+    padding: 13px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .logo {
+    margin: 3px 5px 14px;
+  }
+
+  .nav-label, .sidebar-bottom { display: none; }
+
+  .nav-menu {
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+  }
+
+  .nav-link {
+    white-space: nowrap;
+    padding: 10px;
+    margin: 0;
+    font-size: 11px;
+  }
+
+  .main { padding: 18px 13px; }
+
+  .stats { grid-template-columns: 1fr 1fr; }
+
+  .subject-grid { grid-template-columns: 1fr; }
+
+  .welcome { padding: 24px; }
+
+  .topbar { margin-bottom: 18px; }
+
+  .form-grid { grid-template-columns: 1fr; }
+
+  .field.full { grid-column: auto; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo">
+    <span class="logo-icon">S</span>
+    STUDYTRACK
+  </div>
+
+  <div class="nav-label">WORKSPACE</div>
+
+  <nav class="nav-menu">
+    <a class="nav-link active" href="#dashboard">⌂ Dashboard</a>
+    <a class="nav-link" href="#subjects">▦ My Subjects</a>
+    <a class="nav-link" href="#addchapter">＋ Chapters</a>
+    <a class="nav-link" href="#tests">▤ Test Tracker</a>
+  </nav>
+
+  <div class="nav-label">ABOUT</div>
+  <a class="nav-link" href="#about">ⓘ About StudyTrack</a>
+
+  <div class="sidebar-bottom">
+    <strong>Keep going! 🚀</strong><br>
+    Every chapter completed is progress towards your goals.
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <div class="topbar">
+    <div>
+      <small>STUDENT WORKSPACE / DASHBOARD</small>
+    </div>
+    <div class="profile">
+      <span class="avatar">S</span>
+      Student
+    </div>
+  </div>
+
+  <!-- WELCOME -->
+  <section class="welcome" id="dashboard">
+    <div class="welcome-tag">YOUR PERSONAL LEARNING SPACE</div>
+    <h1>Welcome back, Student! 👋</h1>
+    <p>Organise your studies, track your chapters<br>
+    and monitor your academic progress.</p>
+  </section>
+
+  <!-- STATS -->
+  <div class="section-title">Your Overview</div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-icon">📚</div>
+      <h2 id="totalChapters">0</h2>
+      <p>Total chapters</p>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">✅</div>
+      <h2 id="doneChapters">0</h2>
+      <p>Completed chapters</p>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">📊</div>
+      <h2 id="overall">0%</h2>
+      <p>Overall progress</p>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <section class="panel">
+    <div class="panel-heading">
+      <h2>Overall Learning Progress</h2>
+      <span class="pill" id="progressPill">0%</span>
+    </div>
+
+    <div class="track">
+      <div class="fill" id="overallBar"></div>
+    </div>
+
+    <div class="progress-label">
+      <span id="completedText">0 chapters completed</span>
+      <span id="remainingText">0 remaining</span>
+    </div>
+  </section>
+
+  <!-- SUBJECTS -->
+  <div class="section-title" id="subjects">My Subjects</div>
+
+  <div class="subject-grid" id="subjectGrid"></div>
+
+  <!-- CUSTOM CHAPTER -->
+  <section class="panel" id="addchapter">
+    <div class="panel-heading">
+      <h2>＋ Add a Custom Chapter</h2>
+      <span class="pill">PERSONALISE</span>
+    </div>
+
+    <div class="form-grid">
+      <div class="field full">
+        <label>SELECT SUBJECT</label>
+        <select id="chapterSubject"></select>
+      </div>
+
+      <div class="field full">
+        <label>CHAPTER NAME</label>
+        <input id="chapterName"
+          placeholder="e.g. Triangles">
+      </div>
+
+      <div class="field full">
+        <button class="primary-btn" onclick="addChapter()">
+          + Add Chapter
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEST TRACKER -->
+  <section class="panel" id="tests">
+    <div class="panel-heading">
+      <h2>📊 Test Performance</h2>
+      <span class="pill">MARKS TRACKER</span>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="field full">
+        <label>TEST NAME</label>
+        <input id="testName" placeholder="e.g. Mathematics Test 1">
+      </div>
+
+      <div class="field full">
+        <label>SUBJECT</label>
+        <select id="testSubject"></select>
+      </div>
+
+      <div class="field">
+        <label>MARKS OBTAINED</label>
+        <input id="obtained" type="number" min="0"
+          placeholder="45">
+      </div>
+
+      <div class="field">
+        <label>MAXIMUM MARKS</label>
+        <input id="maximum" type="number" min="1"
+          placeholder="50">
+      </div>
+
+      <div class="field full">
+        <button class="primary-btn" onclick="addTest()">
+          + Save Test Result
+        </button>
+      </div>
+    </div>
+
+    <div class="section-title">Your Test History</div>
+
+    <div id="testResults">
+      <p class="empty">No test results recorded yet.</p>
+    </div>
+
+    <div class="result">
+      <strong>Average Test Percentage</strong>
+      <h2 id="average">0%</h2>
+      <p>Average of your recorded test percentages.</p>
+    </div>
+  </section>
+
+  <footer id="about">
+    <strong>STUDYTRACK</strong><br>
+    Your learning. Your progress. Your success.<br>
+    © 2026 STUDYTRACK
+  </footer>
+
+</main>
+</div>
+
+<script>
+
+// DATA AND STORAGE
+
+const defaultSubjects = [
+  {name:"Mathematics",icon:"📐",
+   chapters:["Real Numbers","Polynomials","Statistics"]},
+
+  {name:"Science",icon:"🔬",
+   chapters:["Chemical Reactions","Life Processes","Light"]},
+
+  {name:"Social Science",icon:"🌍",
+   chapters:["Nationalism in India","Print Culture","Forest and Wildlife"]},
+
+  {name:"English",icon:"📖",
+   chapters:["Reading","Writing","Literature"]},
+
+  {name:"Kannada",icon:"✍️",
+   chapters:["Prose","Poetry","Grammar"]},
+
+  {name:"Information Technology",icon:"💻",
+   chapters:["Digital Documentation","DBMS","Spreadsheets"]}
+];
+
+function loadData() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem("studyTrackV05")
+    );
+
+    if (saved &&
+        Array.isArray(saved.subjects) &&
+        Array.isArray(saved.tests)) {
+      return saved;
+    }
+  } catch(e) {}
+
+  return {
+    subjects: defaultSubjects.map(s => ({
+      name:s.name,
+      icon:s.icon,
+      chapters:s.chapters.map(name => ({
+        name:name,
+        done:false
+      }))
+    })),
+    tests:[]
+  };
+}
+
+let data = loadData();
+
+function saveData() {
+  localStorage.setItem(
+    "studyTrackV05",
+    JSON.stringify(data)
+  );
+}
+
+// SUBJECT RENDERING
+
+function renderSubjects() {
+  const grid = document.getElementById("subjectGrid");
+  const chapterSelect =
+    document.getElementById("chapterSubject");
+  const testSelect =
+    document.getElementById("testSubject");
+
+  grid.innerHTML = "";
+  chapterSelect.innerHTML = "";
+  testSelect.innerHTML = "";
+
+  data.subjects.forEach((subject,index) => {
+
+    let option = document.createElement("option");
+    option.value = index;
+    option.textContent = subject.name;
+    chapterSelect.appendChild(option);
+
+    let testOption = document.createElement("option");
+    testOption.value = subject.name;
+    testOption.textContent = subject.name;
+    testSelect.appendChild(testOption);
+
+    const done = subject.chapters.filter(c => c.done).length;
+    const total = subject.chapters.length;
+    const percentage = total
+      ? Math.round(done/total*100) : 0;
+
+    const card = document.createElement("div");
+    card.className = "subject-card";
+
+    const heading = document.createElement("div");
+    heading.className = "subject-top";
+
+    const icon = document.createElement("div");
+    icon.className = "subject-icon";
+    icon.textContent = subject.icon;
+
+    const details = document.createElement("div");
+
+    const title = document.createElement("h3");
+    title.textContent = subject.name;
+
+    const subtitle = document.createElement("p");
+    subtitle.textContent = done + " of " + total + " completed";
+
+    details.appendChild(title);
+    details.appendChild(subtitle);
+    heading.appendChild(icon);
+    heading.appendChild(details);
+
+    card.appendChild(heading);
+
+    const track = document.createElement("div");
+    track.className = "track";
+
+    const fill = document.createElement("div");
+    fill.className = "fill";
+    fill.style.width = percentage + "%";
+
+    track.appendChild(fill);
+    card.appendChild(track);
+
+    subject.chapters.forEach((chapter,chapterIndex) => {
+      const label = document.createElement("label");
+      label.className = "chapter";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = chapter.done;
+
+      checkbox.addEventListener("change", () => {
+        data.subjects[index].chapters[chapterIndex].done =
+          checkbox.checked;
+        saveData();
+        renderSubjects();
+      });
+
+      const name = document.createElement("span");
+      name.textContent = chapter.name;
+
+      label.appendChild(checkbox);
+      label.appendChild(name);
+      card.appendChild(label);
+    });
+
+    grid.appendChild(card);
+  });
+
+  updateDashboard();
+}
+
+// DASHBOARD CALCULATIONS
+
+function updateDashboard() {
+  let total = 0;
+  let done = 0;
+
+  data.subjects.forEach(subject => {
+    subject.chapters.forEach(chapter => {
+      total++;
+      if(chapter.done) done++;
+    });
+  });
+
+  const percentage = total
+    ? Math.round(done/total*100) : 0;
+
+  document.getElementById("totalChapters").textContent = total;
+  document.getElementById("doneChapters").textContent = done;
+  document.getElementById("overall").textContent = percentage + "%";
+
+  document.getElementById("overallBar").style.width =
+    percentage + "%";
+
+  document.getElementById("progressPill").textContent =
+    percentage + "%";
+
+  document.getElementById("completedText").textContent =
+    done + " chapters completed";
+
+  document.getElementById("remainingText").textContent =
+    (total-done) + " remaining";
+}
+
+// ADD CUSTOM CHAPTER
+
+function addChapter() {
+  const index = Number(
+    document.getElementById("chapterSubject").value
+  );
+
+  const input = document.getElementById("chapterName");
+  const name = input.value.trim();
+
+  if(!name) {
+    alert("Please enter a chapter name.");
+    return;
+  }
+
+  const subject = data.subjects[index];
+
+  if(subject.chapters.some(c =>
+    c.name.toLowerCase() === name.toLowerCase())) {
+    alert("This chapter already exists.");
+    return;
+  }
+
+  subject.chapters.push({
+    name:name,
+    done:false
+  });
+
+  input.value = "";
+
+  saveData();
+  renderSubjects();
+}
+
+// TEST TRACKER
+
+function addTest() {
+  const name = document.getElementById("testName").value.trim();
+  const subject = document.getElementById("testSubject").value;
+
+  const marksInput = document.getElementById("obtained").value;
+  const totalInput = document.getElementById("maximum").value;
+
+  const marks = Number(marksInput);
+  const total = Number(totalInput);
+
+  if(!name || marksInput === "" || totalInput === "" ||
+     !Number.isFinite(marks) || !Number.isFinite(total) ||
+     total <= 0 || marks < 0 || marks > total) {
+    alert("Please enter valid test details.");
+    return;
+  }
+
+  const percentage = Math.round(marks/total*100);
+
+  data.tests.push({
+    name:name,
+    subject:subject,
+    marks:marks,
+    total:total,
+    percentage:percentage
+  });
+
+  document.getElementById("testName").value = "";
+  document.getElementById("obtained").value = "";
+  document.getElementById("maximum").value = "";
+
+  saveData();
+  renderTests();
+}
+
+function deleteTest(index) {
+  data.tests.splice(index,1);
+  saveData();
+  renderTests();
+}
+
+function renderTests() {
+  const container = document.getElementById("testResults");
+  container.innerHTML = "";
+
+  let sum = 0;
+
+  if(data.tests.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "No test results recorded yet.";
+    container.appendChild(empty);
+  }
+
+  data.tests.forEach((test,index) => {
+    sum += test.percentage;
+
+    const result = document.createElement("div");
+    result.className = "result";
+
+    const row = document.createElement("div");
+    row.className = "result-actions";
+
+    const details = document.createElement("strong");
+    details.textContent = test.name;
+
+    const percentage = document.createElement("span");
+    percentage.className = "pill";
+    percentage.textContent = test.percentage + "%";
+
+    row.appendChild(details);
+    row.appendChild(percentage);
+
+    const info = document.createElement("p");
+    info.textContent =
+      test.subject + " • " +
+      test.marks + "/" + test.total + " marks";
+
+    const remove = document.createElement("button");
+    remove.className = "delete-btn";
+    remove.textContent = "Delete";
+    remove.addEventListener("click",() => deleteTest(index));
+
+    const actions = document.createElement("div");
+    actions.className = "result-actions";
+    actions.appendChild(remove);
+
+    result.appendChild(row);
+    result.appendChild(info);
+    result.appendChild(actions);
+
+    container.appendChild(result);
+  });
+
+  const average = data.tests.length
+    ? Math.round(sum/data.tests.length) : 0;
+
+  document.getElementById("average").textContent =
+    average + "%";
+}
+
+// INITIALISE
+
+renderSubjects();
+renderTests();
+
+</script>
+</body>
+</html>
