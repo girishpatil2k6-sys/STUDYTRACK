@@ -1,427 +1,478 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STUDYTRACK | Student Workspace</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-:root{--blue:#315bea;--navy:#172554;--muted:#78849a;--bg:#f5f7fc;--line:#e9edf5;--white:#fff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--navy);font-family:Inter,Arial,sans-serif}
-button,input,select{font:inherit}button{cursor:pointer}
-.app{min-height:100vh;display:flex}
-.sidebar{width:245px;background:#fff;border-right:1px solid var(--line);padding:27px 18px;flex-shrink:0;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
-.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;margin:4px 8px 35px;letter-spacing:-1px}
-.logo-icon{background:var(--blue);color:white;padding:10px;border-radius:11px}
-.nav-label{color:#9aa5b7;font-size:10px;font-weight:800;letter-spacing:1.5px;margin:17px 10px 10px}
-.nav-link{display:block;padding:11px 12px;margin-bottom:4px;color:#68758c;text-decoration:none;border-radius:10px;font-size:12px;font-weight:600;transition:.2s}
-.nav-link:hover,.nav-link.active{background:#edf2ff;color:var(--blue)}
-.sidebar-bottom{margin-top:auto;padding:15px;border-radius:13px;background:#f1f5ff;font-size:12px;line-height:1.7}
-.main{flex:1;min-width:0;padding:30px 36px;max-width:1500px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:12px}
-.topbar small{color:var(--muted);font-size:12px}
-.profile{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
-.avatar{background:#dce7ff;color:var(--blue);border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
-.edit-name-btn{background:#edf2ff;color:var(--blue);border:0;border-radius:7px;padding:7px 9px;font-size:10px;font-weight:700}
-.page{display:none;animation:pageIn .25s ease}
-.page.active-page{display:block}
-@keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.page-heading{margin-bottom:23px}
-.page-heading h1{font-size:27px;letter-spacing:-1px;margin:0 0 8px}
-.page-heading p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
-.welcome{background:linear-gradient(115deg,#2448c8,#5479f4);color:white;padding:32px;border-radius:19px;margin-bottom:25px}
-.welcome h1{font-size:clamp(23px,4vw,32px);margin:0 0 10px;letter-spacing:-1px}
-.welcome p{color:#e1e8ff;font-size:13px;line-height:1.7}
-.welcome-tag{display:inline-block;border:1px solid #a9bdff;padding:7px 11px;border-radius:30px;font-size:10px;margin-top:8px}
-.section-title{font-size:17px;font-weight:800;margin:25px 0 16px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:20px}
-.stat-icon{font-size:22px}.stat h2{font-size:28px;margin:17px 0 5px}
-.stat p{color:var(--muted);font-size:12px;margin:0}
-.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:25px;margin-top:22px}
-.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
-.panel-heading h2{font-size:18px;margin:0}
-.pill{background:#edf2ff;color:var(--blue);padding:7px 11px;border-radius:30px;font-size:11px;font-weight:700;white-space:nowrap}
-.track{background:#edf0f7;height:10px;border-radius:20px;overflow:hidden}
-.fill{background:linear-gradient(90deg,#315bea,#7596ff);height:100%;border-radius:20px;transition:width .3s}
-.progress-label{display:flex;justify-content:space-between;font-size:12px;margin:10px 0 17px;color:var(--muted)}
-.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
-.subject-card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px}
-.subject-top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.subject-icon{background:#edf2ff;border-radius:11px;width:43px;height:43px;display:grid;place-items:center;font-size:21px}
-.subject-top h3{font-size:15px;margin:0}.subject-top p{color:var(--muted);font-size:12px;margin:5px 0 0}
-.chapter{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #f0f2f7;font-size:13px;color:#536078}
-.chapter input{width:18px;height:18px;accent-color:var(--blue)}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field{min-width:0}.field.full{grid-column:1/-1}
-.field label{font-size:12px;font-weight:700;display:block;margin-bottom:8px;color:#536078}
-.field input,.field select{width:100%;padding:13px;border:1px solid #dfe4ef;border-radius:9px;background:white;outline:none;font-size:13px;color:var(--navy)}
-.field input:focus,.field select:focus{border-color:var(--blue)}
-.primary-btn{background:var(--blue);color:white;border:0;border-radius:9px;padding:13px 18px;font-size:13px;font-weight:700}
-.primary-btn:hover{background:#2445bf}
-.secondary-btn{background:#edf2ff;color:var(--blue);border:0;border-radius:9px;padding:11px 14px;font-size:12px;font-weight:700}
-.result{border:1px solid var(--line);padding:17px;border-radius:11px;margin-top:12px}
-.result strong{font-size:14px}.result p{font-size:13px;color:var(--muted);line-height:1.7;margin:8px 0}
-.result-actions{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.delete-btn{color:#dc4654;background:#fff0f1;border:0;border-radius:7px;padding:8px 11px;font-size:11px;font-weight:700}
-.empty{color:var(--muted);font-size:13px;padding:12px 0}
-.planner-intro{color:var(--muted);font-size:13px;line-height:1.8;margin-top:-8px}
-.daily-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:17px 0}
-.daily-box{background:#f6f8ff;border:1px solid var(--line);padding:15px;border-radius:12px}
-.daily-box strong{font-size:23px;display:block;margin-bottom:5px}.daily-box span{font-size:12px;color:var(--muted)}
-.task-item{border:1px solid var(--line);border-radius:11px;padding:14px;margin-top:10px;display:flex;align-items:center;gap:12px}
-.task-item.completed{background:#f8fafc}.task-check{width:19px;height:19px;accent-color:var(--blue);flex-shrink:0}
-.task-info{flex:1;min-width:0}.task-title{font-size:13px;font-weight:700;overflow-wrap:anywhere}
-.completed .task-title{text-decoration:line-through;color:#8993a5}
-.task-meta{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.6}
-.task-status{font-size:11px;font-weight:700;padding:6px 8px;border-radius:20px;white-space:nowrap}
-.status-today{background:#edf2ff;color:var(--blue)}.status-overdue{background:#fff0f1;color:#dc4654}.status-done{background:#e9f8ef;color:#24834a}
-.task-delete{border:0;background:transparent;color:#dc4654;font-size:18px;padding:4px}
-.about-box{background:white;border:1px solid var(--line);border-radius:15px;padding:22px}
-.about-box h2{font-size:17px;margin:0 0 12px}.about-box p{font-size:13px;color:#68758c;line-height:1.9;margin:7px 0}
-.about-box strong{color:var(--navy)}
-footer{text-align:center;padding:25px 10px;color:#929bad;font-size:11px}
-.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.feature-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
-.feature-card h3{font-size:14px;margin:0 0 10px}
-.feature-card p{font-size:13px;color:var(--muted);line-height:1.7;margin:8px 0}
-.metric{font-size:28px;font-weight:800;margin:9px 0}
-.tree-subject{margin:15px 0;padding:17px;border:1px solid var(--line);border-radius:12px}
-.tree-subject h3{font-size:14px;margin:0 0 12px}
-.tree-nodes{display:flex;flex-wrap:wrap;gap:9px}
-.tree-node{padding:9px 12px;border-radius:9px;background:#f1f3f8;color:#68758c;font-size:12px}
-.tree-node.unlocked{background:#eaf8ef;color:#21834b}
-.tree-node.current{background:#edf2ff;color:#315bea;border:1px solid #b9c9ff}
-.notice{background:#fff8e8;border:1px solid #f5e5bb;color:#795b13;padding:14px;border-radius:10px;font-size:13px;line-height:1.7;margin-top:15px}
-.insight-row{padding:15px 0;border-top:1px solid #f0f2f7;font-size:13px;display:flex;justify-content:space-between;gap:12px;line-height:1.6}
-.insight-row strong{text-align:right}
-.manage-chapter{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid #f0f2f7}
-.manage-chapter span{font-size:13px;overflow-wrap:anywhere}
-.manage-subject-title{font-size:14px;font-weight:800;margin:20px 0 8px}
-.intel-intro{font-size:14px;line-height:1.8;color:var(--muted);margin:0 0 18px}
-.intel-section-title{font-size:20px;font-weight:800;margin:8px 0 17px}
-.intel-card{background:#f8faff;border:1px solid var(--line);border-radius:13px;padding:19px}
-.intel-card h3{font-size:15px;margin:0 0 10px}
-.intel-card .metric{font-size:30px}
-.intel-card p{font-size:13px;line-height:1.8;color:var(--muted);margin:7px 0 0}
-.sim-result{background:#f5f8ff;border:1px solid #dce5ff;border-radius:13px;padding:20px;margin-top:18px}
-.sim-result h3{font-size:17px;margin:0 0 9px}
-.sim-result p{font-size:14px;line-height:1.8;color:#536078;margin:8px 0}
-@media(max-width:800px){.sidebar{width:190px}.main{padding:23px 18px}}
-@media(max-width:600px){
-.app{display:block}.sidebar{position:static;height:auto;width:100%;padding:13px;border-right:0;border-bottom:1px solid var(--line)}
-.logo{margin:3px 5px 14px}.nav-label,.sidebar-bottom{display:none}
-.nav-menu{display:flex;overflow-x:auto;gap:5px}
-.nav-link{white-space:nowrap;padding:10px;margin:0;font-size:11px}
-.main{padding:18px 13px}.stats{grid-template-columns:1fr 1fr}
-.subject-grid,.feature-grid{grid-template-columns:1fr}
-.welcome{padding:24px}.topbar{margin-bottom:18px}
-.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
-.profile{gap:6px}.edit-name-btn{padding:7px}
-.daily-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.daily-box{padding:11px 8px}.daily-box strong{font-size:18px}
-.task-item{padding:11px 9px;gap:8px}.task-status{font-size:9px;padding:5px 6px}
-.page-heading h1{font-size:23px}
-.panel{padding:18px}
-.insight-row{font-size:12px}
-.intel-section-title{font-size:18px}
+/* ==========================================
+   STUDYTRACK V1.5 – COLOURFUL DESIGN UPGRADE
+   ========================================== */
+
+/* BRIGHTER BACKGROUND */
+:root {
+  --blue: #4169f5;
+  --navy: #172554;
+  --muted: #687994;
+  --bg: #f0f4ff;
+  --line: #e3eaff;
+  --white: #ffffff;
 }
-</style>
-</head>
-<body>
-<div class="app">
-<aside class="sidebar">
-<div class="logo"><span class="logo-icon">S</span> STUDYTRACK</div>
-<div class="nav-label">WORKSPACE</div>
-<nav class="nav-menu">
-<a class="nav-link active" href="#dashboard" data-page="dashboard">⌂ Dashboard</a>
-<a class="nav-link" href="#planner" data-page="planner">📅 Study Planner</a>
-<a class="nav-link" href="#subjects" data-page="subjects">▦ My Subjects</a>
-<a class="nav-link" href="#addchapter" data-page="addchapter">＋ Custom Chapters</a>
-<a class="nav-link" href="#tests" data-page="tests">▤ Test Tracker</a>
-<a class="nav-link" href="#intelligence" data-page="intelligence">🧬 Study Intelligence</a>
-</nav>
-<div class="nav-label">ABOUT</div>
-<a class="nav-link" href="#about" data-page="about">ⓘ About StudyTrack</a>
-<div class="sidebar-bottom"><strong>Keep going! 🚀</strong><br>Every chapter completed is progress towards your goals.</div>
-</aside>
 
-<main class="main">
-<div class="topbar">
-<small id="breadcrumb">STUDENT WORKSPACE / DASHBOARD</small>
-<div class="profile">
-<span class="avatar" id="avatar">S</span>
-<span id="profileName">Student</span>
-<button class="edit-name-btn" onclick="changeName()">Edit Name</button>
-</div>
-</div>
+body {
+  background: linear-gradient(135deg, #f1f5ff, #fdf2ff, #effbff);
+}
 
-<section class="page active-page" id="page-dashboard">
-<div class="welcome">
-<div class="welcome-tag">YOUR PERSONAL LEARNING SPACE</div>
-<h1 id="welcomeHeading">Welcome back, Student! 👋</h1>
-<p>Organise your studies, track your chapters<br>and monitor your academic progress.</p>
-</div>
-<div class="section-title">Your Overview</div>
-<div class="stats">
-<div class="stat"><div class="stat-icon">📚</div><h2 id="totalChapters">0</h2><p>Total chapters</p></div>
-<div class="stat"><div class="stat-icon">✅</div><h2 id="doneChapters">0</h2><p>Completed chapters</p></div>
-<div class="stat"><div class="stat-icon">📊</div><h2 id="overall">0%</h2><p>Overall progress</p></div>
-</div>
-<section class="panel">
-<div class="panel-heading"><h2>Overall Learning Progress</h2><span class="pill" id="progressPill">0%</span></div>
-<div class="track"><div class="fill" id="overallBar" style="width:0%"></div></div>
-<div class="progress-label"><span id="completedText">0 chapters completed</span><span id="remainingText">0 remaining</span></div>
-</section>
-<section class="panel">
-<div class="panel-heading"><h2>🧬 Your Study Snapshot</h2><span class="pill">LIVE INSIGHTS</span></div>
-<div class="feature-grid" id="dashboardInsights"></div>
-<button class="secondary-btn" style="margin-top:15px" onclick="showPage('intelligence')">Explore Study Intelligence →</button>
-</section>
-</section>
+/* SIDEBAR */
+.sidebar {
+  background: linear-gradient(180deg, #ffffff, #f0f4ff);
+  border-right: 1px solid #dce5ff;
+}
 
-<section class="page" id="page-planner">
-<div class="page-heading"><h1>📅 Study Planner</h1><p>Organise your daily study tasks and track your completion.</p></div>
-<section class="panel">
-<div class="panel-heading"><h2>Daily Study Planner</h2><span class="pill">V1.4</span></div>
-<p class="planner-intro">Plan your study sessions, set deadlines and keep track of what you complete.</p>
-<div class="daily-summary">
-<div class="daily-box"><strong id="todayTotal">0</strong><span>Today's tasks</span></div>
-<div class="daily-box"><strong id="todayDone">0</strong><span>Completed today</span></div>
-<div class="daily-box"><strong id="todayPercent">0%</strong><span>Daily progress</span></div>
-</div>
-<div class="track"><div class="fill" id="dailyBar" style="width:0%"></div></div>
-<div class="section-title">＋ Add a Study Task</div>
-<div class="form-grid">
-<div class="field full"><label>TASK NAME</label><input id="taskName" maxlength="100" placeholder="e.g. Complete Maths exercise 3.2"></div>
-<div class="field"><label>SUBJECT</label><select id="taskSubject"></select></div>
-<div class="field"><label>DUE DATE</label><input type="date" id="taskDate"></div>
-<div class="field full"><button class="primary-btn" id="addTaskBtn">＋ Add Study Task</button></div>
-</div>
-<div class="section-title">Your Tasks</div><div id="taskList"><p class="empty">No study tasks yet.</p></div>
-<div class="section-title">Completed Task History</div><div id="taskHistory"><p class="empty">Your completed tasks will appear here.</p></div>
-<div class="section-title">🛟 Smart Rescue Planner</div>
-<p class="planner-intro">Move overdue unfinished tasks forward into a fresh schedule. Your completed and future tasks are left unchanged.</p>
-<button class="secondary-btn" id="rescueBtn">Create my rescue schedule</button>
-<div id="rescueMessage" class="empty"></div>
-</section>
-</section>
+.logo-icon {
+  background: linear-gradient(135deg, #4169f5, #8b5cf6);
+  box-shadow: 0 5px 15px #4169f544;
+}
 
-<section class="page" id="page-subjects">
-<div class="page-heading"><h1>▦ My Subjects</h1><p>View your subjects, track chapter completion and monitor individual progress.</p></div>
-<div class="subject-grid" id="subjectGrid"></div>
-</section>
+.nav-link {
+  transition: .25s ease;
+}
 
-<section class="page" id="page-addchapter">
-<div class="page-heading"><h1>＋ Custom Chapters</h1><p>Add chapters that match your syllabus or remove chapters that you do not study.</p></div>
-<section class="panel">
-<div class="panel-heading"><h2>Add Your Custom Chapters</h2><span class="pill">PERSONALISE</span></div>
-<div class="form-grid">
-<div class="field full"><label>SELECT SUBJECT</label><select id="chapterSubject"></select></div>
-<div class="field full"><label>YOUR CUSTOM CHAPTER NAME</label><input id="chapterName" maxlength="100" placeholder="e.g. Triangles"></div>
-<div class="field full"><button class="primary-btn" id="addChapterBtn">＋ Add Your Custom Chapter</button></div>
-</div>
-</section>
-<section class="panel">
-<div class="panel-heading"><h2>🗑️ Manage Existing Chapters</h2><span class="pill">EDIT YOUR SYLLABUS</span></div>
-<p class="planner-intro">Remove any chapter that is not part of your syllabus. Deleting a chapter also removes it from your progress totals. This cannot be undone.</p>
-<div id="manageChapters"><p class="empty">Your chapters will appear here.</p></div>
-</section>
-</section>
+.nav-link:hover {
+  background: linear-gradient(90deg, #e5edff, #f0eaff);
+  transform: translateX(3px);
+}
 
-<section class="page" id="page-tests">
-<div class="page-heading"><h1>📊 Test Tracker</h1><p>Record your test marks and monitor your academic performance.</p></div>
-<section class="panel">
-<div class="panel-heading"><h2>Test Performance</h2><span class="pill">MARKS TRACKER</span></div>
-<div class="form-grid">
-<div class="field full"><label>TEST NAME</label><input id="testName" placeholder="e.g. Mathematics Test 1"></div>
-<div class="field full"><label>SUBJECT</label><select id="testSubject"></select></div>
-<div class="field"><label>MARKS OBTAINED</label><input id="obtained" type="number" min="0" placeholder="45"></div>
-<div class="field"><label>MAXIMUM MARKS</label><input id="maximum" type="number" min="1" placeholder="50"></div>
-<div class="field full"><button class="primary-btn" id="addTestBtn">+ Save Test Result</button></div>
-</div>
-<div class="section-title">Your Test History</div><div id="testResults"><p class="empty">No test results recorded yet.</p></div>
-<div class="result"><strong>Average Test Percentage</strong><h2 id="average">0%</h2><p>Average of your recorded test percentages.</p></div>
-</section>
-</section>
+.nav-link.active {
+  background: linear-gradient(100deg, #4169f5, #7864ed);
+  color: white;
+  box-shadow: 0 5px 14px #4169f533;
+}
 
-<section class="page" id="page-intelligence">
-<div class="page-heading"><h1>🧠 Study Intelligence</h1><p>Your personal learning dashboard, organised to make your progress easier to understand.</p></div>
+.sidebar-bottom {
+  background: linear-gradient(135deg, #e5edff, #f0e8ff);
+  color: #4255a0;
+}
 
-<section class="panel">
-<div class="panel-heading"><h2>🧬 Your Study DNA</h2><span class="pill">YOUR LEARNING PROFILE</span></div>
-<p class="intel-intro">A simple overview of the information you have entered into STUDYTRACK. These indicators describe your records, not your intelligence or ability.</p>
-<div class="feature-grid" id="dnaCards"></div>
-<div class="intel-section-title" style="margin-top:27px">Your subjects at a glance</div>
-<div id="dnaSubjects"></div>
-<div class="intel-section-title" style="margin-top:27px">🎯 Recommended focus areas</div>
-<p class="intel-intro">These suggestions help you decide what to work on next.</p>
-<div id="focusAreas"></div>
-</section>
+/* PAGE HEADINGS */
+.page-heading h1 {
+  background: linear-gradient(90deg, #315bea, #8b5cf6, #ec4899);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
 
-<section class="panel">
-<div class="panel-heading"><h2>🌳 Knowledge Tree</h2><span class="pill">CHAPTER JOURNEY</span></div>
-<p class="intel-intro">Green chapters are marked complete. Blue highlights the next unfinished chapter in each subject.</p>
-<div id="knowledgeTree"></div>
-</section>
+/* DASHBOARD WELCOME */
+.welcome {
+  background: linear-gradient(120deg, #315bea, #6958ed, #a855f7);
+  box-shadow: 0 12px 30px #6259e533;
+  position: relative;
+  overflow: hidden;
+}
 
-<section class="panel">
-<div class="panel-heading"><h2>🎯 Exam Readiness Indicator</h2><span class="pill">PLANNING TOOL</span></div>
-<p class="intel-intro">A combined indicator based on the study information you have recorded.</p>
-<div class="metric" id="readinessScore">0%</div>
-<div class="track"><div class="fill" id="readinessBar" style="width:0%"></div></div>
-<p id="readinessText" class="intel-intro" style="margin-top:14px"></p>
-<div class="feature-grid" id="readinessBreakdown"></div>
-<div class="notice">This is only a planning indicator. It is not an official exam prediction, a guarantee of marks, or a measure of intelligence.</div>
-</section>
+.welcome::after {
+  content: "✦";
+  position: absolute;
+  right: 35px;
+  top: 10px;
+  font-size: 100px;
+  color: #ffffff22;
+}
 
-<section class="panel">
-<div class="panel-heading"><h2>🔮 Future Self Simulator</h2><span class="pill">SCENARIO PLANNER</span></div>
-<p class="intel-intro">Choose how many chapters you aim to complete each week. STUDYTRACK will estimate how long your remaining chapter list could take.</p>
-<div class="form-grid">
-<div class="field"><label>CHAPTERS PER WEEK</label><input id="paceInput" type="number" min="1" max="50" step="1" value="5"></div>
-<div class="field"><label>RUN YOUR SCENARIO</label><button type="button" class="primary-btn" id="simulateBtn" style="width:100%">Calculate Scenario</button></div>
-</div>
-<div id="simulationResult" class="sim-result" aria-live="polite">
-<h3>Your scenario will appear here</h3>
-<p>Enter your weekly chapter target and press Calculate Scenario.</p>
-</div>
-</section>
-</section>
+/* STATISTIC CARDS */
+.stat {
+  border: none;
+  transition: .25s ease;
+  box-shadow: 0 5px 18px #263b7210;
+}
 
-<section class="page" id="page-about">
-<div class="page-heading"><h1>ⓘ About STUDYTRACK</h1><p>Learn more about this student workspace.</p></div>
-<section class="about-box">
-<h2>About STUDYTRACK</h2>
-<p>STUDYTRACK is a student-focused learning and productivity application designed to help students organise their studies, track chapter completion and monitor academic progress.</p>
-<p>This application is currently under development. Features and content may be updated as the platform evolves.</p>
-<p><strong>Ownership & Copyright Notice:</strong> All original content, design and code in STUDYTRACK are the intellectual property of its owner, Krishna G. Patil. No part of this application may be copied, reproduced, redistributed or used without prior permission from the owner.</p>
-<p>© 2026 STUDYTRACK. All rights reserved.</p>
-<p><strong>Privacy note:</strong> Your current records are stored in this browser on this device. Clearing browser site data may erase them. This version has no account or cloud-sync system.</p>
-</section>
-</section>
-<footer><strong>STUDYTRACK</strong><br>Your learning. Your progress. Your success.</footer>
-</main>
-</div>
+.stat:hover,
+.subject-card:hover,
+.feature-card:hover,
+.intel-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px #263b7219;
+}
 
-<script>
-/* STUDENT NAME */
-function loadName(){try{return localStorage.getItem("studyTrackStudentName")||"Student"}catch(e){return"Student"}}
-function updateNameDisplay(){const name=loadName();document.getElementById("profileName").textContent=name;document.getElementById("welcomeHeading").textContent="Welcome back, "+name+"! 👋";document.getElementById("avatar").textContent=name.charAt(0).toUpperCase()||"S"}
-function changeName(){const n=prompt("Enter your name:",loadName());if(n===null)return;const v=n.trim();if(!v){alert("Please enter a valid name.");return}try{localStorage.setItem("studyTrackStudentName",v)}catch(e){alert("Your browser could not save the name.");return}updateNameDisplay();alert("Your name has been updated!")}
+.stat:nth-child(1) {
+  background: linear-gradient(135deg, #e5edff, #f4f7ff);
+  border-left: 5px solid #4169f5;
+}
 
-/* NAVIGATION */
-const pageNames={dashboard:"DASHBOARD",planner:"STUDY PLANNER",subjects:"MY SUBJECTS",addchapter:"CUSTOM CHAPTERS",tests:"TEST TRACKER",intelligence:"STUDY INTELLIGENCE",about:"ABOUT STUDYTRACK"};
-function showPage(name){const p=document.getElementById("page-"+name);if(!p)return;document.querySelectorAll(".page").forEach(x=>x.classList.remove("active-page"));p.classList.add("active-page");document.querySelectorAll(".nav-link").forEach(x=>x.classList.toggle("active",x.dataset.page===name));document.getElementById("breadcrumb").textContent="STUDENT WORKSPACE / "+pageNames[name];history.replaceState(null,"","#"+name);window.scrollTo({top:0,behavior:"smooth"});if(name==="intelligence")renderIntelligence();if(name==="addchapter")renderManageChapters()}
-document.querySelectorAll(".nav-link[data-page]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();showPage(a.dataset.page)}));
+.stat:nth-child(2) {
+  background: linear-gradient(135deg, #dcfce9, #f0fff5);
+  border-left: 5px solid #22c55e;
+}
 
-/* DEFAULT SUBJECTS */
-const defaultSubjects=[
-{name:"Mathematics",icon:"📐",chapters:["Real Numbers","Polynomials","Statistics"]},
-{name:"Science",icon:"🔬",chapters:["Chemical Reactions","Life Processes","Light"]},
-{name:"Social Science",icon:"🌍",chapters:["Nationalism in India","Print Culture","Forest and Wildlife"]},
-{name:"English",icon:"📖",chapters:["Reading","Writing","Literature"]},
-{name:"Kannada",icon:"✍️",chapters:["Prose","Poetry","Grammar"]},
-{name:"Information Technology",icon:"💻",chapters:["Digital Documentation","DBMS","Spreadsheets"]}
-];
+.stat:nth-child(3) {
+  background: linear-gradient(135deg, #f3e8ff, #fbf5ff);
+  border-left: 5px solid #a855f7;
+}
 
-/* ORIGINAL STORAGE KEYS PRESERVED */
-function loadData(){try{const s=JSON.parse(localStorage.getItem("studyTrackV05"));if(s&&Array.isArray(s.subjects)&&Array.isArray(s.tests))return s}catch(e){}return{subjects:defaultSubjects.map(s=>({name:s.name,icon:s.icon,chapters:s.chapters.map(name=>({name,done:false}))})),tests:[]}}
-let data=loadData();
-function saveData(){try{localStorage.setItem("studyTrackV05",JSON.stringify(data))}catch(e){alert("Unable to save data in this browser.")}}
-function loadTasks(){try{const s=JSON.parse(localStorage.getItem("studyTrackTasksV1"));if(Array.isArray(s))return s}catch(e){}return[]}
-let tasks=loadTasks();
-function saveTasks(){try{localStorage.setItem("studyTrackTasksV1",JSON.stringify(tasks))}catch(e){alert("Unable to save planner tasks in this browser.")}}
-function localDateString(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function formatDate(s){if(!s)return"No date";const p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}
+.stat:nth-child(1) h2 { color: #315bea; }
+.stat:nth-child(2) h2 { color: #16a34a; }
+.stat:nth-child(3) h2 { color: #9333ea; }
 
-/* SELECT MENUS */
-function renderSelects(){["chapterSubject","testSubject","taskSubject"].forEach(id=>{const el=document.getElementById(id),old=el.value;el.innerHTML="";data.subjects.forEach((s,i)=>{const o=document.createElement("option");o.value=id==="chapterSubject"?i:s.name;o.textContent=s.name;el.appendChild(o)});if([...el.options].some(o=>o.value===old))el.value=old;el.disabled=data.subjects.length===0})}
+/* GENERAL PANELS */
+.panel {
+  background: linear-gradient(145deg, #ffffff, #fbfcff);
+  border: 1px solid #e1e8ff;
+  box-shadow: 0 6px 22px #263b720b;
+}
 
-/* SUBJECTS */
-function renderSubjects(){const grid=document.getElementById("subjectGrid");grid.innerHTML="";if(!data.subjects.length){grid.textContent="No subjects available.";renderSelects();updateDashboard();return}
-data.subjects.forEach((s,i)=>{const done=s.chapters.filter(c=>c.done).length,total=s.chapters.length,pct=total?Math.round(done/total*100):0;const card=document.createElement("div");card.className="subject-card";const head=document.createElement("div");head.className="subject-top";const ic=document.createElement("div");ic.className="subject-icon";ic.textContent=s.icon;const details=document.createElement("div");const h=document.createElement("h3");h.textContent=s.name;const sub=document.createElement("p");sub.textContent=done+" of "+total+" completed";details.append(h,sub);head.append(ic,details);card.append(head);const track=document.createElement("div");track.className="track";const fill=document.createElement("div");fill.className="fill";fill.style.width=pct+"%";track.append(fill);card.append(track);s.chapters.forEach((c,j)=>{const label=document.createElement("label");label.className="chapter";const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!c.done;cb.addEventListener("change",()=>{data.subjects[i].chapters[j].done=cb.checked;saveData();renderSubjects()});const text=document.createElement("span");text.textContent=c.name;label.append(cb,text);card.append(label)});if(!s.chapters.length){const empty=document.createElement("p");empty.className="empty";empty.textContent="No chapters added yet.";card.append(empty)}grid.append(card)});
-renderSelects();updateDashboard();renderManageChapters()}
-function chapterStats(){let total=0,done=0;data.subjects.forEach(s=>s.chapters.forEach(c=>{total++;if(c.done)done++}));return{total,done,remaining:total-done,pct:total?Math.round(done/total*100):0}}
-function updateDashboard(){const x=chapterStats();document.getElementById("totalChapters").textContent=x.total;document.getElementById("doneChapters").textContent=x.done;document.getElementById("overall").textContent=x.pct+"%";document.getElementById("overallBar").style.width=x.pct+"%";document.getElementById("progressPill").textContent=x.pct+"%";document.getElementById("completedText").textContent=x.done+" chapters completed";document.getElementById("remainingText").textContent=x.remaining+" remaining";renderDashboardInsights()}
+.panel-heading h2 {
+  color: #263b78;
+}
 
-/* ADD CUSTOM CHAPTER */
-function addChapter(){const i=Number(document.getElementById("chapterSubject").value),input=document.getElementById("chapterName"),name=input.value.trim(),s=data.subjects[i];if(!name){alert("Please enter a chapter name.");return}if(!s){alert("Please select a subject.");return}if(s.chapters.some(c=>c.name.toLowerCase()===name.toLowerCase())){alert("This chapter already exists.");return}s.chapters.push({name,done:false});input.value="";saveData();renderSubjects();renderManageChapters();alert("Your custom chapter has been added successfully!")}
+.pill {
+  background: linear-gradient(100deg, #e4ecff, #f1e8ff);
+  color: #5749d5;
+}
 
-/* DELETE EXISTING CHAPTERS */
-function deleteChapter(subjectIndex,chapterIndex){const s=data.subjects[subjectIndex],c=s&&s.chapters[chapterIndex];if(!c)return;if(!confirm('Delete "'+c.name+'" from '+s.name+'? This will remove it from your progress totals.'))return;s.chapters.splice(chapterIndex,1);saveData();renderSubjects();renderManageChapters();if(document.getElementById("page-intelligence").classList.contains("active-page"))renderIntelligence()}
-function renderManageChapters(){const box=document.getElementById("manageChapters");if(!box)return;box.innerHTML="";if(!data.subjects.length){box.textContent="No subjects available.";return}data.subjects.forEach((s,i)=>{const title=document.createElement("div");title.className="manage-subject-title";title.textContent=s.icon+" "+s.name;box.append(title);if(!s.chapters.length){const empty=document.createElement("p");empty.className="empty";empty.textContent="No chapters in this subject.";box.append(empty)}s.chapters.forEach((c,j)=>{const row=document.createElement("div");row.className="manage-chapter";const name=document.createElement("span");name.textContent=(c.done?"✓ ":"")+c.name;const del=document.createElement("button");del.className="delete-btn";del.textContent="Delete";del.type="button";del.addEventListener("click",()=>deleteChapter(i,j));row.append(name,del);box.append(row)})})}
+/* PROGRESS BARS */
+.track {
+  background: #e7eaff;
+  height: 11px;
+}
 
-/* DAILY PLANNER */
-function addTask(){const name=document.getElementById("taskName").value.trim(),subject=document.getElementById("taskSubject").value,date=document.getElementById("taskDate").value;if(!name||!date||!subject){alert("Please complete the task name, subject and due date.");return}tasks.push({id:Date.now().toString()+"-"+Math.random().toString(36).slice(2,8),name,subject,date,done:false,completedAt:null});document.getElementById("taskName").value="";document.getElementById("taskDate").value=localDateString();saveTasks();renderTasks();renderDashboardInsights()}
-function toggleTask(id,checked){const t=tasks.find(x=>x.id===id);if(!t)return;t.done=checked;t.completedAt=checked?new Date().toISOString():null;saveTasks();renderTasks();renderDashboardInsights()}
-function deleteTask(id){if(!confirm("Delete this study task?"))return;tasks=tasks.filter(t=>t.id!==id);saveTasks();renderTasks();renderDashboardInsights()}
-function taskStatus(t){if(t.done)return{text:"Completed",className:"status-done"};const today=localDateString();if(t.date<today)return{text:"Overdue",className:"status-overdue"};if(t.date===today)return{text:"Due today",className:"status-today"};return{text:"Upcoming",className:"status-today"}}
-function createTaskElement(t){const item=document.createElement("div");item.className="task-item"+(t.done?" completed":"");const cb=document.createElement("input");cb.type="checkbox";cb.className="task-check";cb.checked=!!t.done;cb.setAttribute("aria-label","Mark task completed");cb.addEventListener("change",()=>toggleTask(t.id,cb.checked));const info=document.createElement("div");info.className="task-info";const title=document.createElement("div");title.className="task-title";title.textContent=t.name;const meta=document.createElement("div");meta.className="task-meta";meta.textContent=t.subject+" • Due: "+formatDate(t.date);info.append(title,meta);const st=taskStatus(t),badge=document.createElement("span");badge.className="task-status "+st.className;badge.textContent=st.text;const del=document.createElement("button");del.className="task-delete";del.textContent="×";del.title="Delete task";del.setAttribute("aria-label","Delete task");del.addEventListener("click",()=>deleteTask(t.id));item.append(cb,info,badge,del);return item}
-function renderTasks(){const list=document.getElementById("taskList"),history=document.getElementById("taskHistory");list.innerHTML="";history.innerHTML="";const today=localDateString(),todayTasks=tasks.filter(t=>t.date===today),completed=todayTasks.filter(t=>t.done).length,pct=todayTasks.length?Math.round(completed/todayTasks.length*100):0;document.getElementById("todayTotal").textContent=todayTasks.length;document.getElementById("todayDone").textContent=completed;document.getElementById("todayPercent").textContent=pct+"%";document.getElementById("dailyBar").style.width=pct+"%";const pending=tasks.filter(t=>!t.done).sort((a,b)=>a.date.localeCompare(b.date));if(!pending.length){list.innerHTML='<p class="empty">No pending tasks. Add a new task whenever you need!</p>'}else pending.forEach(t=>list.append(createTaskElement(t)));const done=tasks.filter(t=>t.done).sort((a,b)=>(b.completedAt||"").localeCompare(a.completedAt||""));if(!done.length){history.innerHTML='<p class="empty">Your completed tasks will appear here.</p>'}else done.forEach(t=>history.append(createTaskElement(t)))}
+.fill {
+  background: linear-gradient(90deg, #4169f5, #8b5cf6, #ec4899);
+}
+
+/* SUBJECT CARDS */
+.subject-card {
+  border: none;
+  transition: .25s ease;
+  box-shadow: 0 5px 18px #263b7210;
+}
+
+.subject-card:nth-child(6n+1) {
+  background: linear-gradient(145deg, #e8efff, #ffffff);
+  border-top: 5px solid #4169f5;
+}
+
+.subject-card:nth-child(6n+2) {
+  background: linear-gradient(145deg, #e1faee, #ffffff);
+  border-top: 5px solid #22c55e;
+}
+
+.subject-card:nth-child(6n+3) {
+  background: linear-gradient(145deg, #fff1dc, #ffffff);
+  border-top: 5px solid #f59e0b;
+}
+
+.subject-card:nth-child(6n+4) {
+  background: linear-gradient(145deg, #fce7f3, #ffffff);
+  border-top: 5px solid #ec4899;
+}
+
+.subject-card:nth-child(6n+5) {
+  background: linear-gradient(145deg, #ede9fe, #ffffff);
+  border-top: 5px solid #8b5cf6;
+}
+
+.subject-card:nth-child(6n) {
+  background: linear-gradient(145deg, #dff7ff, #ffffff);
+  border-top: 5px solid #06b6d4;
+}
+
+.subject-icon {
+  background: #ffffffcc;
+  box-shadow: 0 3px 10px #263b7210;
+}
+
+/* CHAPTER ROWS */
+.chapter {
+  border-top: 1px solid #e8edfa;
+  border-radius: 7px;
+  transition: .2s;
+}
+
+.chapter:hover {
+  background: #ffffffa8;
+  padding-left: 8px;
+}
+
+.chapter input {
+  accent-color: #4169f5;
+}
+
+/* BUTTONS */
+.primary-btn {
+  background: linear-gradient(100deg, #4169f5, #7958ed);
+  box-shadow: 0 5px 13px #4169f533;
+  transition: .2s;
+}
+
+.primary-btn:hover {
+  background: linear-gradient(100deg, #3153d5, #6844d8);
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  background: linear-gradient(100deg, #e5edff, #f0e8ff);
+  color: #5749d5;
+  transition: .2s;
+}
+
+.secondary-btn:hover {
+  background: linear-gradient(100deg, #d8e4ff, #e8dcff);
+  transform: translateY(-2px);
+}
+
+/* FORM INPUTS */
+.field input,
+.field select {
+  border: 1px solid #dce4ff;
+  background: #fbfcff;
+  transition: .2s;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #7964f5;
+  box-shadow: 0 0 0 3px #7964f51c;
+  background: #ffffff;
+}
+
+/* STUDY PLANNER SUMMARY */
+.daily-box {
+  border: none;
+  transition: .2s;
+}
+
+.daily-box:nth-child(1) {
+  background: linear-gradient(135deg, #e1ebff, #f2f6ff);
+  border-bottom: 4px solid #4169f5;
+}
+
+.daily-box:nth-child(2) {
+  background: linear-gradient(135deg, #dcfce9, #f0fff5);
+  border-bottom: 4px solid #22c55e;
+}
+
+.daily-box:nth-child(3) {
+  background: linear-gradient(135deg, #f3e8ff, #fbf5ff);
+  border-bottom: 4px solid #a855f7;
+}
+
+.daily-box:nth-child(1) strong { color: #315bea; }
+.daily-box:nth-child(2) strong { color: #16a34a; }
+.daily-box:nth-child(3) strong { color: #9333ea; }
+
+.daily-box:hover {
+  transform: translateY(-3px);
+}
+
+/* PLANNER TASKS */
+.task-item {
+  background: linear-gradient(100deg, #ffffff, #f7f9ff);
+  border: 1px solid #e1e8ff;
+  transition: .2s;
+}
+
+.task-item:hover {
+  border-color: #a9baff;
+  transform: translateX(3px);
+}
+
+.task-item.completed {
+  background: linear-gradient(100deg, #e7faee, #f5fff8);
+  border-color: #c6efd5;
+}
+
+.status-today {
+  background: #e4edff;
+  color: #315bea;
+}
+
+.status-overdue {
+  background: #ffe5e8;
+  color: #d52f49;
+}
+
+.status-done {
+  background: #dcfce9;
+  color: #168344;
+}
 
 /* SMART RESCUE PLANNER */
-function rescueTasks(){const overdue=tasks.filter(t=>!t.done&&t.date<localDateString()).sort((a,b)=>a.date.localeCompare(b.date));const out=document.getElementById("rescueMessage");if(!overdue.length){out.textContent="No overdue unfinished tasks. Your schedule is clear!";return}const start=new Date();overdue.forEach((t,i)=>{const next=new Date(start);next.setDate(start.getDate()+i);t.date=localDateString(next)});saveTasks();renderTasks();out.textContent=overdue.length+" overdue task(s) moved into a fresh schedule starting today."}
-
-/* TEST TRACKER */
-function addTest(){const name=document.getElementById("testName").value.trim(),subject=document.getElementById("testSubject").value,mi=document.getElementById("obtained").value,ti=document.getElementById("maximum").value,marks=Number(mi),total=Number(ti);if(!name||mi===""||ti===""||!Number.isFinite(marks)||!Number.isFinite(total)||total<=0||marks<0||marks>total){alert("Please enter valid test details.");return}data.tests.push({name,subject,marks,total,percentage:Math.round(marks/total*100)});["testName","obtained","maximum"].forEach(id=>document.getElementById(id).value="");saveData();renderTests();renderDashboardInsights();renderIntelligence()}
-function deleteTest(i){data.tests.splice(i,1);saveData();renderTests();renderDashboardInsights();renderIntelligence()}
-function renderTests(){const box=document.getElementById("testResults");box.innerHTML="";let sum=0;if(!data.tests.length)box.innerHTML='<p class="empty">No test results recorded yet.</p>';data.tests.forEach((t,i)=>{sum+=Number(t.percentage)||0;const r=document.createElement("div");r.className="result";const row=document.createElement("div");row.className="result-actions";const name=document.createElement("strong");name.textContent=t.name;const pct=document.createElement("span");pct.className="pill";pct.textContent=t.percentage+"%";row.append(name,pct);const info=document.createElement("p");info.textContent=t.subject+" • "+t.marks+"/"+t.total+" marks";const del=document.createElement("button");del.className="delete-btn";del.textContent="Delete";del.addEventListener("click",()=>deleteTest(i));const actions=document.createElement("div");actions.className="result-actions";actions.append(del);r.append(row,info,actions);box.append(r)});document.getElementById("average").textContent=(data.tests.length?Math.round(sum/data.tests.length):0)+"%"}
-
-/* STUDY INTELLIGENCE */
-function subjectMetrics(s){const total=s.chapters.length,done=s.chapters.filter(c=>c.done).length,tests=data.tests.filter(t=>t.subject===s.name),avg=tests.length?Math.round(tests.reduce((a,t)=>a+(Number(t.percentage)||0),0)/tests.length):null;return{total,done,pct:total?Math.round(done/total*100):0,avg,tests:tests.length,remaining:total-done}}
-function renderDashboardInsights(){const x=chapterStats(),avg=data.tests.length?Math.round(data.tests.reduce((a,t)=>a+(Number(t.percentage)||0),0)/data.tests.length):null,target=document.getElementById("dashboardInsights");if(!target)return;target.innerHTML="";[{title:"Chapter completion",value:x.pct+"%",desc:x.done+" of "+x.total+" chapters marked complete."},{title:"Recorded test average",value:avg===null?"—":avg+"%",desc:avg===null?"Add test results to build this indicator.":"Based on "+data.tests.length+" recorded test(s)."},{title:"Pending study tasks",value:tasks.filter(t=>!t.done).length,desc:"Unfinished tasks currently in your planner."},{title:"Next chapter milestone",value:x.remaining,desc:"Chapters still waiting in your learning journey."}].forEach(v=>{const c=document.createElement("div");c.className="feature-card";const h=document.createElement("h3");h.textContent=v.title;const m=document.createElement("div");m.className="metric";m.textContent=v.value;const p=document.createElement("p");p.textContent=v.desc;c.append(h,m,p);target.append(c)})}
-function renderIntelligence(){const metrics=data.subjects.map(s=>({name:s.name,...subjectMetrics(s)})),all=chapterStats(),avg=data.tests.length?Math.round(data.tests.reduce((a,t)=>a+(Number(t.percentage)||0),0)/data.tests.length):null,dna=document.getElementById("dnaCards");dna.innerHTML="";[{title:"Chapter coverage",value:all.pct+"%",desc:all.done+" of "+all.total+" listed chapters completed."},{title:"Test average",value:avg===null?"No test data":avg+"%",desc:avg===null?"Record a test to see your average.":"Based on "+data.tests.length+" saved test result(s)."},{title:"Planner tasks",value:tasks.length,desc:"Total tasks saved in your planner."},{title:"Pending workload",value:tasks.filter(t=>!t.done).length,desc:"Tasks still marked unfinished."}].forEach(v=>{const c=document.createElement("div");c.className="intel-card";const h=document.createElement("h3");h.textContent=v.title;const m=document.createElement("div");m.className="metric";m.textContent=v.value;const p=document.createElement("p");p.textContent=v.desc;c.append(h,m,p);dna.append(c)});
-const sub=document.getElementById("dnaSubjects");sub.innerHTML="";if(!metrics.length)sub.textContent="Add subjects to see your subject overview.";metrics.forEach(m=>{const row=document.createElement("div");row.className="insight-row";const left=document.createElement("span");left.textContent=m.name;const right=document.createElement("strong");right.textContent=m.pct+"% completed • "+(m.avg===null?"No test yet":m.avg+"% test average");row.append(left,right);sub.append(row)});
-const focus=document.getElementById("focusAreas");focus.innerHTML="";const low=metrics.filter(m=>m.remaining>0).sort((a,b)=>a.pct-b.pct);if(!low.length){focus.innerHTML='<p class="empty">All listed chapters are marked complete. Add more chapters or keep revising.</p>'}else low.slice(0,4).forEach(m=>{const card=document.createElement("div");card.className="intel-card";card.style.marginBottom="10px";const h=document.createElement("h3");h.textContent=m.name;const p=document.createElement("p");p.textContent=m.remaining+" chapter(s) remaining. Current chapter completion: "+m.pct+"%.";card.append(h,p);focus.append(card)});
-renderKnowledgeTree();renderReadiness();runSimulator(false)}
-function renderKnowledgeTree(){const box=document.getElementById("knowledgeTree");box.innerHTML="";data.subjects.forEach(s=>{const wrap=document.createElement("div");wrap.className="tree-subject";const h=document.createElement("h3");h.textContent=s.icon+" "+s.name;const nodes=document.createElement("div");nodes.className="tree-nodes";let nextFound=false;s.chapters.forEach(c=>{const n=document.createElement("span");n.className="tree-node";n.textContent=(c.done?"✓ ":"○ ")+c.name;if(c.done)n.classList.add("unlocked");else if(!nextFound){n.classList.add("current");nextFound=true}nodes.append(n)});if(!s.chapters.length){const e=document.createElement("span");e.className="tree-node";e.textContent="Add your first chapter";nodes.append(e)}wrap.append(h,nodes);box.append(wrap)})}
-
-/* EXAM READINESS INDICATOR */
-function readinessData(){const x=chapterStats(),parts=[{name:"Chapter coverage",score:x.pct,weight:60,available:x.total>0},{name:"Test performance",score:data.tests.length?Math.round(data.tests.reduce((a,t)=>a+(Number(t.percentage)||0),0)/data.tests.length):0,weight:25,available:data.tests.length>0},{name:"Task completion",score:tasks.length?Math.round(tasks.filter(t=>t.done).length/tasks.length*100):0,weight:15,available:tasks.length>0}];let weighted=0,weight=0;parts.forEach(p=>{if(p.available){weighted+=p.score*p.weight;weight+=p.weight}});return{score:weight?Math.round(weighted/weight):0,parts,hasData:weight>0}}
-function renderReadiness(){const r=readinessData();document.getElementById("readinessScore").textContent=r.hasData?r.score+"%":"Not enough data";document.getElementById("readinessBar").style.width=r.hasData?r.score+"%":"0%";document.getElementById("readinessText").textContent=r.hasData?"This indicator combines the available records. Keep your chapter, test and planner records updated.":"Start by marking chapter progress, recording a test or adding planner tasks.";const b=document.getElementById("readinessBreakdown");b.innerHTML="";r.parts.forEach(p=>{const c=document.createElement("div");c.className="intel-card";const h=document.createElement("h3");h.textContent=p.name;const m=document.createElement("div");m.className="metric";m.textContent=p.available?p.score+"%":"—";const desc=document.createElement("p");desc.textContent=p.available?"Included in the current indicator.":"Add relevant records to include this category.";c.append(h,m,desc);b.append(c)})}
-
-/* FUTURE SELF SIMULATOR */
-function runSimulator(showAlert=true){
-const input=document.getElementById("paceInput");
-const pace=Number(input.value);
-const result=document.getElementById("simulationResult");
-if(input.value.trim()===""||!Number.isInteger(pace)||pace<1||pace>50){
-result.innerHTML="";
-const h=document.createElement("h3");h.textContent="Please check your weekly target";
-const p=document.createElement("p");p.textContent="Enter a whole number between 1 and 50 chapters per week, then calculate again.";
-result.append(h,p);input.focus();if(showAlert)alert("Enter a whole number between 1 and 50 chapters per week.");return}
-const remaining=chapterStats().remaining;
-const weeks=remaining?Math.ceil(remaining/pace):0;
-result.innerHTML="";
-const h=document.createElement("h3");
-h.textContent=remaining===0?"🎉 Your listed chapters are complete!":"Your study scenario";
-const p=document.createElement("p");
-p.textContent=remaining===0?"You have no unfinished chapters in your current list. Add new chapters when your syllabus expands.":"At "+pace+" chapter(s) per week, your "+remaining+" remaining chapter(s) could take approximately "+weeks+" week(s).";
-const note=document.createElement("p");
-note.textContent="This is a simple estimate. Actual time depends on chapter difficulty, revision, school workload and consistency. It does not predict exam marks.";
-result.append(h,p,note);
+#rescueBtn {
+  background: linear-gradient(100deg, #ff9f43, #ff6b6b);
+  color: white;
+  padding: 13px 18px;
+  box-shadow: 0 5px 14px #ff8b4333;
 }
 
-/* BUTTON EVENT LISTENERS */
-document.getElementById("addTaskBtn").addEventListener("click",addTask);
-document.getElementById("rescueBtn").addEventListener("click",rescueTasks);
-document.getElementById("addChapterBtn").addEventListener("click",addChapter);
-document.getElementById("addTestBtn").addEventListener("click",addTest);
-document.getElementById("simulateBtn").addEventListener("click",()=>runSimulator(true));
-document.getElementById("paceInput").addEventListener("keydown",e=>{if(e.key==="Enter")runSimulator(true)});
+#rescueBtn:hover {
+  background: linear-gradient(100deg, #f28a27, #ee5555);
+  transform: translateY(-2px);
+}
 
-/* INITIALISE */
-updateNameDisplay();
-renderSubjects();
-renderTests();
-renderTasks();
-document.getElementById("taskDate").value=localDateString();
-const initial=location.hash.replace("#","");
-if(pageNames[initial])showPage(initial);
-else showPage("dashboard");
-</script>
-</body>
-</html>
+#rescueMessage {
+  background: linear-gradient(110deg, #fff3dc, #fff0ed);
+  border: 1px solid #ffdfb0;
+  color: #9a5418;
+  border-radius: 11px;
+  padding: 13px;
+  margin-top: 12px;
+  line-height: 1.7;
+}
+
+/* STUDY INTELLIGENCE CARDS */
+.feature-card,
+.intel-card {
+  transition: .25s ease;
+  border: none;
+  box-shadow: 0 5px 17px #263b7210;
+}
+
+.feature-card:nth-child(4n+1),
+.intel-card:nth-child(4n+1) {
+  background: linear-gradient(145deg, #e5edff, #ffffff);
+  border-left: 4px solid #4169f5;
+}
+
+.feature-card:nth-child(4n+2),
+.intel-card:nth-child(4n+2) {
+  background: linear-gradient(145deg, #e0faed, #ffffff);
+  border-left: 4px solid #22c55e;
+}
+
+.feature-card:nth-child(4n+3),
+.intel-card:nth-child(4n+3) {
+  background: linear-gradient(145deg, #fff0df, #ffffff);
+  border-left: 4px solid #f59e0b;
+}
+
+.feature-card:nth-child(4n),
+.intel-card:nth-child(4n) {
+  background: linear-gradient(145deg, #f3e8ff, #ffffff);
+  border-left: 4px solid #a855f7;
+}
+
+.feature-card .metric,
+.intel-card .metric {
+  color: #5749d5;
+}
+
+/* KNOWLEDGE TREE */
+.tree-subject {
+  background: linear-gradient(120deg, #f0f5ff, #ffffff);
+  border: 1px solid #dce6ff;
+  border-left: 5px solid #6685f5;
+}
+
+.tree-node {
+  background: #edf0f8;
+  transition: .2s;
+}
+
+.tree-node.unlocked {
+  background: linear-gradient(100deg, #c9f7d9, #e5ffed);
+  color: #147c3d;
+}
+
+.tree-node.current {
+  background: linear-gradient(100deg, #dce7ff, #eee7ff);
+  color: #4b43cb;
+  border: 1px solid #b7c6ff;
+}
+
+/* EXAM READINESS */
+#readinessScore {
+  background: linear-gradient(90deg, #4169f5, #8b5cf6, #ec4899);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* FUTURE SELF SIMULATOR */
+.sim-result {
+  background: linear-gradient(135deg, #e4edff, #f1e8ff, #ffeafa);
+  border: 1px solid #d9d5ff;
+  box-shadow: 0 6px 18px #6958ed16;
+  position: relative;
+  overflow: hidden;
+}
+
+.sim-result h3 {
+  color: #5741cb;
+  font-size: 19px;
+}
+
+.sim-result p {
+  color: #4d5475;
+}
+
+#simulateBtn {
+  background: linear-gradient(100deg, #8b5cf6, #ec4899);
+  box-shadow: 0 5px 13px #a855f733;
+}
+
+/* TEST TRACKER */
+.result {
+  background: linear-gradient(120deg, #f0f5ff, #ffffff);
+  border: 1px solid #dce6ff;
+  transition: .2s;
+}
+
+.result:hover {
+  border-color: #a9baff;
+}
+
+#average {
+  color: #6d4be8;
+}
+
+/* ABOUT PAGE */
+.about-box {
+  background: linear-gradient(145deg, #ffffff, #f0f4ff);
+  border: 1px solid #dce5ff;
+  box-shadow: 0 7px 20px #263b7210;
+}
+
+/* CUSTOM CHAPTER MANAGER */
+.manage-chapter {
+  background: #f8faff;
+  padding: 13px;
+  border-radius: 9px;
+  margin: 7px 0;
+  border: 1px solid #e7edff;
+}
+
+.manage-subject-title {
+  color: #5145c9;
+  background: linear-gradient(90deg, #edf1ff, #f8f4ff);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* FOOTER */
+footer {
+  color: #7886a5;
+  line-height: 1.9;
+}
+
+/* SMOOTH INTERACTIONS */
+button,
+.subject-card,
+.feature-card,
+.intel-card,
+.stat,
+.daily-box {
+  transition: all .22s ease;
+}
+
+/* MOBILE COLOUR SUPPORT */
+@media(max-width:600px) {
+  .stat,
+  .subject-card,
+  .feature-card,
+  .intel-card {
+    border-radius: 13px;
+  }
+
+  .daily-box {
+    border-radius: 10px;
+  }
+
+  .welcome::after {
+    font-size: 65px;
+    right: 15px;
+  }
+}
