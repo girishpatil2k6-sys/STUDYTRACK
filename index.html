@@ -218,7 +218,7 @@ button {cursor:pointer;border:0}
   box-shadow:0 5px 18px #263b7210;
   transition:.2s;
 }
-.subject-card:hover {transform:translateY(-4px)}
+.subject-card:hover {transform:translateY(-3px)}
 .subject-card:nth-child(6n+1){background:linear-gradient(145deg,#e8efff,#fff);border-top:5px solid #4169f5}
 .subject-card:nth-child(6n+2){background:linear-gradient(145deg,#e1faee,#fff);border-top:5px solid #22c55e}
 .subject-card:nth-child(6n+3){background:linear-gradient(145deg,#fff1dc,#fff);border-top:5px solid #f59e0b}
@@ -229,7 +229,6 @@ button {cursor:pointer;border:0}
 .subject-card h3 {font-size:14px;margin-bottom:6px}
 .subject-card p {font-size:10px;color:#7b88a2}
 .subject-card .progress-track {height:7px;margin:13px 0 7px}
-.subject-card button {margin-top:9px}
 
 .btn {
   padding:10px 15px;border-radius:9px;
@@ -260,13 +259,13 @@ button {cursor:pointer;border:0}
 
 .chapter-list {margin-top:13px}
 .chapter {
-  display:flex;align-items:center;gap:10px;
+  display:flex;align-items:flex-start;gap:10px;
   padding:10px 7px;border-top:1px solid #e8edfa;
   font-size:12px;color:#53617e;
+  line-height:1.5;
 }
-.chapter input {accent-color:#4169f5;width:16px;height:16px}
+.chapter input {accent-color:#4169f5;width:16px;height:16px;flex-shrink:0;margin-top:1px}
 .chapter.done span {text-decoration:line-through;color:#9aa5b8}
-.subject-detail {margin-bottom:18px}
 
 .task-item,.result,.manage-chapter {
   background:linear-gradient(100deg,#fff,#f7f9ff);
@@ -440,7 +439,7 @@ button {cursor:pointer;border:0}
     </div>
 
     <div class="panel">
-      <div class="panel-heading"><h2>📚 Your Subjects</h2><span>Six learning areas</span></div>
+      <div class="panel-heading"><h2>📚 Your Subjects</h2><span id="dashboardSubjectCount">Your learning areas</span></div>
       <div class="subject-grid" id="dashboardSubjects"></div>
     </div>
   </section>
@@ -468,9 +467,7 @@ button {cursor:pointer;border:0}
       <div class="panel-heading"><h2>➕ Add a Study Task</h2></div>
       <div class="form-grid">
         <div class="field"><label>Task Name</label><input id="taskName" placeholder="e.g. Revise Statistics"></div>
-        <div class="field"><label>Subject</label>
-          <select id="taskSubject"></select>
-        </div>
+        <div class="field"><label>Subject</label><select id="taskSubject"></select></div>
         <div class="field"><label>Due Date</label><input type="date" id="taskDate"></div>
       </div>
       <button class="btn primary-btn" onclick="addTask()">+ Add Task</button>
@@ -499,9 +496,50 @@ button {cursor:pointer;border:0}
   <section class="page" id="subjects">
     <div class="page-heading">
       <h1>📚 My Subjects</h1>
-      <p>Track your chapter completion subject by subject.</p>
+      <p>Track your chapter completion and manage your learning areas.</p>
     </div>
-    <div class="subject-grid" id="subjectCards"></div>
+
+    <div class="panel">
+      <div class="panel-heading"><h2>➕ Add a New Subject</h2><span>Customise your workspace</span></div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Subject Name</label>
+          <input id="newSubjectName" placeholder="e.g. Computer Science">
+        </div>
+        <div class="field">
+          <label>Choose an Icon</label>
+          <select id="newSubjectIcon">
+            <option value="📚">📚 Books</option>
+            <option value="📐">📐 Mathematics</option>
+            <option value="🔬">🔬 Science</option>
+            <option value="🌍">🌍 Social Science</option>
+            <option value="📖">📖 English</option>
+            <option value="✍️">✍️ Language</option>
+            <option value="💻">💻 Technology</option>
+            <option value="🎨">🎨 Arts</option>
+            <option value="⚽">⚽ Sports</option>
+            <option value="🧪">🧪 Laboratory</option>
+            <option value="⭐">⭐ Other</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn primary-btn" onclick="addSubject()">+ Add Subject</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading"><h2>🗑️ Remove an Existing Subject</h2><span>Manage your subjects</span></div>
+      <div class="field">
+        <label>Select Subject</label>
+        <select id="removeSubjectSelect"></select>
+      </div>
+      <button class="btn danger-btn" onclick="removeSubject()">Remove Selected Subject</button>
+      <p class="muted" style="margin-top:10px">Removing a subject also removes its chapter progress. Related planner tasks and test records are not deleted.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading"><h2>📖 All Your Subjects & Chapters</h2><span>Tick chapters directly below</span></div>
+      <div class="subject-grid" id="subjectCards"></div>
+    </div>
   </section>
 
   <!-- CUSTOM CHAPTERS -->
@@ -616,7 +654,7 @@ button {cursor:pointer;border:0}
       <br>
       <p>This application is purely for students and is still under development. No part of this application or its original design and code should be copied, reproduced or distributed without the notice and permission of its owner, <strong>Krishna G. Patil</strong>.</p>
       <br>
-      <p><strong>Version:</strong> STUDYTRACK 1.5</p>
+      <p><strong>Version:</strong> STUDYTRACK 1.6</p>
       <p><strong>Purpose:</strong> Learn. Organise. Improve.</p>
     </div>
   </section>
@@ -650,12 +688,16 @@ function load(key,fallback) {
 }
 
 let subjectData = load(SUBJECT_KEY,null);
-if (!Array.isArray(subjectData) || subjectData.length !== 6) {
+
+// IMPORTANT: Preserve custom subject counts and saved data.
+if (!Array.isArray(subjectData) || subjectData.length === 0) {
   subjectData = subjects.map(s => ({
-    name:s.name,icon:s.icon,
+    name:s.name,
+    icon:s.icon,
     chapters:s.chapters.map(name=>({name,done:false}))
   }));
 }
+
 let tasks = load(TASK_KEY,[]);
 let tests = load(TEST_KEY,[]);
 let studentName = localStorage.getItem(NAME_KEY) || "Student";
@@ -682,7 +724,7 @@ function escapeHTML(value) {
 
 function getChapterStats() {
   let total=0,done=0;
-  subjectData.forEach(s=>s.chapters.forEach(c=>{
+  subjectData.forEach(s=>(s.chapters || []).forEach(c=>{
     total++;
     if(c.done) done++;
   }));
@@ -714,8 +756,10 @@ function showPage(name,button) {
     chapters:"Custom Chapters",tests:"Test Tracker",
     intelligence:"Study Intelligence",about:"About StudyTrack"
   };
+
   document.getElementById("breadcrumb").textContent="Workspace / "+labels[name];
   document.getElementById("sidebar").classList.remove("open");
+
   if(name==="intelligence") renderIntelligence();
   if(name==="planner") renderTasks();
   if(name==="subjects") renderSubjects();
@@ -751,99 +795,203 @@ function changeName() {
 // ======================================
 
 function subjectPercent(subject) {
-  const total=subject.chapters.length;
-  const done=subject.chapters.filter(c=>c.done).length;
+  const chapters=subject.chapters || [];
+  const total=chapters.length;
+  const done=chapters.filter(c=>c.done).length;
   return total?Math.round(done/total*100):0;
 }
 
+// Chapters are displayed directly without a View Chapters button.
 function renderSubjectCard(s,index) {
-  const done=s.chapters.filter(c=>c.done).length;
+  const chapters=s.chapters || [];
+  const done=chapters.filter(c=>c.done).length;
   const percent=subjectPercent(s);
+
   return `
     <div class="subject-card">
-      <div class="subject-icon">${s.icon}</div>
+      <div class="subject-icon">${escapeHTML(s.icon)}</div>
       <h3>${escapeHTML(s.name)}</h3>
-      <p>${done} of ${s.chapters.length} chapters completed</p>
-      <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
+      <p>${done} of ${chapters.length} chapters completed</p>
+      <div class="progress-track">
+        <div class="progress-fill" style="width:${percent}%"></div>
+      </div>
       <p><strong>${percent}% complete</strong></p>
-      <button class="btn secondary-btn" onclick="toggleSubjectDetails(${index})">View Chapters</button>
-      <div class="chapter-list" id="subjectDetails${index}" style="display:none">
-        ${s.chapters.map((c,ci)=>`
+
+      <div class="chapter-list">
+        ${chapters.length ? chapters.map((c,ci)=>`
           <label class="chapter ${c.done?'done':''}">
-            <input type="checkbox" ${c.done?'checked':''} onchange="toggleChapter(${index},${ci},this.checked)">
+            <input type="checkbox"
+              ${c.done?'checked':''}
+              onchange="toggleChapter(${index},${ci},this.checked)">
             <span>${escapeHTML(c.name)}</span>
-          </label>`).join("")}
+          </label>
+        `).join("") : '<p class="muted" style="margin-top:12px">No chapters added yet. Add chapters from Custom Chapters.</p>'}
       </div>
     </div>`;
 }
 
 function renderSubjects() {
   document.getElementById("subjectCards").innerHTML=
-    subjectData.map(renderSubjectCard).join("");
-}
+    subjectData.map((s,i)=>renderSubjectCard(s,i)).join("");
 
-function toggleSubjectDetails(index) {
-  const el=document.getElementById("subjectDetails"+index);
-  el.style.display=el.style.display==="none"?"block":"none";
+  document.getElementById("dashboardSubjectCount").textContent=
+    subjectData.length+" learning area(s)";
+
+  renderRemoveSubjectOptions();
 }
 
 function toggleChapter(si,ci,checked) {
+  if(!subjectData[si] || !subjectData[si].chapters[ci]) return;
+
   subjectData[si].chapters[ci].done=checked;
-  saveAll();renderAll();
+  saveAll();
+  renderAll();
   renderSubjects();
   renderManageChapters();
-  renderIntelligence();
 }
 
 function renderDashboardSubjects() {
   document.getElementById("dashboardSubjects").innerHTML=
     subjectData.map((s,i)=>renderSubjectCard(s,i)).join("");
+
+  document.getElementById("dashboardSubjectCount").textContent=
+    subjectData.length+" learning area(s)";
 }
 
 function renderDashboard() {
   const stats=getChapterStats();
+
   document.getElementById("totalChapters").textContent=stats.total;
   document.getElementById("completedChapters").textContent=stats.done;
   document.getElementById("overallPercent").textContent=stats.percent+"%";
   document.getElementById("progressLabel").textContent=stats.percent+"% completed";
   document.getElementById("overallBar").style.width=stats.percent+"%";
+
   renderDashboardSubjects();
 }
 
 function renderManageChapters() {
   document.getElementById("manageChapters").innerHTML=subjectData.map((s,si)=>`
     <div class="manage-chapter">
-      <h3 style="font-size:13px;margin-bottom:9px">${s.icon} ${escapeHTML(s.name)}</h3>
-      ${s.chapters.map((c,ci)=>`
+      <h3 style="font-size:13px;margin-bottom:9px">${escapeHTML(s.icon)} ${escapeHTML(s.name)}</h3>
+      ${(s.chapters || []).map((c,ci)=>`
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #e7edff">
           <span style="font-size:11px">${escapeHTML(c.name)} ${c.done?'✅':''}</span>
           <button class="btn danger-btn" onclick="deleteChapter(${si},${ci})">Delete</button>
         </div>`).join("")}
+      ${!s.chapters.length?'<p class="muted">No chapters added yet.</p>':''}
     </div>`).join("");
 }
 
 function addChapter() {
   const si=Number(document.getElementById("chapterSubject").value);
   const name=document.getElementById("chapterName").value.trim();
+
   if(!name) return alert("Please enter a chapter name.");
+  if(!subjectData[si]) return alert("Please choose a subject.");
+
   if(subjectData[si].chapters.some(c=>c.name.toLowerCase()===name.toLowerCase()))
     return alert("This chapter already exists.");
+
   subjectData[si].chapters.push({name,done:false});
   document.getElementById("chapterName").value="";
-  saveAll();renderAll();renderManageChapters();renderSubjects();
+
+  saveAll();
+  refreshSubjectViews();
 }
 
 function deleteChapter(si,ci) {
   if(!confirm("Delete this chapter?")) return;
+
   subjectData[si].chapters.splice(ci,1);
-  saveAll();renderAll();renderManageChapters();renderSubjects();
+  saveAll();
+  refreshSubjectViews();
 }
 
 function fillSubjectSelects() {
-  const options=subjectData.map((s,i)=>`<option value="${i}">${escapeHTML(s.name)}</option>`).join("");
+  const options=subjectData.map((s,i)=>
+    `<option value="${i}">${escapeHTML(s.name)}</option>`
+  ).join("");
+
   ["taskSubject","chapterSubject","testSubject"].forEach(id=>{
     document.getElementById(id).innerHTML=options;
   });
+}
+
+// ======================================
+// ADD AND REMOVE SUBJECTS
+// ======================================
+
+function addSubject() {
+  const name=document.getElementById("newSubjectName").value.trim();
+  const icon=document.getElementById("newSubjectIcon").value;
+
+  if(!name) return alert("Please enter a subject name.");
+
+  const exists=subjectData.some(s=>
+    s.name.toLowerCase()===name.toLowerCase()
+  );
+
+  if(exists) return alert("This subject already exists.");
+
+  subjectData.push({
+    name:name,
+    icon:icon,
+    chapters:[]
+  });
+
+  document.getElementById("newSubjectName").value="";
+
+  saveAll();
+  refreshSubjectViews();
+
+  alert("Your new subject has been added successfully!");
+}
+
+function renderRemoveSubjectOptions() {
+  const select=document.getElementById("removeSubjectSelect");
+
+  if(!select) return;
+
+  if(subjectData.length===0) {
+    select.innerHTML='<option value="">No subjects available</option>';
+    return;
+  }
+
+  select.innerHTML=subjectData.map((s,i)=>
+    `<option value="${i}">${escapeHTML(s.icon)} ${escapeHTML(s.name)}</option>`
+  ).join("");
+}
+
+function removeSubject() {
+  if(subjectData.length<=1) {
+    return alert("You must keep at least one subject.");
+  }
+
+  const select=document.getElementById("removeSubjectSelect");
+  const index=Number(select.value);
+
+  if(!subjectData[index]) return alert("Please select a valid subject.");
+
+  const name=subjectData[index].name;
+
+  if(!confirm(
+    'Are you sure you want to remove "'+name+'"? Its chapter list and chapter progress will be deleted. Related tasks and test records will remain.'
+  )) return;
+
+  subjectData.splice(index,1);
+
+  saveAll();
+  refreshSubjectViews();
+
+  alert("Subject removed successfully.");
+}
+
+function refreshSubjectViews() {
+  fillSubjectSelects();
+  renderAll();
+  renderSubjects();
+  renderManageChapters();
 }
 
 // ======================================
@@ -854,28 +1002,44 @@ function addTask() {
   const name=document.getElementById("taskName").value.trim();
   const si=Number(document.getElementById("taskSubject").value);
   const date=document.getElementById("taskDate").value;
+
   if(!name || !date) return alert("Please enter a task name and due date.");
+  if(!subjectData[si]) return alert("Please choose a valid subject.");
+
   tasks.push({
     id:Date.now()+Math.random(),
-    name,subject:subjectData[si].name,date,done:false,
+    name,
+    subject:subjectData[si].name,
+    date,
+    done:false,
     completedDate:null
   });
+
   document.getElementById("taskName").value="";
   document.getElementById("taskDate").value="";
-  saveAll();renderTasks();renderIntelligence();
+
+  saveAll();
+  renderTasks();
+  renderIntelligence();
 }
 
 function toggleTask(id,checked) {
   const task=tasks.find(t=>t.id===id);
   if(!task) return;
+
   task.done=checked;
   task.completedDate=checked?todayString():null;
-  saveAll();renderTasks();renderIntelligence();
+
+  saveAll();
+  renderTasks();
+  renderIntelligence();
 }
 
 function deleteTask(id) {
   tasks=tasks.filter(t=>t.id!==id);
-  saveAll();renderTasks();renderIntelligence();
+  saveAll();
+  renderTasks();
+  renderIntelligence();
 }
 
 function taskStatus(task) {
@@ -887,6 +1051,7 @@ function taskStatus(task) {
 
 function taskHTML(task) {
   const status=taskStatus(task);
+
   return `
     <div class="task-item ${task.done?'completed':''}">
       <div>
@@ -896,7 +1061,8 @@ function taskHTML(task) {
       </div>
       <div class="task-actions">
         <label style="font-size:10px;display:flex;gap:5px;align-items:center">
-          <input type="checkbox" ${task.done?'checked':''} onchange="toggleTask(${task.id},this.checked)">
+          <input type="checkbox" ${task.done?'checked':''}
+            onchange="toggleTask(${task.id},this.checked)">
           Done
         </label>
         <button class="danger-btn" onclick="deleteTask(${task.id})">Delete</button>
@@ -906,7 +1072,10 @@ function taskHTML(task) {
 
 function renderTasks() {
   const pending=tasks.filter(t=>!t.done).sort((a,b)=>a.date.localeCompare(b.date));
-  const completed=tasks.filter(t=>t.done).sort((a,b)=>(b.completedDate||"").localeCompare(a.completedDate||""));
+  const completed=tasks.filter(t=>t.done).sort((a,b)=>
+    (b.completedDate||"").localeCompare(a.completedDate||"")
+  );
+
   const today=tasks.filter(t=>t.date===todayString());
   const todayDone=today.filter(t=>t.done).length;
   const percent=today.length?Math.round(todayDone/today.length*100):0;
@@ -925,22 +1094,32 @@ function renderTasks() {
 }
 
 function rescueTasks() {
-  const overdue=tasks.filter(t=>!t.done && t.date<todayString()).sort((a,b)=>a.date.localeCompare(b.date));
+  const overdue=tasks.filter(t=>!t.done && t.date<todayString())
+    .sort((a,b)=>a.date.localeCompare(b.date));
+
   if(!overdue.length) {
-    document.getElementById("rescueMessage").textContent="🎉 No overdue tasks found. You're up to date!";
+    document.getElementById("rescueMessage").textContent=
+      "🎉 No overdue tasks found. You're up to date!";
     return;
   }
+
   overdue.forEach((task,index)=>{
     const d=new Date();
     d.setDate(d.getDate()+index);
+
     const y=d.getFullYear();
     const m=String(d.getMonth()+1).padStart(2,"0");
     const day=String(d.getDate()).padStart(2,"0");
+
     task.date=`${y}-${m}-${day}`;
   });
-  saveAll();renderTasks();
+
+  saveAll();
+  renderTasks();
+
   document.getElementById("rescueMessage").textContent=
-    "✅ Successfully rescheduled "+overdue.length+" overdue task(s). Your completed and future tasks were left unchanged.";
+    "✅ Successfully rescheduled "+overdue.length+
+    " overdue task(s). Your completed and future tasks were left unchanged.";
 }
 
 // ======================================
@@ -953,40 +1132,62 @@ function addTest() {
   const marks=Number(document.getElementById("testMarks").value);
   const max=Number(document.getElementById("maxMarks").value);
 
-  if(!name || !Number.isFinite(marks) || !Number.isFinite(max) || max<=0 || marks<0 || marks>max)
+  if(!name || !Number.isFinite(marks) || !Number.isFinite(max) ||
+     max<=0 || marks<0 || marks>max) {
     return alert("Enter a test name and valid marks. Obtained marks cannot exceed maximum marks.");
+  }
+
+  if(!subjectData[si]) return alert("Please choose a valid subject.");
 
   tests.push({
     id:Date.now()+Math.random(),
-    name,subject:subjectData[si].name,marks,max
+    name,
+    subject:subjectData[si].name,
+    marks,
+    max
   });
-  ["testName","testMarks","maxMarks"].forEach(id=>document.getElementById(id).value="");
-  saveAll();renderTests();renderIntelligence();
+
+  ["testName","testMarks","maxMarks"].forEach(id=>
+    document.getElementById(id).value=""
+  );
+
+  saveAll();
+  renderTests();
+  renderIntelligence();
 }
 
 function deleteTest(id) {
   tests=tests.filter(t=>t.id!==id);
-  saveAll();renderTests();renderIntelligence();
+  saveAll();
+  renderTests();
+  renderIntelligence();
 }
 
 function renderTests() {
   const avg=getAverage();
-  const best=tests.length?Math.max(...tests.map(t=>t.marks/t.max*100)):0;
+  const best=tests.length?
+    Math.max(...tests.map(t=>t.marks/t.max*100)):0;
+
   document.getElementById("testCount").textContent=tests.length;
   document.getElementById("average").textContent=avg.toFixed(1)+"%";
   document.getElementById("bestScore").textContent=best.toFixed(1)+"%";
+
   document.getElementById("testHistory").innerHTML=tests.length?
     [...tests].reverse().map(t=>`
       <div class="result">
         <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
-          <div><strong style="font-size:12px">${escapeHTML(t.name)}</strong>
-          <p class="muted">${escapeHTML(t.subject)} · ${t.marks}/${t.max} marks</p></div>
+          <div>
+            <strong style="font-size:12px">${escapeHTML(t.name)}</strong>
+            <p class="muted">${escapeHTML(t.subject)} · ${t.marks}/${t.max} marks</p>
+          </div>
           <div style="text-align:right">
             <strong style="color:#6d4be8">${(t.marks/t.max*100).toFixed(1)}%</strong><br>
-            <button class="btn danger-btn" style="margin-top:6px" onclick="deleteTest(${t.id})">Delete</button>
+            <button class="btn danger-btn" style="margin-top:6px"
+              onclick="deleteTest(${t.id})">Delete</button>
           </div>
         </div>
-      </div>`).join(""):'<div class="empty">No test results recorded yet.</div>';
+      </div>`).join("")
+    :'<div class="empty">No test results recorded yet.</div>';
 }
 
 // ======================================
@@ -1003,32 +1204,52 @@ function renderIntelligence() {
   document.getElementById("dnaRemaining").textContent=stats.remaining;
   document.getElementById("dnaTasks").textContent=doneTasks;
 
-  const focus=[...subjectData].sort((a,b)=>subjectPercent(a)-subjectPercent(b));
+  const focus=[...subjectData].sort((a,b)=>
+    subjectPercent(a)-subjectPercent(b)
+  );
+
   document.getElementById("focusAreas").innerHTML=focus.map(s=>`
     <div class="manage-chapter">
       <div style="display:flex;justify-content:space-between;gap:10px">
-        <strong style="font-size:11px">${s.icon} ${escapeHTML(s.name)}</strong>
+        <strong style="font-size:11px">${escapeHTML(s.icon)} ${escapeHTML(s.name)}</strong>
         <strong style="font-size:11px;color:#5749d5">${subjectPercent(s)}%</strong>
       </div>
-      <div class="progress-track"><div class="progress-fill" style="width:${subjectPercent(s)}%"></div></div>
+      <div class="progress-track">
+        <div class="progress-fill" style="width:${subjectPercent(s)}%"></div>
+      </div>
       <p class="muted">${s.chapters.filter(c=>!c.done).length} chapter(s) remaining</p>
     </div>`).join("");
 
   document.getElementById("knowledgeTree").innerHTML=subjectData.map(s=>{
     let nextFound=false;
+
     const nodes=s.chapters.map(c=>{
       let cls="tree-node";
+
       if(c.done) cls+=" unlocked";
-      else if(!nextFound){cls+=" current";nextFound=true;}
+      else if(!nextFound) {
+        cls+=" current";
+        nextFound=true;
+      }
+
       return `<span class="${cls}">${escapeHTML(c.name)}</span>`;
     }).join("");
-    return `<div class="tree-subject"><h4>${s.icon} ${escapeHTML(s.name)}</h4><div class="tree-nodes">${nodes || '<span class="muted">No chapters added</span>'}</div></div>`;
+
+    return `
+      <div class="tree-subject">
+        <h4>${escapeHTML(s.icon)} ${escapeHTML(s.name)}</h4>
+        <div class="tree-nodes">
+          ${nodes || '<span class="muted">No chapters added</span>'}
+        </div>
+      </div>`;
   }).join("");
 
   const readiness=Math.round((stats.percent*0.7)+(avg*0.3));
   const score=tests.length?Math.min(100,readiness):Math.round(stats.percent*0.7);
+
   document.getElementById("readinessScore").textContent=score+"%";
   document.getElementById("readinessBar").style.width=score+"%";
+
   document.getElementById("readinessText").textContent=
     tests.length?
     "Your indicator combines chapter completion (70%) and recorded test average (30%). It is a planning metric, not a prediction of your actual exam result.":
@@ -1038,26 +1259,39 @@ function renderIntelligence() {
 function simulateFuture() {
   const perWeek=Number(document.getElementById("chaptersPerWeek").value);
   const remaining=getChapterStats().remaining;
-  if(!Number.isFinite(perWeek)||perWeek<1) return alert("Enter at least 1 chapter per week.");
+
+  if(!Number.isFinite(perWeek)||perWeek<1)
+    return alert("Enter at least 1 chapter per week.");
+
   const weeks=Math.ceil(remaining/perWeek);
   const days=weeks*7;
   const finish=new Date();
+
   finish.setDate(finish.getDate()+days);
-  const dateText=finish.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"});
+
+  const dateText=finish.toLocaleDateString(undefined,{
+    day:"numeric",month:"long",year:"numeric"
+  });
 
   let message;
-  if(remaining===0) message="Amazing! All your tracked chapters are complete.";
-  else if(weeks===1) message="At this pace, you could finish your remaining chapters in about one week.";
-  else message="At this pace, you could finish your remaining chapters in about "+weeks+" weeks.";
+
+  if(remaining===0)
+    message="Amazing! All your tracked chapters are complete.";
+  else if(weeks===1)
+    message="At this pace, you could finish your remaining chapters in about one week.";
+  else
+    message="At this pace, you could finish your remaining chapters in about "+weeks+" weeks.";
 
   document.getElementById("simResult").innerHTML=`
     <h3>✨ Your Future Study Scenario</h3>
-    <p><strong>Remaining chapters:</strong> ${remaining}<br>
-    <strong>Weekly target:</strong> ${perWeek} chapters<br>
-    <strong>Estimated time:</strong> ${weeks} week(s)<br>
-    <strong>Estimated finish date:</strong> ${remaining===0?"Already complete":dateText}<br><br>
-    ${message}<br><br>
-    Remember: this is a mathematical estimate, not a guarantee. Your actual pace may change.</p>`;
+    <p>
+      <strong>Remaining chapters:</strong> ${remaining}<br>
+      <strong>Weekly target:</strong> ${perWeek} chapters<br>
+      <strong>Estimated time:</strong> ${weeks} week(s)<br>
+      <strong>Estimated finish date:</strong> ${remaining===0?"Already complete":dateText}<br><br>
+      ${message}<br><br>
+      Remember: this is a mathematical estimate, not a guarantee. Your actual pace may change.
+    </p>`;
 }
 
 // ======================================
@@ -1075,7 +1309,9 @@ function init() {
   updateProfile();
   fillSubjectSelects();
   renderAll();
+  renderSubjects();
   renderManageChapters();
+
   document.getElementById("taskDate").min=todayString();
 }
 
