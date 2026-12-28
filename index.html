@@ -23,28 +23,42 @@ button{cursor:pointer}
 .sidebar{
   width:245px;background:#fff;border-right:1px solid var(--line);
   padding:27px 18px;flex-shrink:0;position:sticky;top:0;height:100vh;
+  display:flex;flex-direction:column;
 }
 .logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;margin:4px 8px 45px;letter-spacing:-1px}
 .logo-icon{background:var(--blue);color:white;padding:10px;border-radius:11px}
 .nav-label{color:#9aa5b7;font-size:10px;font-weight:800;letter-spacing:1.5px;margin:20px 10px 12px}
-.nav-link{display:block;padding:13px 12px;margin-bottom:5px;color:#68758c;text-decoration:none;border-radius:10px;font-size:13px;font-weight:600}
+.nav-link{display:block;padding:13px 12px;margin-bottom:5px;color:#68758c;text-decoration:none;border-radius:10px;font-size:13px;font-weight:600;transition:.2s}
 .nav-link:hover,.nav-link.active{background:#edf2ff;color:var(--blue)}
-.sidebar-bottom{position:absolute;bottom:25px;left:20px;right:20px;padding:15px;border-radius:13px;background:#f1f5ff;font-size:12px;line-height:1.7}
+.sidebar-bottom{margin-top:auto;padding:15px;border-radius:13px;background:#f1f5ff;font-size:12px;line-height:1.7}
 
 /* MAIN */
-.main{flex:1;min-width:0;padding:30px 36px}
+.main{flex:1;min-width:0;padding:30px 36px;max-width:1500px}
 .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:12px}
 .topbar small{color:var(--muted);font-size:12px}
 .profile{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
 .avatar{background:#dce7ff;color:var(--blue);border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
 .edit-name-btn{background:#edf2ff;color:var(--blue);border:0;border-radius:7px;padding:7px 9px;font-size:10px;font-weight:700}
+
+/* PAGE NAVIGATION */
+.page{display:none;animation:pageIn .25s ease}
+.page.active-page{display:block}
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.page-heading{margin-bottom:23px}
+.page-heading h1{font-size:27px;letter-spacing:-1px;margin:0 0 8px}
+.page-heading p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+
+/* WELCOME */
 .welcome{background:linear-gradient(115deg,#2448c8,#5479f4);color:white;padding:32px;border-radius:19px;margin-bottom:25px}
 .welcome h1{font-size:clamp(23px,4vw,32px);margin:0 0 10px;letter-spacing:-1px}
 .welcome p{color:#e1e8ff;font-size:13px;line-height:1.7}
 .welcome-tag{display:inline-block;border:1px solid #a9bdff;padding:7px 11px;border-radius:30px;font-size:10px;margin-top:8px}
 
 /* COMMON */
-.section-title{font-size:17px;font-weight:800;margin:30px 0 16px}
+.section-title{font-size:17px;font-weight:800;margin:25px 0 16px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .stat{background:white;border:1px solid var(--line);border-radius:15px;padding:20px}
 .stat-icon{font-size:22px}
@@ -105,7 +119,7 @@ button{cursor:pointer}
 .history-date{font-size:11px;font-weight:700;color:#68758c;margin:16px 0 7px}
 
 /* ABOUT */
-.about-box{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;margin-top:20px}
+.about-box{background:white;border:1px solid var(--line);border-radius:15px;padding:22px}
 .about-box h2{font-size:16px;margin:0 0 12px}
 .about-box p{font-size:12px;color:#68758c;line-height:1.9;margin:7px 0}
 .about-box strong{color:var(--navy)}
@@ -135,6 +149,8 @@ footer{text-align:center;padding:25px 10px;color:#929bad;font-size:11px}
   .daily-box{padding:11px 8px}
   .daily-box strong{font-size:18px}
   .task-item{padding:11px 9px;gap:8px}
+  .task-status{font-size:9px;padding:5px 6px}
+  .page-heading h1{font-size:23px}
 }
 </style>
 </head>
@@ -147,15 +163,15 @@ footer{text-align:center;padding:25px 10px;color:#929bad;font-size:11px}
 
   <div class="nav-label">WORKSPACE</div>
   <nav class="nav-menu">
-    <a class="nav-link active" href="#dashboard">⌂ Dashboard</a>
-    <a class="nav-link" href="#planner">📅 Study Planner</a>
-    <a class="nav-link" href="#subjects">▦ My Subjects</a>
-    <a class="nav-link" href="#addchapter">＋ Chapters</a>
-    <a class="nav-link" href="#tests">▤ Test Tracker</a>
+    <a class="nav-link active" href="#dashboard" data-page="dashboard">⌂ Dashboard</a>
+    <a class="nav-link" href="#planner" data-page="planner">📅 Study Planner</a>
+    <a class="nav-link" href="#subjects" data-page="subjects">▦ My Subjects</a>
+    <a class="nav-link" href="#addchapter" data-page="addchapter">＋ Chapters</a>
+    <a class="nav-link" href="#tests" data-page="tests">▤ Test Tracker</a>
   </nav>
 
   <div class="nav-label">ABOUT</div>
-  <a class="nav-link" href="#about">ⓘ About StudyTrack</a>
+  <a class="nav-link" href="#about" data-page="about">ⓘ About StudyTrack</a>
 
   <div class="sidebar-bottom">
     <strong>Keep going! 🚀</strong><br>
@@ -166,7 +182,7 @@ footer{text-align:center;padding:25px 10px;color:#929bad;font-size:11px}
 <main class="main">
 
   <div class="topbar">
-    <small>STUDENT WORKSPACE / DASHBOARD</small>
+    <small id="breadcrumb">STUDENT WORKSPACE / DASHBOARD</small>
     <div class="profile">
       <span class="avatar" id="avatar">S</span>
       <span id="profileName">Student</span>
@@ -174,136 +190,177 @@ footer{text-align:center;padding:25px 10px;color:#929bad;font-size:11px}
     </div>
   </div>
 
-  <section class="welcome" id="dashboard">
-    <div class="welcome-tag">YOUR PERSONAL LEARNING SPACE</div>
-    <h1 id="welcomeHeading">Welcome back, Student! 👋</h1>
-    <p>Organise your studies, track your chapters<br>and monitor your academic progress.</p>
+  <!-- DASHBOARD PAGE -->
+  <section class="page active-page" id="page-dashboard">
+    <div class="welcome">
+      <div class="welcome-tag">YOUR PERSONAL LEARNING SPACE</div>
+      <h1 id="welcomeHeading">Welcome back, Student! 👋</h1>
+      <p>Organise your studies, track your chapters<br>and monitor your academic progress.</p>
+    </div>
+
+    <div class="section-title">Your Overview</div>
+    <div class="stats">
+      <div class="stat"><div class="stat-icon">📚</div><h2 id="totalChapters">0</h2><p>Total chapters</p></div>
+      <div class="stat"><div class="stat-icon">✅</div><h2 id="doneChapters">0</h2><p>Completed chapters</p></div>
+      <div class="stat"><div class="stat-icon">📊</div><h2 id="overall">0%</h2><p>Overall progress</p></div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <h2>Overall Learning Progress</h2>
+        <span class="pill" id="progressPill">0%</span>
+      </div>
+      <div class="track"><div class="fill" id="overallBar" style="width:0%"></div></div>
+      <div class="progress-label">
+        <span id="completedText">0 chapters completed</span>
+        <span id="remainingText">0 remaining</span>
+      </div>
+    </section>
   </section>
 
-  <div class="section-title">Your Overview</div>
-  <div class="stats">
-    <div class="stat"><div class="stat-icon">📚</div><h2 id="totalChapters">0</h2><p>Total chapters</p></div>
-    <div class="stat"><div class="stat-icon">✅</div><h2 id="doneChapters">0</h2><p>Completed chapters</p></div>
-    <div class="stat"><div class="stat-icon">📊</div><h2 id="overall">0%</h2><p>Overall progress</p></div>
-  </div>
+  <!-- STUDY PLANNER PAGE -->
+  <section class="page" id="page-planner">
+    <div class="page-heading">
+      <h1>📅 Study Planner</h1>
+      <p>Organise your daily study tasks and track your completion.</p>
+    </div>
 
-  <section class="panel">
-    <div class="panel-heading">
-      <h2>Overall Learning Progress</h2>
-      <span class="pill" id="progressPill">0%</span>
-    </div>
-    <div class="track"><div class="fill" id="overallBar" style="width:0%"></div></div>
-    <div class="progress-label">
-      <span id="completedText">0 chapters completed</span>
-      <span id="remainingText">0 remaining</span>
-    </div>
+    <section class="panel">
+      <div class="panel-heading">
+        <h2>Daily Study Planner</h2>
+        <span class="pill">V1.2</span>
+      </div>
+      <p class="planner-intro">Plan your study sessions, set deadlines and keep track of what you complete.</p>
+
+      <div class="daily-summary">
+        <div class="daily-box"><strong id="todayTotal">0</strong><span>Today's tasks</span></div>
+        <div class="daily-box"><strong id="todayDone">0</strong><span>Completed today</span></div>
+        <div class="daily-box"><strong id="todayPercent">0%</strong><span>Daily progress</span></div>
+      </div>
+
+      <div class="track"><div class="fill" id="dailyBar" style="width:0%"></div></div>
+
+      <div class="section-title">＋ Add a Study Task</div>
+      <div class="form-grid">
+        <div class="field full">
+          <label>TASK NAME</label>
+          <input id="taskName" maxlength="100" placeholder="e.g. Complete Maths exercise 3.2">
+        </div>
+        <div class="field">
+          <label>SUBJECT</label>
+          <select id="taskSubject"></select>
+        </div>
+        <div class="field">
+          <label>DUE DATE</label>
+          <input type="date" id="taskDate">
+        </div>
+        <div class="field full">
+          <button class="primary-btn" onclick="addTask()">＋ Add Study Task</button>
+        </div>
+      </div>
+
+      <div class="section-title">Your Tasks</div>
+      <div id="taskList"><p class="empty">No study tasks yet. Add your first task above!</p></div>
+
+      <div class="section-title">Completed Task History</div>
+      <div id="taskHistory"><p class="empty">Your completed tasks will appear here.</p></div>
+    </section>
   </section>
 
-  <!-- DAILY STUDY PLANNER -->
-  <section class="panel" id="planner">
-    <div class="panel-heading">
-      <h2>📅 Daily Study Planner</h2>
-      <span class="pill">V1.1 NEW</span>
+  <!-- SUBJECTS PAGE -->
+  <section class="page" id="page-subjects">
+    <div class="page-heading">
+      <h1>▦ My Subjects</h1>
+      <p>View your subjects, track chapter completion and monitor individual progress.</p>
     </div>
-    <p class="planner-intro">Plan your study sessions, set deadlines and keep track of what you complete.</p>
-
-    <div class="daily-summary">
-      <div class="daily-box"><strong id="todayTotal">0</strong><span>Today's tasks</span></div>
-      <div class="daily-box"><strong id="todayDone">0</strong><span>Completed today</span></div>
-      <div class="daily-box"><strong id="todayPercent">0%</strong><span>Daily progress</span></div>
-    </div>
-
-    <div class="track"><div class="fill" id="dailyBar" style="width:0%"></div></div>
-
-    <div class="section-title">＋ Add a Study Task</div>
-    <div class="form-grid">
-      <div class="field full">
-        <label>TASK NAME</label>
-        <input id="taskName" maxlength="100" placeholder="e.g. Complete Maths exercise 3.2">
-      </div>
-      <div class="field">
-        <label>SUBJECT</label>
-        <select id="taskSubject"></select>
-      </div>
-      <div class="field">
-        <label>DUE DATE</label>
-        <input type="date" id="taskDate">
-      </div>
-      <div class="field full">
-        <button class="primary-btn" onclick="addTask()">＋ Add Study Task</button>
-      </div>
-    </div>
-
-    <div class="section-title">Your Tasks</div>
-    <div id="taskList"><p class="empty">No study tasks yet. Add your first task above!</p></div>
-
-    <div class="section-title">Completed Task History</div>
-    <div id="taskHistory"><p class="empty">Your completed tasks will appear here.</p></div>
+    <div class="subject-grid" id="subjectGrid"></div>
   </section>
 
-  <!-- SUBJECTS -->
-  <div class="section-title" id="subjects">My Subjects</div>
-  <div class="subject-grid" id="subjectGrid"></div>
-
-  <!-- CUSTOM CHAPTER -->
-  <section class="panel" id="addchapter">
-    <div class="panel-heading"><h2>＋ Add a Custom Chapter</h2><span class="pill">PERSONALISE</span></div>
-    <div class="form-grid">
-      <div class="field full">
-        <label>SELECT SUBJECT</label>
-        <select id="chapterSubject"></select>
-      </div>
-      <div class="field full">
-        <label>CHAPTER NAME</label>
-        <input id="chapterName" placeholder="e.g. Triangles">
-      </div>
-      <div class="field full">
-        <button class="primary-btn" onclick="addChapter()">+ Add Chapter</button>
-      </div>
+  <!-- ADD CHAPTER PAGE -->
+  <section class="page" id="page-addchapter">
+    <div class="page-heading">
+      <h1>＋ Add Chapters</h1>
+      <p>Personalise your workspace by adding your own chapters.</p>
     </div>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <h2>Add a Custom Chapter</h2>
+        <span class="pill">PERSONALISE</span>
+      </div>
+      <div class="form-grid">
+        <div class="field full">
+          <label>SELECT SUBJECT</label>
+          <select id="chapterSubject"></select>
+        </div>
+        <div class="field full">
+          <label>CHAPTER NAME</label>
+          <input id="chapterName" placeholder="e.g. Triangles">
+        </div>
+        <div class="field full">
+          <button class="primary-btn" onclick="addChapter()">+ Add Chapter</button>
+        </div>
+      </div>
+    </section>
   </section>
 
-  <!-- TEST TRACKER -->
-  <section class="panel" id="tests">
-    <div class="panel-heading"><h2>📊 Test Performance</h2><span class="pill">MARKS TRACKER</span></div>
-    <div class="form-grid">
-      <div class="field full">
-        <label>TEST NAME</label>
-        <input id="testName" placeholder="e.g. Mathematics Test 1">
-      </div>
-      <div class="field full">
-        <label>SUBJECT</label>
-        <select id="testSubject"></select>
-      </div>
-      <div class="field">
-        <label>MARKS OBTAINED</label>
-        <input id="obtained" type="number" min="0" placeholder="45">
-      </div>
-      <div class="field">
-        <label>MAXIMUM MARKS</label>
-        <input id="maximum" type="number" min="1" placeholder="50">
-      </div>
-      <div class="field full">
-        <button class="primary-btn" onclick="addTest()">+ Save Test Result</button>
-      </div>
+  <!-- TEST TRACKER PAGE -->
+  <section class="page" id="page-tests">
+    <div class="page-heading">
+      <h1>📊 Test Tracker</h1>
+      <p>Record your test marks and monitor your academic performance.</p>
     </div>
 
-    <div class="section-title">Your Test History</div>
-    <div id="testResults"><p class="empty">No test results recorded yet.</p></div>
-    <div class="result">
-      <strong>Average Test Percentage</strong>
-      <h2 id="average">0%</h2>
-      <p>Average of your recorded test percentages.</p>
-    </div>
+    <section class="panel">
+      <div class="panel-heading">
+        <h2>Test Performance</h2>
+        <span class="pill">MARKS TRACKER</span>
+      </div>
+      <div class="form-grid">
+        <div class="field full">
+          <label>TEST NAME</label>
+          <input id="testName" placeholder="e.g. Mathematics Test 1">
+        </div>
+        <div class="field full">
+          <label>SUBJECT</label>
+          <select id="testSubject"></select>
+        </div>
+        <div class="field">
+          <label>MARKS OBTAINED</label>
+          <input id="obtained" type="number" min="0" placeholder="45">
+        </div>
+        <div class="field">
+          <label>MAXIMUM MARKS</label>
+          <input id="maximum" type="number" min="1" placeholder="50">
+        </div>
+        <div class="field full">
+          <button class="primary-btn" onclick="addTest()">+ Save Test Result</button>
+        </div>
+      </div>
+
+      <div class="section-title">Your Test History</div>
+      <div id="testResults"><p class="empty">No test results recorded yet.</p></div>
+      <div class="result">
+        <strong>Average Test Percentage</strong>
+        <h2 id="average">0%</h2>
+        <p>Average of your recorded test percentages.</p>
+      </div>
+    </section>
   </section>
 
-  <!-- ABOUT -->
-  <section class="about-box" id="about">
-    <h2>ⓘ About STUDYTRACK</h2>
-    <p>STUDYTRACK is a student-focused learning and productivity application designed to help students organise their studies, track chapter completion and monitor academic progress.</p>
-    <p>This application is currently under development. Features and content may be updated as the platform evolves.</p>
-    <p><strong>Ownership & Copyright Notice:</strong> All original content, design and code in STUDYTRACK are the intellectual property of its owner, Krishna G. Patil. No part of this application may be copied, reproduced, redistributed or used without prior permission from the owner.</p>
-    <p>© 2026 STUDYTRACK. All rights reserved.</p>
+  <!-- ABOUT PAGE -->
+  <section class="page" id="page-about">
+    <div class="page-heading">
+      <h1>ⓘ About STUDYTRACK</h1>
+      <p>Learn more about this student workspace.</p>
+    </div>
+    <section class="about-box">
+      <h2>About STUDYTRACK</h2>
+      <p>STUDYTRACK is a student-focused learning and productivity application designed to help students organise their studies, track chapter completion and monitor academic progress.</p>
+      <p>This application is currently under development. Features and content may be updated as the platform evolves.</p>
+      <p><strong>Ownership & Copyright Notice:</strong> All original content, design and code in STUDYTRACK are the intellectual property of its owner, Krishna G. Patil. No part of this application may be copied, reproduced, redistributed or used without prior permission from the owner.</p>
+      <p>© 2026 STUDYTRACK. All rights reserved.</p>
+    </section>
   </section>
 
   <footer><strong>STUDYTRACK</strong><br>Your learning. Your progress. Your success.</footer>
@@ -337,6 +394,46 @@ function changeName(){
   alert("Your name has been updated!");
 }
 
+/* MULTI-PAGE NAVIGATION */
+
+const pageNames={
+  dashboard:"DASHBOARD",
+  planner:"STUDY PLANNER",
+  subjects:"MY SUBJECTS",
+  addchapter:"ADD CHAPTERS",
+  tests:"TEST TRACKER",
+  about:"ABOUT STUDYTRACK"
+};
+
+function showPage(pageName){
+  const page=document.getElementById("page-"+pageName);
+  if(!page)return;
+
+  document.querySelectorAll(".page").forEach(section=>{
+    section.classList.remove("active-page");
+  });
+
+  page.classList.add("active-page");
+
+  document.querySelectorAll(".nav-link").forEach(link=>{
+    link.classList.toggle("active",link.dataset.page===pageName);
+  });
+
+  document.getElementById("breadcrumb").textContent=
+    "STUDENT WORKSPACE / "+pageNames[pageName];
+
+  history.replaceState(null,"","#"+pageName);
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".nav-link[data-page]").forEach(link=>{
+  link.addEventListener("click",event=>{
+    event.preventDefault();
+    showPage(link.dataset.page);
+  });
+});
+
 /* DEFAULT SUBJECTS */
 
 const defaultSubjects=[
@@ -348,10 +445,7 @@ const defaultSubjects=[
   {name:"Information Technology",icon:"💻",chapters:["Digital Documentation","DBMS","Spreadsheets"]}
 ];
 
-/* DATA STORAGE
-   Existing studyTrackV05 data is retained.
-   Planner tasks are stored in studyTrackTasksV1.
-*/
+/* DATA STORAGE - ORIGINAL KEYS PRESERVED */
 
 function loadData(){
   try{
@@ -378,7 +472,7 @@ function saveData(){
   }catch(e){alert("Unable to save data in this browser.")}
 }
 
-/* PLANNER DATA */
+/* PLANNER DATA - ORIGINAL KEY PRESERVED */
 
 function loadTasks(){
   try{
@@ -552,6 +646,7 @@ function addChapter(){
   input.value="";
   saveData();
   renderSubjects();
+  alert("Chapter added successfully!");
 }
 
 /* ADD STUDY TASK */
@@ -794,15 +889,6 @@ function renderTests(){
   document.getElementById("average").textContent=average+"%";
 }
 
-/* NAVIGATION HIGHLIGHT */
-
-document.querySelectorAll(".nav-link[href^='#']").forEach(link=>{
-  link.addEventListener("click",()=>{
-    document.querySelectorAll(".nav-link").forEach(item=>item.classList.remove("active"));
-    link.classList.add("active");
-  });
-});
-
 /* INITIALISE */
 
 updateNameDisplay();
@@ -810,6 +896,15 @@ renderSubjects();
 renderTests();
 renderTasks();
 document.getElementById("taskDate").value=localDateString();
+
+/* OPEN PAGE FROM URL OR DEFAULT TO DASHBOARD */
+
+const initialPage=location.hash.replace("#","");
+if(pageNames[initialPage]){
+  showPage(initialPage);
+}else{
+  showPage("dashboard");
+}
 
 </script>
 </body>
