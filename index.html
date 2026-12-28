@@ -3,11 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#315bea">
-<meta name="description" content="STUDYTRACK is your personal student workspace to organise subjects, track chapters, plan study tasks and monitor test performance.">
-<title>STUDYTRACK | STUDENT WORKSPACE</title>
-<link rel="icon" type="image/png" href="studytrack-logo.png">
-<link rel="apple-touch-icon" href="studytrack-logo.png">
+<title>STUDYTRACK | Student Workspace</title>
+
+<link rel="icon" type="image/png" href="1798431481522.png">
+<link rel="apple-touch-icon" href="1798431481522.png">
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -20,6 +19,8 @@
   --orange:#f59e0b;
   --dark:#1e2b4d;
   --muted:#71809d;
+  --bg:#f3f5ff;
+  --white:#ffffff;
   --line:#e5eaff;
 }
 
@@ -34,89 +35,108 @@ body {
 
 button,input,select {font:inherit}
 button {cursor:pointer;border:0}
+
 .app {display:flex;min-height:100vh}
 
 .sidebar {
-  width:250px;flex-shrink:0;
+  width:250px;
+  flex-shrink:0;
   background:linear-gradient(180deg,#fff,#f0f2ff);
   border-right:1px solid #e1e6ff;
   padding:24px 16px;
-  display:flex;flex-direction:column;
-  position:fixed;top:0;bottom:0;left:0;
-  z-index:20;overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  top:0;bottom:0;left:0;
+  z-index:20;
 }
 
 .brand {
-  display:flex;align-items:center;
-  gap:12px;padding:4px 8px 25px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:4px 8px 25px;
 }
 
-.brand-logo {
-  width:45px;height:45px;
-  object-fit:contain;border-radius:13px;
-  background:#fff;
+.logo {
+  width:43px;
+  height:43px;
+  flex-shrink:0;
+  object-fit:contain;
+  border-radius:14px;
+  display:block;
+  background:transparent;
 }
 
 .brand h2 {font-size:19px;font-weight:800;letter-spacing:-.5px}
-.brand small {
-  display:block;color:#8792ae;
-  font-size:10px;margin-top:3px;letter-spacing:1px;
-}
+.brand small {display:block;color:#8792ae;font-size:10px;margin-top:3px;letter-spacing:1px}
 
 .nav-label {
-  font-size:10px;color:#9aa5bf;
-  font-weight:800;letter-spacing:1.5px;
+  font-size:10px;
+  color:#9aa5bf;
+  font-weight:800;
+  letter-spacing:1.5px;
   padding:12px 12px 8px;
 }
 
 .nav-link {
-  width:100%;padding:12px 13px;
-  border-radius:11px;background:transparent;
-  color:#66738e;text-align:left;
-  margin:3px 0;font-size:13px;font-weight:600;
+  width:100%;
+  padding:12px 13px;
+  border-radius:11px;
+  background:transparent;
+  color:#66738e;
+  text-align:left;
+  margin:3px 0;
+  font-size:13px;
+  font-weight:600;
   transition:.2s;
 }
 
 .nav-link:hover {background:#e9edff;color:#4359d8}
-
 .nav-link.active {
   background:linear-gradient(100deg,#4169f5,#8655ed);
-  color:white;box-shadow:0 5px 15px #4169f533;
+  color:white;
+  box-shadow:0 5px 15px #4169f533;
 }
 
 .sidebar-bottom {
-  margin-top:auto;padding:15px;
+  margin-top:auto;
+  padding:15px;
   border-radius:14px;
   background:linear-gradient(135deg,#e5edff,#f5eaff);
-  color:#5362a0;font-size:11px;line-height:1.7;
+  color:#5362a0;
+  font-size:11px;
+  line-height:1.7;
 }
 
 .main {
-  margin-left:250px;width:calc(100% - 250px);
-  padding:26px 32px 45px;max-width:1600px;
+  margin-left:250px;
+  width:calc(100% - 250px);
+  padding:26px 32px 45px;
+  max-width:1600px;
 }
 
 .topbar {
-  display:flex;justify-content:space-between;
-  align-items:center;gap:15px;margin-bottom:26px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:26px;
 }
 
 .breadcrumb {font-size:12px;color:#8490aa}
-
 .profile {
   display:flex;align-items:center;gap:10px;
   background:#fff;padding:8px 13px;
   border-radius:30px;border:1px solid var(--line);
   box-shadow:0 3px 12px #263b7209;
 }
-
 .avatar {
   width:34px;height:34px;border-radius:50%;
   display:grid;place-items:center;
   background:linear-gradient(135deg,#4169f5,#bd65e9);
   color:white;font-weight:800;
 }
-
 .profile-name {font-size:12px;font-weight:700}
 .edit-name {font-size:10px;color:#6578d9;background:none;margin-left:5px}
 
@@ -128,31 +148,33 @@ button {cursor:pointer;border:0}
 .page-heading p {font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6}
 
 .welcome {
-  padding:27px;border-radius:20px;
+  padding:27px;
+  border-radius:20px;
   background:linear-gradient(115deg,#315bea,#7654e9,#a855f7);
-  color:white;box-shadow:0 12px 28px #6259e533;
-  margin-bottom:23px;position:relative;overflow:hidden;
+  color:white;
+  box-shadow:0 12px 28px #6259e533;
+  margin-bottom:23px;
+  position:relative;overflow:hidden;
 }
-
 .welcome:after {
-  content:"✦";position:absolute;right:35px;top:-15px;
+  content:"✦";
+  position:absolute;right:35px;top:-15px;
   font-size:125px;color:#ffffff20;
 }
-
 .welcome h1 {font-size:25px;margin-bottom:9px;position:relative;z-index:1}
 .welcome p {font-size:12px;opacity:.9;line-height:1.7;position:relative;z-index:1}
 
 .stats {
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:15px;margin-bottom:22px;
 }
-
 .stat {
   border-radius:16px;padding:19px;
   box-shadow:0 5px 18px #263b7210;
-  border:1px solid #fff;transition:.2s;
+  border:1px solid #ffffff;
+  transition:.2s;
 }
-
 .stat:hover {transform:translateY(-3px)}
 .stat:nth-child(1){background:linear-gradient(135deg,#e5edff,#fff);border-left:5px solid #4169f5}
 .stat:nth-child(2){background:linear-gradient(135deg,#dcfce9,#fff);border-left:5px solid #22c55e}
@@ -165,16 +187,15 @@ button {cursor:pointer;border:0}
 
 .panel {
   background:linear-gradient(145deg,#fff,#fbfcff);
-  border:1px solid #e1e8ff;border-radius:17px;
-  padding:20px;box-shadow:0 6px 22px #263b720b;
+  border:1px solid #e1e8ff;
+  border-radius:17px;padding:20px;
+  box-shadow:0 6px 22px #263b720b;
   margin-bottom:19px;
 }
-
 .panel-heading {
   display:flex;justify-content:space-between;
   align-items:center;gap:10px;margin-bottom:17px;
 }
-
 .panel-heading h2 {font-size:15px;color:#263b78}
 .panel-heading span {font-size:10px;color:#8792aa}
 
@@ -182,26 +203,24 @@ button {cursor:pointer;border:0}
   height:11px;background:#e7eaff;
   border-radius:20px;overflow:hidden;margin:12px 0;
 }
-
 .progress-fill {
   height:100%;width:0;
   background:linear-gradient(90deg,#4169f5,#8b5cf6,#ec4899);
   border-radius:20px;transition:.3s;
 }
-
 .muted {font-size:11px;color:var(--muted);line-height:1.7}
 
 .subject-grid {
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:15px;
 }
-
 .subject-card {
   border-radius:16px;padding:17px;
   border:1px solid #fff;
-  box-shadow:0 5px 18px #263b7210;transition:.2s;
+  box-shadow:0 5px 18px #263b7210;
+  transition:.2s;
 }
-
 .subject-card:hover {transform:translateY(-3px)}
 .subject-card:nth-child(6n+1){background:linear-gradient(145deg,#e8efff,#fff);border-top:5px solid #4169f5}
 .subject-card:nth-child(6n+2){background:linear-gradient(145deg,#e1faee,#fff);border-top:5px solid #22c55e}
@@ -209,7 +228,6 @@ button {cursor:pointer;border:0}
 .subject-card:nth-child(6n+4){background:linear-gradient(145deg,#fce7f3,#fff);border-top:5px solid #ec4899}
 .subject-card:nth-child(6n+5){background:linear-gradient(145deg,#ede9fe,#fff);border-top:5px solid #8b5cf6}
 .subject-card:nth-child(6n){background:linear-gradient(145deg,#dff7ff,#fff);border-top:5px solid #06b6d4}
-
 .subject-icon {font-size:25px;margin-bottom:12px}
 .subject-card h3 {font-size:14px;margin-bottom:6px}
 .subject-card p {font-size:10px;color:#7b88a2}
@@ -217,9 +235,9 @@ button {cursor:pointer;border:0}
 
 .btn {
   padding:10px 15px;border-radius:9px;
-  font-size:11px;font-weight:700;transition:.2s;
+  font-size:11px;font-weight:700;
+  transition:.2s;
 }
-
 .btn:hover {transform:translateY(-2px)}
 .primary-btn {background:linear-gradient(100deg,#4169f5,#7958ed);color:white;box-shadow:0 5px 13px #4169f533}
 .secondary-btn {background:linear-gradient(100deg,#e5edff,#f0e8ff);color:#5749d5}
@@ -230,28 +248,25 @@ button {cursor:pointer;border:0}
 
 .field {margin-bottom:12px}
 .field label {display:block;font-size:10px;font-weight:700;color:#66738e;margin-bottom:6px}
-
 .field input,.field select {
   width:100%;padding:11px 12px;
   border:1px solid #dce4ff;border-radius:9px;
   background:#fbfcff;color:#263b78;
   outline:none;font-size:12px;
 }
-
 .field input:focus,.field select:focus {
   border-color:#7964f5;box-shadow:0 0 0 3px #7964f51c;
 }
-
 .form-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .form-actions {display:flex;gap:8px;flex-wrap:wrap}
-.chapter-list {margin-top:13px}
 
+.chapter-list {margin-top:13px}
 .chapter {
   display:flex;align-items:flex-start;gap:10px;
   padding:10px 7px;border-top:1px solid #e8edfa;
-  font-size:12px;color:#53617e;line-height:1.5;
+  font-size:12px;color:#53617e;
+  line-height:1.5;
 }
-
 .chapter input {accent-color:#4169f5;width:16px;height:16px;flex-shrink:0;margin-top:1px}
 .chapter.done span {text-decoration:line-through;color:#9aa5b8}
 
@@ -260,19 +275,16 @@ button {cursor:pointer;border:0}
   border:1px solid #e1e8ff;border-radius:11px;
   padding:13px;margin:9px 0;
 }
-
 .task-item {display:flex;justify-content:space-between;gap:12px;align-items:center}
 .task-item.completed {background:linear-gradient(100deg,#e7faee,#f5fff8);border-color:#c6efd5}
 .task-item h4 {font-size:12px;margin-bottom:5px}
 .task-item p {font-size:10px;color:#8290a9}
 .task-actions {display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .task-actions button {padding:7px 9px;border-radius:7px;font-size:10px;font-weight:700}
-
 .status {
   display:inline-block;padding:5px 8px;border-radius:20px;
   font-size:9px;font-weight:700;margin-top:5px;
 }
-
 .status-today {background:#e4edff;color:#315bea}
 .status-overdue {background:#ffe5e8;color:#d52f49}
 .status-done {background:#dcfce9;color:#168344}
@@ -290,13 +302,11 @@ button {cursor:pointer;border:0}
 .daily-box:nth-child(3) strong{color:#9333ea}
 
 .intel-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-
 .intel-card {
   padding:18px;border-radius:14px;
   background:linear-gradient(145deg,#e5edff,#fff);
   border-left:4px solid #4169f5;
 }
-
 .intel-card:nth-child(4n+2){background:linear-gradient(145deg,#e0faed,#fff);border-left-color:#22c55e}
 .intel-card:nth-child(4n+3){background:linear-gradient(145deg,#fff0df,#fff);border-left-color:#f59e0b}
 .intel-card:nth-child(4n){background:linear-gradient(145deg,#f3e8ff,#fff);border-left-color:#a855f7}
@@ -309,7 +319,6 @@ button {cursor:pointer;border:0}
   border:1px solid #dce6ff;border-left:5px solid #6685f5;
   border-radius:11px;padding:13px;margin:10px 0;
 }
-
 .tree-subject h4 {font-size:12px;margin-bottom:9px}
 .tree-nodes {display:flex;flex-wrap:wrap;gap:7px}
 .tree-node {background:#edf0f8;color:#78839b;padding:7px 9px;border-radius:7px;font-size:9px}
@@ -321,7 +330,6 @@ button {cursor:pointer;border:0}
   border:1px solid #d9d5ff;border-radius:14px;
   padding:19px;margin-top:15px;
 }
-
 .sim-result h3 {color:#5741cb;font-size:17px;margin-bottom:8px}
 .sim-result p {font-size:11px;color:#4d5475;line-height:1.8}
 
@@ -332,24 +340,18 @@ button {cursor:pointer;border:0}
 }
 
 .empty {
-  padding:22px;text-align:center;color:#929db3;
-  font-size:11px;background:#f8faff;border-radius:11px;
+  padding:22px;text-align:center;
+  color:#929db3;font-size:11px;
+  background:#f8faff;border-radius:11px;
 }
 
 .about-box {
   background:linear-gradient(145deg,#fff,#f0f4ff);
-  border:1px solid #dce5ff;padding:24px;
-  border-radius:16px;line-height:1.9;
-  font-size:12px;color:#66738e;
+  border:1px solid #dce5ff;
+  padding:24px;border-radius:16px;
+  line-height:1.9;font-size:12px;color:#66738e;
 }
-
 .about-box h2 {color:#315bea;margin-bottom:12px;font-size:19px}
-.about-box strong {color:#34436c}
-
-.about-logo {
-  display:block;width:min(190px,60%);
-  height:auto;object-fit:contain;margin:0 auto 18px;
-}
 
 .mobile-menu {display:none}
 
@@ -358,9 +360,11 @@ button {cursor:pointer;border:0}
   .main {margin-left:215px;width:calc(100% - 215px);padding:22px}
   .subject-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
 @media(max-width:650px) {
-  .sidebar {display:none;width:250px;box-shadow:10px 0 30px #17255422}
+  .sidebar {
+    display:none;width:250px;
+    box-shadow:10px 0 30px #17255422;
+  }
   .sidebar.open {display:flex}
   .main {margin-left:0;width:100%;padding:16px}
   .mobile-menu {display:block}
@@ -381,11 +385,8 @@ button {cursor:pointer;border:0}
 
 <aside class="sidebar" id="sidebar">
   <div class="brand">
-    <img class="brand-logo" src="studytrack-logo.png" alt="STUDYTRACK logo" onerror="this.style.display='none'">
-    <div>
-      <h2>STUDYTRACK</h2>
-      <small>YOUR STUDENT WORKSPACE</small>
-    </div>
+    <img class="logo" src="1798431481522.png" alt="STUDYTRACK Logo">
+    <div><h2>STUDYTRACK</h2><small>YOUR STUDENT WORKSPACE</small></div>
   </div>
 
   <div class="nav-label">WORKSPACE</div>
@@ -406,253 +407,259 @@ button {cursor:pointer;border:0}
 </aside>
 
 <main class="main">
-<div class="topbar">
-  <div>
-    <button class="btn secondary-btn mobile-menu" onclick="toggleMenu()">☰ Menu</button>
-    <div class="breadcrumb" id="breadcrumb">Workspace / Dashboard</div>
-  </div>
-  <div class="profile">
-    <div class="avatar" id="avatar">S</div>
+  <div class="topbar">
     <div>
-      <div class="profile-name" id="profileName">Student</div>
-      <button class="edit-name" onclick="changeName()">Edit Name</button>
+      <button class="btn secondary-btn mobile-menu" onclick="toggleMenu()">☰ Menu</button>
+      <div class="breadcrumb" id="breadcrumb">Workspace / Dashboard</div>
     </div>
-  </div>
-</div>
-
-<section class="page active-page" id="dashboard">
-  <div class="welcome">
-    <h1 id="welcomeTitle">Welcome to STUDYTRACK! 👋</h1>
-    <p>Your personal student workspace. Plan better, track progress and keep improving every day.</p>
-  </div>
-
-  <div class="stats">
-    <div class="stat"><span>📚 TOTAL CHAPTERS</span><h2 id="totalChapters">0</h2></div>
-    <div class="stat"><span>✅ COMPLETED CHAPTERS</span><h2 id="completedChapters">0</h2></div>
-    <div class="stat"><span>🚀 OVERALL PROGRESS</span><h2 id="overallPercent">0%</h2></div>
-  </div>
-
-  <div class="panel">
-    <div class="panel-heading"><h2>🎯 Overall Academic Progress</h2><span id="progressLabel">0% completed</span></div>
-    <div class="progress-track"><div class="progress-fill" id="overallBar"></div></div>
-    <p class="muted">Your progress is calculated from the chapters you mark as completed.</p>
-  </div>
-
-  <div class="panel">
-    <div class="panel-heading"><h2>📚 Your Subjects</h2><span id="dashboardSubjectCount">Your learning areas</span></div>
-    <div class="subject-grid" id="dashboardSubjects"></div>
-  </div>
-</section>
-
-<section class="page" id="planner">
-  <div class="page-heading">
-    <h1>📅 Daily Study Planner</h1>
-    <p>Organise your study tasks and stay on top of your daily goals.</p>
-  </div>
-
-  <div class="daily-grid">
-    <div class="daily-box"><span>📌 Today's Tasks</span><strong id="todayCount">0</strong></div>
-    <div class="daily-box"><span>✅ Completed Today</span><strong id="doneToday">0</strong></div>
-    <div class="daily-box"><span>⚡ Daily Progress</span><strong id="dailyPercent">0%</strong></div>
-  </div>
-
-  <div class="panel">
-    <div class="panel-heading"><h2>📈 Today's Progress</h2></div>
-    <div class="progress-track"><div class="progress-fill" id="dailyBar"></div></div>
-    <p class="muted">Complete your planned tasks to improve your daily progress.</p>
-  </div>
-
-  <div class="panel">
-    <div class="panel-heading"><h2>➕ Add a Study Task</h2></div>
-    <div class="form-grid">
-      <div class="field"><label>Task Name</label><input id="taskName" placeholder="e.g. Revise Statistics"></div>
-      <div class="field"><label>Subject</label><select id="taskSubject"></select></div>
-      <div class="field"><label>Due Date</label><input type="date" id="taskDate"></div>
-    </div>
-    <button class="btn primary-btn" onclick="addTask()">+ Add Task</button>
-  </div>
-
-  <div class="panel">
-    <div class="panel-heading"><h2>🚀 Smart Rescue Planner</h2><span>Reschedule overdue tasks</span></div>
-    <p class="muted">Move unfinished overdue tasks to today and the following days. Completed tasks and future tasks will remain unchanged.</p>
-    <br>
-    <button class="btn orange-btn" onclick="rescueTasks()">⚡ Rescue My Overdue Tasks</button>
-    <div id="rescueMessage" class="muted" style="margin-top:12px"></div>
-  </div>
-
-  <div class="panel">
-    <div class="panel-heading"><h2>⏳ Pending Tasks</h2><span id="pendingCount">0 tasks</span></div>
-    <div id="pendingTasks"></div>
-  </div>
-
-  <div class="panel">
-    <div class="panel-heading"><h2>🏆 Completed Tasks</h2></div>
-    <div id="completedTasks"></div>
-  </div>
-</section>
-
-<section class="page" id="subjects">
-  <div class="page-heading">
-    <h1>📚 My Subjects</h1>
-    <p>Track your chapter completion and manage your learning areas.</p>
-  </div>
-
-  <div class="panel">
-    <div class="panel-heading"><h2>➕ Add a New Subject</h2><span>Customise your workspace</span></div>
-    <div class="form-grid">
-      <div class="field">
-        <label>Subject Name</label>
-        <input id="newSubjectName" placeholder="e.g. Computer Science">
-      </div>
-      <div class="field">
-        <label>Choose an Icon</label>
-        <select id="newSubjectIcon">
-          <option value="📚">📚 Books</option>
-          <option value="📐">📐 Mathematics</option>
-          <option value="🔬">🔬 Science</option>
-          <option value="🌍">🌍 Social Science</option>
-          <option value="📖">📖 English</option>
-          <option value="✍️">✍️ Language</option>
-          <option value="💻">💻 Technology</option>
-          <option value="🎨">🎨 Arts</option>
-          <option value="⚽">⚽ Sports</option>
-          <option value="🧪">🧪 Laboratory</option>
-          <option value="⭐">⭐ Other</option>
-        </select>
+    <div class="profile">
+      <div class="avatar" id="avatar">S</div>
+      <div>
+        <div class="profile-name" id="profileName">Student</div>
+        <button class="edit-name" onclick="changeName()">Edit Name</button>
       </div>
     </div>
-    <button class="btn primary-btn" onclick="addSubject()">+ Add Subject</button>
   </div>
 
-  <div class="panel">
-    <div class="panel-heading"><h2>🗑️ Remove an Existing Subject</h2><span>Manage your subjects</span></div>
-    <div class="field">
-      <label>Select Subject</label>
-      <select id="removeSubjectSelect"></select>
+  <!-- DASHBOARD -->
+  <section class="page active-page" id="dashboard">
+    <div class="welcome">
+      <h1 id="welcomeTitle">Welcome to STUDYTRACK! 👋</h1>
+      <p>Your personal student workspace. Plan better, track progress and keep improving every day.</p>
     </div>
-    <button class="btn danger-btn" onclick="removeSubject()">Remove Selected Subject</button>
-    <p class="muted" style="margin-top:10px">Removing a subject also removes its chapter progress. Related planner tasks and test records are not deleted.</p>
-  </div>
 
-  <div class="panel">
-    <div class="panel-heading"><h2>📖 All Your Subjects & Chapters</h2><span>Tick chapters directly below</span></div>
-    <div class="subject-grid" id="subjectCards"></div>
-  </div>
-</section>
-
-<section class="page" id="chapters">
-  <div class="page-heading">
-    <h1>✏️ Custom Chapter Manager</h1>
-    <p>Add your own chapters and customise your learning tracker.</p>
-  </div>
-  <div class="panel">
-    <div class="panel-heading"><h2>➕ Add a Chapter</h2></div>
-    <div class="form-grid">
-      <div class="field"><label>Choose Subject</label><select id="chapterSubject"></select></div>
-      <div class="field"><label>Chapter Name</label><input id="chapterName" placeholder="Enter chapter name"></div>
+    <div class="stats">
+      <div class="stat"><span>📚 TOTAL CHAPTERS</span><h2 id="totalChapters">0</h2></div>
+      <div class="stat"><span>✅ COMPLETED CHAPTERS</span><h2 id="completedChapters">0</h2></div>
+      <div class="stat"><span>🚀 OVERALL PROGRESS</span><h2 id="overallPercent">0%</h2></div>
     </div>
-    <button class="btn primary-btn" onclick="addChapter()">Add Chapter</button>
-  </div>
-  <div class="panel">
-    <div class="panel-heading"><h2>📖 Manage Chapters</h2></div>
-    <div id="manageChapters"></div>
-  </div>
-</section>
 
-<section class="page" id="tests">
-  <div class="page-heading">
-    <h1>📊 Test Tracker</h1>
-    <p>Record your test results and monitor your performance.</p>
-  </div>
-  <div class="stats">
-    <div class="stat"><span>📝 TOTAL TESTS</span><h2 id="testCount">0</h2></div>
-    <div class="stat"><span>🎯 AVERAGE SCORE</span><h2 id="average">0%</h2></div>
-    <div class="stat"><span>🏅 BEST SCORE</span><h2 id="bestScore">0%</h2></div>
-  </div>
-  <div class="panel">
-    <div class="panel-heading"><h2>➕ Record a Test</h2></div>
-    <div class="form-grid">
-      <div class="field"><label>Test Name</label><input id="testName" placeholder="e.g. Mathematics Unit Test"></div>
-      <div class="field"><label>Subject</label><select id="testSubject"></select></div>
-      <div class="field"><label>Marks Obtained</label><input type="number" id="testMarks" min="0" placeholder="e.g. 45"></div>
-      <div class="field"><label>Maximum Marks</label><input type="number" id="maxMarks" min="1" placeholder="e.g. 50"></div>
+    <div class="panel">
+      <div class="panel-heading"><h2>🎯 Overall Academic Progress</h2><span id="progressLabel">0% completed</span></div>
+      <div class="progress-track"><div class="progress-fill" id="overallBar"></div></div>
+      <p class="muted">Your progress is calculated from the chapters you mark as completed.</p>
     </div>
-    <button class="btn primary-btn" onclick="addTest()">Save Test Result</button>
-  </div>
-  <div class="panel">
-    <div class="panel-heading"><h2>📋 Test History</h2></div>
-    <div id="testHistory"></div>
-  </div>
-</section>
 
-<section class="page" id="intelligence">
-  <div class="page-heading">
-    <h1>🧠 Study Intelligence</h1>
-    <p>Understand your progress, discover focus areas and explore possible study scenarios.</p>
-  </div>
-
-  <div class="panel">
-    <div class="panel-heading"><h2>🧬 Your Study DNA</h2><span>Based on your tracker data</span></div>
-    <div class="intel-grid">
-      <div class="intel-card"><span>Chapter Completion</span><h2 id="dnaCompletion">0%</h2><p>Share of all chapters marked complete.</p></div>
-      <div class="intel-card"><span>Test Average</span><h2 id="dnaAverage">0%</h2><p>Average percentage across recorded tests.</p></div>
-      <div class="intel-card"><span>Chapters Remaining</span><h2 id="dnaRemaining">0</h2><p>Chapters that are not yet completed.</p></div>
-      <div class="intel-card"><span>Tasks Completed</span><h2 id="dnaTasks">0</h2><p>Total study planner tasks completed.</p></div>
+    <div class="panel">
+      <div class="panel-heading"><h2>📚 Your Subjects</h2><span id="dashboardSubjectCount">Your learning areas</span></div>
+      <div class="subject-grid" id="dashboardSubjects"></div>
     </div>
-  </div>
+  </section>
 
-  <div class="panel">
-    <div class="panel-heading"><h2>🎯 Recommended Focus Areas</h2></div>
-    <div id="focusAreas"></div>
-  </div>
-
-  <div class="panel">
-    <div class="panel-heading"><h2>🌳 Knowledge Tree</h2><span>Your chapter journey</span></div>
-    <p class="muted">Green = completed chapter. Blue = next chapter to work on. Grey = not completed yet.</p>
-    <div id="knowledgeTree"></div>
-  </div>
-
-  <div class="panel">
-    <div class="panel-heading"><h2>🏁 Exam Readiness Indicator</h2></div>
-    <div id="readinessScore">0%</div>
-    <div class="progress-track"><div class="progress-fill" id="readinessBar"></div></div>
-    <p class="muted" id="readinessText">This is a planning indicator based on your chapter completion and test records, not a prediction of your exam result.</p>
-  </div>
-
-  <div class="panel">
-    <div class="panel-heading"><h2>🔮 Future Self Simulator</h2><span>Study Scenario Planner</span></div>
-    <p class="muted">Explore how long it could take to finish your remaining chapters at different weekly study rates.</p>
-    <br>
-    <div class="field">
-      <label>How many chapters can you complete per week?</label>
-      <input type="number" id="chaptersPerWeek" min="1" max="100" value="5">
+  <!-- PLANNER -->
+  <section class="page" id="planner">
+    <div class="page-heading">
+      <h1>📅 Daily Study Planner</h1>
+      <p>Organise your study tasks and stay on top of your daily goals.</p>
     </div>
-    <button class="btn pink-btn" onclick="simulateFuture()">✨ Simulate My Future</button>
-    <div class="sim-result" id="simResult">
-      <h3>Your future study scenario awaits!</h3>
-      <p>Enter your weekly chapter target and press the simulation button to see your estimated timeline.</p>
-    </div>
-  </div>
-</section>
 
-<section class="page" id="about">
-  <div class="page-heading">
-    <h1>ℹ️ About STUDYTRACK</h1>
-    <p>Learn more about this student-focused application.</p>
-  </div>
-  <div class="about-box">
-    <img class="about-logo" src="studytrack-logo.png" alt="STUDYTRACK logo" onerror="this.style.display='none'">
-    <h2>STUDYTRACK ✨</h2>
-    <p><strong>STUDYTRACK</strong> is a student productivity and academic tracking application designed to help students organise their studies, monitor progress and plan their learning journey.</p>
-    <br>
-    <p>Features include subject tracking, chapter management, daily planning, test performance tracking and study intelligence tools.</p>
-    <br>
-    <p>This application is purely for students and is still under development. No part of this application or its original design and code should be copied, reproduced or distributed without the notice and permission of its owner, <strong>Krishna G. Patil</strong>.</p>
-    <br>
-    <p><strong>Version:</strong> STUDYTRACK 1.6</p>
-    <p><strong>Purpose:</strong> Learn. Organise. Improve.</p>
-  </div>
-</section>
+    <div class="daily-grid">
+      <div class="daily-box"><span>📌 Today's Tasks</span><strong id="todayCount">0</strong></div>
+      <div class="daily-box"><span>✅ Completed Today</span><strong id="doneToday">0</strong></div>
+      <div class="daily-box"><span>⚡ Daily Progress</span><strong id="dailyPercent">0%</strong></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading"><h2>📈 Today's Progress</h2></div>
+      <div class="progress-track"><div class="progress-fill" id="dailyBar"></div></div>
+      <p class="muted">Complete your planned tasks to improve your daily progress.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading"><h2>➕ Add a Study Task</h2></div>
+      <div class="form-grid">
+        <div class="field"><label>Task Name</label><input id="taskName" placeholder="e.g. Revise Statistics"></div>
+        <div class="field"><label>Subject</label><select id="taskSubject"></select></div>
+        <div class="field"><label>Due Date</label><input type="date" id="taskDate"></div>
+      </div>
+      <button class="btn primary-btn" onclick="addTask()">+ Add Task</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading"><h2>🚀 Smart Rescue Planner</h2><span>Reschedule overdue tasks</span></div>
+      <p class="muted">Move unfinished overdue tasks to today and the following days. Completed tasks and future tasks will remain unchanged.</p>
+      <br>
+      <button class="btn orange-btn" onclick="rescueTasks()">⚡ Rescue My Overdue Tasks</button>
+      <div id="rescueMessage" class="muted" style="margin-top:12px"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading"><h2>⏳ Pending Tasks</h2><span id="pendingCount">0 tasks</span></div>
+      <div id="pendingTasks"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading"><h2>🏆 Completed Tasks</h2></div>
+      <div id="completedTasks"></div>
+    </div>
+  </section>
+
+  <!-- SUBJECTS -->
+  <section class="page" id="subjects">
+    <div class="page-heading">
+      <h1>📚 My Subjects</h1>
+      <p>Track your chapter completion and manage your learning areas.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading"><h2>➕ Add a New Subject</h2><span>Customise your workspace</span></div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Subject Name</label>
+          <input id="newSubjectName" placeholder="e.g. Computer Science">
+        </div>
+        <div class="field">
+          <label>Choose an Icon</label>
+          <select id="newSubjectIcon">
+            <option value="📚">📚 Books</option>
+            <option value="📐">📐 Mathematics</option>
+            <option value="🔬">🔬 Science</option>
+            <option value="🌍">🌍 Social Science</option>
+            <option value="📖">📖 English</option>
+            <option value="✍️">✍️ Language</option>
+            <option value="💻">💻 Technology</option>
+            <option value="🎨">🎨 Arts</option>
+            <option value="⚽">⚽ Sports</option>
+            <option value="🧪">🧪 Laboratory</option>
+            <option value="⭐">⭐ Other</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn primary-btn" onclick="addSubject()">+ Add Subject</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading"><h2>🗑️ Remove an Existing Subject</h2><span>Manage your subjects</span></div>
+      <div class="field">
+        <label>Select Subject</label>
+        <select id="removeSubjectSelect"></select>
+      </div>
+      <button class="btn danger-btn" onclick="removeSubject()">Remove Selected Subject</button>
+      <p class="muted" style="margin-top:10px">Removing a subject also removes its chapter progress. Related planner tasks and test records are not deleted.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading"><h2>📖 All Your Subjects & Chapters</h2><span>Tick chapters directly below</span></div>
+      <div class="subject-grid" id="subjectCards"></div>
+    </div>
+  </section>
+
+  <!-- CUSTOM CHAPTERS -->
+  <section class="page" id="chapters">
+    <div class="page-heading">
+      <h1>✏️ Custom Chapter Manager</h1>
+      <p>Add your own chapters and customise your learning tracker.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-heading"><h2>➕ Add a Chapter</h2></div>
+      <div class="form-grid">
+        <div class="field"><label>Choose Subject</label><select id="chapterSubject"></select></div>
+        <div class="field"><label>Chapter Name</label><input id="chapterName" placeholder="Enter chapter name"></div>
+      </div>
+      <button class="btn primary-btn" onclick="addChapter()">Add Chapter</button>
+    </div>
+    <div class="panel">
+      <div class="panel-heading"><h2>📖 Manage Chapters</h2></div>
+      <div id="manageChapters"></div>
+    </div>
+  </section>
+
+  <!-- TEST TRACKER -->
+  <section class="page" id="tests">
+    <div class="page-heading">
+      <h1>📊 Test Tracker</h1>
+      <p>Record your test results and monitor your performance.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>📝 TOTAL TESTS</span><h2 id="testCount">0</h2></div>
+      <div class="stat"><span>🎯 AVERAGE SCORE</span><h2 id="average">0%</h2></div>
+      <div class="stat"><span>🏅 BEST SCORE</span><h2 id="bestScore">0%</h2></div>
+    </div>
+    <div class="panel">
+      <div class="panel-heading"><h2>➕ Record a Test</h2></div>
+      <div class="form-grid">
+        <div class="field"><label>Test Name</label><input id="testName" placeholder="e.g. Mathematics Unit Test"></div>
+        <div class="field"><label>Subject</label><select id="testSubject"></select></div>
+        <div class="field"><label>Marks Obtained</label><input type="number" id="testMarks" min="0" placeholder="e.g. 45"></div>
+        <div class="field"><label>Maximum Marks</label><input type="number" id="maxMarks" min="1" placeholder="e.g. 50"></div>
+      </div>
+      <button class="btn primary-btn" onclick="addTest()">Save Test Result</button>
+    </div>
+    <div class="panel">
+      <div class="panel-heading"><h2>📋 Test History</h2></div>
+      <div id="testHistory"></div>
+    </div>
+  </section>
+
+  <!-- INTELLIGENCE -->
+  <section class="page" id="intelligence">
+    <div class="page-heading">
+      <h1>🧠 Study Intelligence</h1>
+      <p>Understand your progress, discover focus areas and explore possible study scenarios.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading"><h2>🧬 Your Study DNA</h2><span>Based on your tracker data</span></div>
+      <div class="intel-grid">
+        <div class="intel-card"><span>Chapter Completion</span><h2 id="dnaCompletion">0%</h2><p>Share of all chapters marked complete.</p></div>
+        <div class="intel-card"><span>Test Average</span><h2 id="dnaAverage">0%</h2><p>Average percentage across recorded tests.</p></div>
+        <div class="intel-card"><span>Chapters Remaining</span><h2 id="dnaRemaining">0</h2><p>Chapters that are not yet completed.</p></div>
+        <div class="intel-card"><span>Tasks Completed</span><h2 id="dnaTasks">0</h2><p>Total study planner tasks completed.</p></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading"><h2>🎯 Recommended Focus Areas</h2></div>
+      <div id="focusAreas"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading"><h2>🌳 Knowledge Tree</h2><span>Your chapter journey</span></div>
+      <p class="muted">Green = completed chapter. Blue = next chapter to work on. Grey = not completed yet.</p>
+      <div id="knowledgeTree"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading"><h2>🏁 Exam Readiness Indicator</h2></div>
+      <div id="readinessScore">0%</div>
+      <div class="progress-track"><div class="progress-fill" id="readinessBar"></div></div>
+      <p class="muted" id="readinessText">This is a planning indicator based on your chapter completion and test records, not a prediction of your exam result.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading"><h2>🔮 Future Self Simulator</h2><span>Study Scenario Planner</span></div>
+      <p class="muted">Explore how long it could take to finish your remaining chapters at different weekly study rates.</p>
+      <br>
+      <div class="field">
+        <label>How many chapters can you complete per week?</label>
+        <input type="number" id="chaptersPerWeek" min="1" max="100" value="5">
+      </div>
+      <button class="btn pink-btn" id="simulateBtn" onclick="simulateFuture()">✨ Simulate My Future</button>
+      <div class="sim-result" id="simResult">
+        <h3>Your future study scenario awaits!</h3>
+        <p>Enter your weekly chapter target and press the simulation button to see your estimated timeline.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="page" id="about">
+    <div class="page-heading">
+      <h1>ℹ️ About STUDYTRACK</h1>
+      <p>Learn more about this student-focused application.</p>
+    </div>
+    <div class="about-box">
+      <h2>STUDYTRACK ✨</h2>
+      <p><strong>STUDYTRACK</strong> is a student productivity and academic tracking application designed to help students organise their studies, monitor progress and plan their learning journey.</p>
+      <br>
+      <p>Features include subject tracking, chapter management, daily planning, test performance tracking and study intelligence tools.</p>
+      <br>
+      <p>This application is purely for students and is still under development. No part of this application or its original design and code should be copied, reproduced or distributed without the notice and permission of its owner, <strong>Krishna G. Patil</strong>.</p>
+      <br>
+      <p><strong>Version:</strong> STUDYTRACK 1.6</p>
+      <p><strong>Purpose:</strong> Learn. Organise. Improve.</p>
+    </div>
+  </section>
 </main>
 </div>
 
@@ -684,6 +691,7 @@ function load(key,fallback) {
 
 let subjectData = load(SUBJECT_KEY,null);
 
+// IMPORTANT: Preserve custom subject counts and saved data.
 if (!Array.isArray(subjectData) || subjectData.length === 0) {
   subjectData = subjects.map(s => ({
     name:s.name,
@@ -795,6 +803,7 @@ function subjectPercent(subject) {
   return total?Math.round(done/total*100):0;
 }
 
+// Chapters are displayed directly without a View Chapters button.
 function renderSubjectCard(s,index) {
   const chapters=s.chapters || [];
   const done=chapters.filter(c=>c.done).length;
@@ -809,6 +818,7 @@ function renderSubjectCard(s,index) {
         <div class="progress-fill" style="width:${percent}%"></div>
       </div>
       <p><strong>${percent}% complete</strong></p>
+
       <div class="chapter-list">
         ${chapters.length ? chapters.map((c,ci)=>`
           <label class="chapter ${c.done?'done':''}">
@@ -926,7 +936,12 @@ function addSubject() {
 
   if(exists) return alert("This subject already exists.");
 
-  subjectData.push({name:name,icon:icon,chapters:[]});
+  subjectData.push({
+    name:name,
+    icon:icon,
+    chapters:[]
+  });
+
   document.getElementById("newSubjectName").value="";
 
   saveAll();
@@ -967,6 +982,7 @@ function removeSubject() {
   )) return;
 
   subjectData.splice(index,1);
+
   saveAll();
   refreshSubjectViews();
 
