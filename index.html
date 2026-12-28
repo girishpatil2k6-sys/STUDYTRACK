@@ -9,477 +9,119 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-:root {
-  --blue:#315bea;
-  --navy:#172554;
-  --muted:#78849a;
-  --bg:#f5f7fc;
-  --line:#e9edf5;
-  --white:#fff;
+:root{
+  --blue:#315bea;--navy:#172554;--muted:#78849a;
+  --bg:#f5f7fc;--line:#e9edf5;--white:#fff;
 }
-
 *{box-sizing:border-box}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--navy);
-  font-family:Inter,Arial,sans-serif;
-}
-
+body{margin:0;background:var(--bg);color:var(--navy);font-family:Inter,Arial,sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
-
-.app{
-  min-height:100vh;
-  display:flex;
-}
+.app{min-height:100vh;display:flex}
 
 /* SIDEBAR */
-
 .sidebar{
-  width:245px;
-  background:#fff;
-  border-right:1px solid var(--line);
-  padding:27px 18px;
-  flex-shrink:0;
-  position:sticky;
-  top:0;
-  height:100vh;
+  width:245px;background:#fff;border-right:1px solid var(--line);
+  padding:27px 18px;flex-shrink:0;position:sticky;top:0;height:100vh;
 }
-
-.logo{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:21px;
-  font-weight:800;
-  margin:4px 8px 45px;
-  letter-spacing:-1px;
-}
-
-.logo-icon{
-  background:var(--blue);
-  color:white;
-  padding:10px;
-  border-radius:11px;
-}
-
-.nav-label{
-  color:#9aa5b7;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:1.5px;
-  margin:20px 10px 12px;
-}
-
-.nav-link{
-  display:block;
-  padding:13px 12px;
-  margin-bottom:5px;
-  color:#68758c;
-  text-decoration:none;
-  border-radius:10px;
-  font-size:13px;
-  font-weight:600;
-}
-
-.nav-link:hover,.nav-link.active{
-  background:#edf2ff;
-  color:var(--blue);
-}
-
-.sidebar-bottom{
-  position:absolute;
-  bottom:25px;
-  left:20px;
-  right:20px;
-  padding:15px;
-  border-radius:13px;
-  background:#f1f5ff;
-  font-size:12px;
-  line-height:1.7;
-}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;margin:4px 8px 45px;letter-spacing:-1px}
+.logo-icon{background:var(--blue);color:white;padding:10px;border-radius:11px}
+.nav-label{color:#9aa5b7;font-size:10px;font-weight:800;letter-spacing:1.5px;margin:20px 10px 12px}
+.nav-link{display:block;padding:13px 12px;margin-bottom:5px;color:#68758c;text-decoration:none;border-radius:10px;font-size:13px;font-weight:600}
+.nav-link:hover,.nav-link.active{background:#edf2ff;color:var(--blue)}
+.sidebar-bottom{position:absolute;bottom:25px;left:20px;right:20px;padding:15px;border-radius:13px;background:#f1f5ff;font-size:12px;line-height:1.7}
 
 /* MAIN */
+.main{flex:1;min-width:0;padding:30px 36px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:12px}
+.topbar small{color:var(--muted);font-size:12px}
+.profile{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.avatar{background:#dce7ff;color:var(--blue);border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
+.edit-name-btn{background:#edf2ff;color:var(--blue);border:0;border-radius:7px;padding:7px 9px;font-size:10px;font-weight:700}
+.welcome{background:linear-gradient(115deg,#2448c8,#5479f4);color:white;padding:32px;border-radius:19px;margin-bottom:25px}
+.welcome h1{font-size:clamp(23px,4vw,32px);margin:0 0 10px;letter-spacing:-1px}
+.welcome p{color:#e1e8ff;font-size:13px;line-height:1.7}
+.welcome-tag{display:inline-block;border:1px solid #a9bdff;padding:7px 11px;border-radius:30px;font-size:10px;margin-top:8px}
 
-.main{
-  flex:1;
-  min-width:0;
-  padding:30px 36px;
-}
-
-.topbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:30px;
-  gap:12px;
-}
-
-.topbar small{
-  color:var(--muted);
-  font-size:12px;
-}
-
-.profile{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:13px;
-  font-weight:700;
-}
-
-.avatar{
-  background:#dce7ff;
-  color:var(--blue);
-  border-radius:50%;
-  width:38px;
-  height:38px;
-  display:grid;
-  place-items:center;
-}
-
-.profile-name{
-  display:flex;
-  align-items:center;
-  gap:7px;
-}
-
-.edit-name-btn{
-  background:#edf2ff;
-  color:var(--blue);
-  border:0;
-  border-radius:7px;
-  padding:7px 9px;
-  font-size:10px;
-  font-weight:700;
-}
-
-.welcome{
-  background:linear-gradient(115deg,#2448c8,#5479f4);
-  color:white;
-  padding:32px;
-  border-radius:19px;
-  margin-bottom:25px;
-  position:relative;
-  overflow:hidden;
-}
-
-.welcome h1{
-  font-size:clamp(23px,4vw,32px);
-  margin:0 0 10px;
-  letter-spacing:-1px;
-}
-
-.welcome p{
-  color:#e1e8ff;
-  font-size:13px;
-  line-height:1.7;
-}
-
-.welcome-tag{
-  display:inline-block;
-  border:1px solid #a9bdff;
-  padding:7px 11px;
-  border-radius:30px;
-  font-size:10px;
-  margin-top:8px;
-}
-
-/* STATS */
-
-.section-title{
-  font-size:17px;
-  font-weight:800;
-  margin:30px 0 16px;
-}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
-}
-
-.stat{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:20px;
-}
-
+/* COMMON */
+.section-title{font-size:17px;font-weight:800;margin:30px 0 16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:20px}
 .stat-icon{font-size:22px}
-
-.stat h2{
-  font-size:28px;
-  margin:17px 0 5px;
-}
-
-.stat p{
-  color:var(--muted);
-  font-size:11px;
-  margin:0;
-}
-
-/* PROGRESS */
-
-.panel{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:23px;
-  margin-top:22px;
-}
-
-.panel-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:18px;
-}
-
-.panel-heading h2{
-  font-size:16px;
-  margin:0;
-}
-
-.pill{
-  background:#edf2ff;
-  color:var(--blue);
-  padding:7px 11px;
-  border-radius:30px;
-  font-size:11px;
-  font-weight:700;
-}
-
-.track{
-  background:#edf0f7;
-  height:9px;
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.fill{
-  background:linear-gradient(90deg,#315bea,#7596ff);
-  height:100%;
-  border-radius:20px;
-  transition:width .3s;
-}
-
-.progress-label{
-  display:flex;
-  justify-content:space-between;
-  font-size:12px;
-  margin:10px 0 17px;
-  color:var(--muted);
-}
+.stat h2{font-size:28px;margin:17px 0 5px}
+.stat p{color:var(--muted);font-size:11px;margin:0}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:23px;margin-top:22px}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.panel-heading h2{font-size:16px;margin:0}
+.pill{background:#edf2ff;color:var(--blue);padding:7px 11px;border-radius:30px;font-size:11px;font-weight:700;white-space:nowrap}
+.track{background:#edf0f7;height:9px;border-radius:20px;overflow:hidden}
+.fill{background:linear-gradient(90deg,#315bea,#7596ff);height:100%;border-radius:20px;transition:width .3s}
+.progress-label{display:flex;justify-content:space-between;font-size:12px;margin:10px 0 17px;color:var(--muted)}
 
 /* SUBJECTS */
-
-.subject-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:17px;
-}
-
-.subject-card{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:20px;
-}
-
-.subject-top{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-bottom:18px;
-}
-
-.subject-icon{
-  background:#edf2ff;
-  border-radius:11px;
-  width:43px;
-  height:43px;
-  display:grid;
-  place-items:center;
-  font-size:21px;
-}
-
-.subject-top h3{
-  font-size:14px;
-  margin:0;
-}
-
-.subject-top p{
-  color:var(--muted);
-  font-size:10px;
-  margin:5px 0 0;
-}
-
-.chapter{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:11px 0;
-  border-top:1px solid #f0f2f7;
-  font-size:12px;
-  color:#536078;
-}
-
-.chapter input{
-  width:17px;
-  height:17px;
-  accent-color:var(--blue);
-}
+.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.subject-card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px}
+.subject-top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.subject-icon{background:#edf2ff;border-radius:11px;width:43px;height:43px;display:grid;place-items:center;font-size:21px}
+.subject-top h3{font-size:14px;margin:0}
+.subject-top p{color:var(--muted);font-size:10px;margin:5px 0 0}
+.chapter{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid #f0f2f7;font-size:12px;color:#536078}
+.chapter input{width:17px;height:17px;accent-color:var(--blue)}
 
 /* FORMS */
-
-.form-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .field{min-width:0}
 .field.full{grid-column:1/-1}
-
-.field label{
-  font-size:11px;
-  font-weight:700;
-  display:block;
-  margin-bottom:7px;
-  color:#536078;
-}
-
-.field input,.field select{
-  width:100%;
-  padding:12px;
-  border:1px solid #dfe4ef;
-  border-radius:9px;
-  background:white;
-  outline:none;
-  font-size:12px;
-  color:var(--navy);
-}
-
-.field input:focus,.field select:focus{
-  border-color:var(--blue);
-}
-
-.primary-btn{
-  background:var(--blue);
-  color:white;
-  border:0;
-  border-radius:9px;
-  padding:13px 18px;
-  font-size:12px;
-  font-weight:700;
-}
-
+.field label{font-size:11px;font-weight:700;display:block;margin-bottom:7px;color:#536078}
+.field input,.field select{width:100%;padding:12px;border:1px solid #dfe4ef;border-radius:9px;background:white;outline:none;font-size:12px;color:var(--navy)}
+.field input:focus,.field select:focus{border-color:var(--blue)}
+.primary-btn{background:var(--blue);color:white;border:0;border-radius:9px;padding:13px 18px;font-size:12px;font-weight:700}
 .primary-btn:hover{background:#2445bf}
-
-.result{
-  border:1px solid var(--line);
-  padding:15px;
-  border-radius:11px;
-  margin-top:11px;
-}
-
+.result{border:1px solid var(--line);padding:15px;border-radius:11px;margin-top:11px}
 .result strong{font-size:13px}
+.result p{font-size:11px;color:var(--muted);line-height:1.7;margin:8px 0}
+.result-actions{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.delete-btn{color:#dc4654;background:#fff0f1;border:0;border-radius:7px;padding:7px 10px;font-size:10px}
+.empty{color:var(--muted);font-size:12px;padding:12px 0}
 
-.result p{
-  font-size:11px;
-  color:var(--muted);
-  line-height:1.7;
-}
-
-.result-actions{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.delete-btn{
-  color:#dc4654;
-  background:#fff0f1;
-  border:0;
-  border-radius:7px;
-  padding:7px 10px;
-  font-size:10px;
-}
-
-.empty{
-  color:var(--muted);
-  font-size:12px;
-  padding:12px 0;
-}
+/* DAILY PLANNER */
+.planner-intro{color:var(--muted);font-size:12px;line-height:1.7;margin-top:-8px}
+.daily-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:17px 0}
+.daily-box{background:#f6f8ff;border:1px solid var(--line);padding:15px;border-radius:12px}
+.daily-box strong{font-size:22px;display:block;margin-bottom:5px}
+.daily-box span{font-size:10px;color:var(--muted)}
+.task-item{border:1px solid var(--line);border-radius:11px;padding:14px;margin-top:10px;display:flex;align-items:center;gap:12px}
+.task-item.completed{background:#f8fafc}
+.task-check{width:19px;height:19px;accent-color:var(--blue);flex-shrink:0}
+.task-info{flex:1;min-width:0}
+.task-title{font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.completed .task-title{text-decoration:line-through;color:#8993a5}
+.task-meta{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.6}
+.task-status{font-size:10px;font-weight:700;padding:6px 8px;border-radius:20px;white-space:nowrap}
+.status-today{background:#edf2ff;color:var(--blue)}
+.status-overdue{background:#fff0f1;color:#dc4654}
+.status-done{background:#e9f8ef;color:#24834a}
+.task-delete{border:0;background:transparent;color:#dc4654;font-size:17px;padding:4px}
+.history-date{font-size:11px;font-weight:700;color:#68758c;margin:16px 0 7px}
 
 /* ABOUT */
-
-.about-box{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:22px;
-  margin-top:20px;
-}
-
-.about-box h2{
-  font-size:16px;
-  margin:0 0 12px;
-}
-
-.about-box p{
-  font-size:12px;
-  color:#68758c;
-  line-height:1.9;
-  margin:7px 0;
-}
-
+.about-box{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;margin-top:20px}
+.about-box h2{font-size:16px;margin:0 0 12px}
+.about-box p{font-size:12px;color:#68758c;line-height:1.9;margin:7px 0}
 .about-box strong{color:var(--navy)}
-
-footer{
-  text-align:center;
-  padding:25px 10px;
-  color:#929bad;
-  font-size:11px;
-}
+footer{text-align:center;padding:25px 10px;color:#929bad;font-size:11px}
 
 @media(max-width:800px){
   .sidebar{width:190px}
   .main{padding:23px 18px}
 }
-
 @media(max-width:600px){
   .app{display:block}
-
-  .sidebar{
-    position:static;
-    height:auto;
-    width:100%;
-    padding:13px;
-    border-right:0;
-    border-bottom:1px solid var(--line);
-  }
-
+  .sidebar{position:static;height:auto;width:100%;padding:13px;border-right:0;border-bottom:1px solid var(--line)}
   .logo{margin:3px 5px 14px}
   .nav-label,.sidebar-bottom{display:none}
-
-  .nav-menu{
-    display:flex;
-    overflow-x:auto;
-    gap:5px;
-  }
-
-  .nav-link{
-    white-space:nowrap;
-    padding:10px;
-    margin:0;
-    font-size:11px;
-  }
-
+  .nav-menu{display:flex;overflow-x:auto;gap:5px}
+  .nav-link{white-space:nowrap;padding:10px;margin:0;font-size:11px}
   .main{padding:18px 13px}
   .stats{grid-template-columns:1fr 1fr}
   .subject-grid{grid-template-columns:1fr}
@@ -489,6 +131,10 @@ footer{
   .field.full{grid-column:auto}
   .profile{gap:6px}
   .edit-name-btn{padding:7px}
+  .daily-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .daily-box{padding:11px 8px}
+  .daily-box strong{font-size:18px}
+  .task-item{padding:11px 9px;gap:8px}
 }
 </style>
 </head>
@@ -497,15 +143,12 @@ footer{
 <div class="app">
 
 <aside class="sidebar">
-  <div class="logo">
-    <span class="logo-icon">S</span>
-    STUDYTRACK
-  </div>
+  <div class="logo"><span class="logo-icon">S</span> STUDYTRACK</div>
 
   <div class="nav-label">WORKSPACE</div>
-
   <nav class="nav-menu">
     <a class="nav-link active" href="#dashboard">⌂ Dashboard</a>
+    <a class="nav-link" href="#planner">📅 Study Planner</a>
     <a class="nav-link" href="#subjects">▦ My Subjects</a>
     <a class="nav-link" href="#addchapter">＋ Chapters</a>
     <a class="nav-link" href="#tests">▤ Test Tracker</a>
@@ -522,69 +165,80 @@ footer{
 
 <main class="main">
 
-  <!-- TOP BAR WITH CUSTOM NAME -->
   <div class="topbar">
-    <div>
-      <small>STUDENT WORKSPACE / DASHBOARD</small>
-    </div>
-
+    <small>STUDENT WORKSPACE / DASHBOARD</small>
     <div class="profile">
       <span class="avatar" id="avatar">S</span>
-      <span class="profile-name" id="profileName">Student</span>
-      <button class="edit-name-btn" onclick="changeName()">
-        Edit Name
-      </button>
+      <span id="profileName">Student</span>
+      <button class="edit-name-btn" onclick="changeName()">Edit Name</button>
     </div>
   </div>
 
-  <!-- WELCOME -->
   <section class="welcome" id="dashboard">
     <div class="welcome-tag">YOUR PERSONAL LEARNING SPACE</div>
     <h1 id="welcomeHeading">Welcome back, Student! 👋</h1>
-    <p>
-      Organise your studies, track your chapters<br>
-      and monitor your academic progress.
-    </p>
+    <p>Organise your studies, track your chapters<br>and monitor your academic progress.</p>
   </section>
 
-  <!-- STATS -->
   <div class="section-title">Your Overview</div>
-
   <div class="stats">
-    <div class="stat">
-      <div class="stat-icon">📚</div>
-      <h2 id="totalChapters">0</h2>
-      <p>Total chapters</p>
-    </div>
-
-    <div class="stat">
-      <div class="stat-icon">✅</div>
-      <h2 id="doneChapters">0</h2>
-      <p>Completed chapters</p>
-    </div>
-
-    <div class="stat">
-      <div class="stat-icon">📊</div>
-      <h2 id="overall">0%</h2>
-      <p>Overall progress</p>
-    </div>
+    <div class="stat"><div class="stat-icon">📚</div><h2 id="totalChapters">0</h2><p>Total chapters</p></div>
+    <div class="stat"><div class="stat-icon">✅</div><h2 id="doneChapters">0</h2><p>Completed chapters</p></div>
+    <div class="stat"><div class="stat-icon">📊</div><h2 id="overall">0%</h2><p>Overall progress</p></div>
   </div>
 
-  <!-- PROGRESS -->
   <section class="panel">
     <div class="panel-heading">
       <h2>Overall Learning Progress</h2>
       <span class="pill" id="progressPill">0%</span>
     </div>
-
-    <div class="track">
-      <div class="fill" id="overallBar" style="width:0%"></div>
-    </div>
-
+    <div class="track"><div class="fill" id="overallBar" style="width:0%"></div></div>
     <div class="progress-label">
       <span id="completedText">0 chapters completed</span>
       <span id="remainingText">0 remaining</span>
     </div>
+  </section>
+
+  <!-- DAILY STUDY PLANNER -->
+  <section class="panel" id="planner">
+    <div class="panel-heading">
+      <h2>📅 Daily Study Planner</h2>
+      <span class="pill">V1.1 NEW</span>
+    </div>
+    <p class="planner-intro">Plan your study sessions, set deadlines and keep track of what you complete.</p>
+
+    <div class="daily-summary">
+      <div class="daily-box"><strong id="todayTotal">0</strong><span>Today's tasks</span></div>
+      <div class="daily-box"><strong id="todayDone">0</strong><span>Completed today</span></div>
+      <div class="daily-box"><strong id="todayPercent">0%</strong><span>Daily progress</span></div>
+    </div>
+
+    <div class="track"><div class="fill" id="dailyBar" style="width:0%"></div></div>
+
+    <div class="section-title">＋ Add a Study Task</div>
+    <div class="form-grid">
+      <div class="field full">
+        <label>TASK NAME</label>
+        <input id="taskName" maxlength="100" placeholder="e.g. Complete Maths exercise 3.2">
+      </div>
+      <div class="field">
+        <label>SUBJECT</label>
+        <select id="taskSubject"></select>
+      </div>
+      <div class="field">
+        <label>DUE DATE</label>
+        <input type="date" id="taskDate">
+      </div>
+      <div class="field full">
+        <button class="primary-btn" onclick="addTask()">＋ Add Study Task</button>
+      </div>
+    </div>
+
+    <div class="section-title">Your Tasks</div>
+    <div id="taskList"><p class="empty">No study tasks yet. Add your first task above!</p></div>
+
+    <div class="section-title">Completed Task History</div>
+    <div id="taskHistory"><p class="empty">Your completed tasks will appear here.</p></div>
   </section>
 
   <!-- SUBJECTS -->
@@ -593,71 +247,49 @@ footer{
 
   <!-- CUSTOM CHAPTER -->
   <section class="panel" id="addchapter">
-    <div class="panel-heading">
-      <h2>＋ Add a Custom Chapter</h2>
-      <span class="pill">PERSONALISE</span>
-    </div>
-
+    <div class="panel-heading"><h2>＋ Add a Custom Chapter</h2><span class="pill">PERSONALISE</span></div>
     <div class="form-grid">
       <div class="field full">
         <label>SELECT SUBJECT</label>
         <select id="chapterSubject"></select>
       </div>
-
       <div class="field full">
         <label>CHAPTER NAME</label>
         <input id="chapterName" placeholder="e.g. Triangles">
       </div>
-
       <div class="field full">
-        <button class="primary-btn" onclick="addChapter()">
-          + Add Chapter
-        </button>
+        <button class="primary-btn" onclick="addChapter()">+ Add Chapter</button>
       </div>
     </div>
   </section>
 
   <!-- TEST TRACKER -->
   <section class="panel" id="tests">
-    <div class="panel-heading">
-      <h2>📊 Test Performance</h2>
-      <span class="pill">MARKS TRACKER</span>
-    </div>
-
+    <div class="panel-heading"><h2>📊 Test Performance</h2><span class="pill">MARKS TRACKER</span></div>
     <div class="form-grid">
       <div class="field full">
         <label>TEST NAME</label>
         <input id="testName" placeholder="e.g. Mathematics Test 1">
       </div>
-
       <div class="field full">
         <label>SUBJECT</label>
         <select id="testSubject"></select>
       </div>
-
       <div class="field">
         <label>MARKS OBTAINED</label>
         <input id="obtained" type="number" min="0" placeholder="45">
       </div>
-
       <div class="field">
         <label>MAXIMUM MARKS</label>
         <input id="maximum" type="number" min="1" placeholder="50">
       </div>
-
       <div class="field full">
-        <button class="primary-btn" onclick="addTest()">
-          + Save Test Result
-        </button>
+        <button class="primary-btn" onclick="addTest()">+ Save Test Result</button>
       </div>
     </div>
 
     <div class="section-title">Your Test History</div>
-
-    <div id="testResults">
-      <p class="empty">No test results recorded yet.</p>
-    </div>
-
+    <div id="testResults"><p class="empty">No test results recorded yet.</p></div>
     <div class="result">
       <strong>Average Test Percentage</strong>
       <h2 id="average">0%</h2>
@@ -665,256 +297,206 @@ footer{
     </div>
   </section>
 
-  <!-- ABOUT STUDYTRACK -->
+  <!-- ABOUT -->
   <section class="about-box" id="about">
     <h2>ⓘ About STUDYTRACK</h2>
-
-    <p>
-      STUDYTRACK is a student-focused learning and productivity
-      application designed to help students organise their studies,
-      track chapter completion and monitor academic progress.
-    </p>
-
-    <p>
-      This application is currently under development.
-      Features and content may be updated as the platform evolves.
-    </p>
-
-    <p>
-      <strong>Ownership & Copyright Notice:</strong>
-      All original content, design and code in STUDYTRACK are
-      the intellectual property of its owner, Krishna G. Patil.
-      No part of this application may be copied, reproduced,
-      redistributed or used without prior permission from the owner.
-    </p>
-
-    <p>
-      © 2026 STUDYTRACK. All rights reserved.
-    </p>
+    <p>STUDYTRACK is a student-focused learning and productivity application designed to help students organise their studies, track chapter completion and monitor academic progress.</p>
+    <p>This application is currently under development. Features and content may be updated as the platform evolves.</p>
+    <p><strong>Ownership & Copyright Notice:</strong> All original content, design and code in STUDYTRACK are the intellectual property of its owner, Krishna G. Patil. No part of this application may be copied, reproduced, redistributed or used without prior permission from the owner.</p>
+    <p>© 2026 STUDYTRACK. All rights reserved.</p>
   </section>
 
-  <footer>
-    <strong>STUDYTRACK</strong><br>
-    Your learning. Your progress. Your success.
-  </footer>
-
+  <footer><strong>STUDYTRACK</strong><br>Your learning. Your progress. Your success.</footer>
 </main>
 </div>
 
 <script>
 
-// STUDENT NAME SYSTEM
+/* STUDENT NAME */
 
 function loadName(){
-  try{
-    return localStorage.getItem("studyTrackStudentName") || "Student";
-  }catch(e){
-    return "Student";
-  }
+  try{return localStorage.getItem("studyTrackStudentName") || "Student"}
+  catch(e){return "Student"}
 }
 
 function updateNameDisplay(){
-  const name = loadName();
-
-  document.getElementById("profileName").textContent = name;
-  document.getElementById("welcomeHeading").textContent =
-    "Welcome back, " + name + "! 👋";
-
-  document.getElementById("avatar").textContent =
-    name.charAt(0).toUpperCase() || "S";
+  const name=loadName();
+  document.getElementById("profileName").textContent=name;
+  document.getElementById("welcomeHeading").textContent="Welcome back, "+name+"! 👋";
+  document.getElementById("avatar").textContent=name.charAt(0).toUpperCase() || "S";
 }
 
 function changeName(){
-  const currentName = loadName();
-
-  const newName = prompt(
-    "Enter your name:",
-    currentName
-  );
-
-  if(newName === null) return;
-
-  const cleanedName = newName.trim();
-
-  if(!cleanedName){
-    alert("Please enter a valid name.");
-    return;
-  }
-
-  try{
-    localStorage.setItem(
-      "studyTrackStudentName",
-      cleanedName
-    );
-  }catch(e){
-    alert("Your browser could not save the name.");
-    return;
-  }
-
+  const newName=prompt("Enter your name:",loadName());
+  if(newName===null)return;
+  const cleaned=newName.trim();
+  if(!cleaned){alert("Please enter a valid name.");return}
+  try{localStorage.setItem("studyTrackStudentName",cleaned)}
+  catch(e){alert("Your browser could not save the name.");return}
   updateNameDisplay();
   alert("Your name has been updated!");
 }
 
-// DEFAULT SUBJECTS
+/* DEFAULT SUBJECTS */
 
-const defaultSubjects = [
-  {
-    name:"Mathematics",
-    icon:"📐",
-    chapters:["Real Numbers","Polynomials","Statistics"]
-  },
-  {
-    name:"Science",
-    icon:"🔬",
-    chapters:["Chemical Reactions","Life Processes","Light"]
-  },
-  {
-    name:"Social Science",
-    icon:"🌍",
-    chapters:["Nationalism in India","Print Culture","Forest and Wildlife"]
-  },
-  {
-    name:"English",
-    icon:"📖",
-    chapters:["Reading","Writing","Literature"]
-  },
-  {
-    name:"Kannada",
-    icon:"✍️",
-    chapters:["Prose","Poetry","Grammar"]
-  },
-  {
-    name:"Information Technology",
-    icon:"💻",
-    chapters:["Digital Documentation","DBMS","Spreadsheets"]
-  }
+const defaultSubjects=[
+  {name:"Mathematics",icon:"📐",chapters:["Real Numbers","Polynomials","Statistics"]},
+  {name:"Science",icon:"🔬",chapters:["Chemical Reactions","Life Processes","Light"]},
+  {name:"Social Science",icon:"🌍",chapters:["Nationalism in India","Print Culture","Forest and Wildlife"]},
+  {name:"English",icon:"📖",chapters:["Reading","Writing","Literature"]},
+  {name:"Kannada",icon:"✍️",chapters:["Prose","Poetry","Grammar"]},
+  {name:"Information Technology",icon:"💻",chapters:["Digital Documentation","DBMS","Spreadsheets"]}
 ];
 
-// DATA AND STORAGE
+/* DATA STORAGE
+   Existing studyTrackV05 data is retained.
+   Planner tasks are stored in studyTrackTasksV1.
+*/
 
 function loadData(){
   try{
-    const saved = JSON.parse(
-      localStorage.getItem("studyTrackV05")
-    );
-
-    if(saved &&
-       Array.isArray(saved.subjects) &&
-       Array.isArray(saved.tests)){
+    const saved=JSON.parse(localStorage.getItem("studyTrackV05"));
+    if(saved && Array.isArray(saved.subjects) && Array.isArray(saved.tests)){
       return saved;
     }
   }catch(e){}
 
   return {
-    subjects:defaultSubjects.map(s => ({
-      name:s.name,
-      icon:s.icon,
-      chapters:s.chapters.map(name => ({
-        name:name,
-        done:false
-      }))
+    subjects:defaultSubjects.map(s=>({
+      name:s.name,icon:s.icon,
+      chapters:s.chapters.map(name=>({name:name,done:false}))
     })),
     tests:[]
   };
 }
 
-let data = loadData();
+let data=loadData();
 
 function saveData(){
   try{
-    localStorage.setItem(
-      "studyTrackV05",
-      JSON.stringify(data)
-    );
-  }catch(e){
-    alert("Unable to save data in this browser.");
-  }
+    localStorage.setItem("studyTrackV05",JSON.stringify(data));
+  }catch(e){alert("Unable to save data in this browser.")}
 }
 
-// SUBJECT RENDERING
+/* PLANNER DATA */
 
-function renderSubjects(){
-  const grid = document.getElementById("subjectGrid");
-  const chapterSelect = document.getElementById("chapterSubject");
-  const testSelect = document.getElementById("testSubject");
+function loadTasks(){
+  try{
+    const saved=JSON.parse(localStorage.getItem("studyTrackTasksV1"));
+    if(Array.isArray(saved))return saved;
+  }catch(e){}
+  return [];
+}
 
-  grid.innerHTML = "";
-  chapterSelect.innerHTML = "";
-  testSelect.innerHTML = "";
+let tasks=loadTasks();
 
-  data.subjects.forEach((subject,index) => {
+function saveTasks(){
+  try{
+    localStorage.setItem("studyTrackTasksV1",JSON.stringify(tasks));
+  }catch(e){alert("Unable to save planner tasks in this browser.")}
+}
 
-    let option = document.createElement("option");
-    option.value = index;
-    option.textContent = subject.name;
+function localDateString(date=new Date()){
+  const year=date.getFullYear();
+  const month=String(date.getMonth()+1).padStart(2,"0");
+  const day=String(date.getDate()).padStart(2,"0");
+  return year+"-"+month+"-"+day;
+}
+
+function formatDate(dateString){
+  if(!dateString)return "No date";
+  const parts=dateString.split("-");
+  return new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]))
+    .toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+}
+
+/* SUBJECT SELECT MENUS */
+
+function renderSelects(){
+  const chapterSelect=document.getElementById("chapterSubject");
+  const testSelect=document.getElementById("testSubject");
+  const taskSelect=document.getElementById("taskSubject");
+
+  chapterSelect.innerHTML="";
+  testSelect.innerHTML="";
+  taskSelect.innerHTML="";
+
+  data.subjects.forEach((subject,index)=>{
+    const option=document.createElement("option");
+    option.value=index;
+    option.textContent=subject.name;
     chapterSelect.appendChild(option);
 
-    let testOption = document.createElement("option");
-    testOption.value = subject.name;
-    testOption.textContent = subject.name;
+    const testOption=document.createElement("option");
+    testOption.value=subject.name;
+    testOption.textContent=subject.name;
     testSelect.appendChild(testOption);
 
-    const done = subject.chapters.filter(c => c.done).length;
-    const total = subject.chapters.length;
+    const taskOption=document.createElement("option");
+    taskOption.value=subject.name;
+    taskOption.textContent=subject.name;
+    taskSelect.appendChild(taskOption);
+  });
+}
 
-    const percentage = total
-      ? Math.round(done/total*100)
-      : 0;
+/* SUBJECT RENDERING */
 
-    const card = document.createElement("div");
-    card.className = "subject-card";
+function renderSubjects(){
+  const grid=document.getElementById("subjectGrid");
+  grid.innerHTML="";
 
-    const heading = document.createElement("div");
-    heading.className = "subject-top";
+  data.subjects.forEach((subject,index)=>{
+    const done=subject.chapters.filter(c=>c.done).length;
+    const total=subject.chapters.length;
+    const percentage=total?Math.round(done/total*100):0;
 
-    const icon = document.createElement("div");
-    icon.className = "subject-icon";
-    icon.textContent = subject.icon;
+    const card=document.createElement("div");
+    card.className="subject-card";
 
-    const details = document.createElement("div");
+    const heading=document.createElement("div");
+    heading.className="subject-top";
 
-    const title = document.createElement("h3");
-    title.textContent = subject.name;
+    const icon=document.createElement("div");
+    icon.className="subject-icon";
+    icon.textContent=subject.icon;
 
-    const subtitle = document.createElement("p");
-    subtitle.textContent = done + " of " + total + " completed";
+    const details=document.createElement("div");
+    const title=document.createElement("h3");
+    title.textContent=subject.name;
+
+    const subtitle=document.createElement("p");
+    subtitle.textContent=done+" of "+total+" completed";
 
     details.appendChild(title);
     details.appendChild(subtitle);
     heading.appendChild(icon);
     heading.appendChild(details);
-
     card.appendChild(heading);
 
-    const track = document.createElement("div");
-    track.className = "track";
-
-    const fill = document.createElement("div");
-    fill.className = "fill";
-    fill.style.width = percentage + "%";
-
+    const track=document.createElement("div");
+    track.className="track";
+    const fill=document.createElement("div");
+    fill.className="fill";
+    fill.style.width=percentage+"%";
     track.appendChild(fill);
     card.appendChild(track);
 
-    subject.chapters.forEach((chapter,chapterIndex) => {
-      const label = document.createElement("label");
-      label.className = "chapter";
+    subject.chapters.forEach((chapter,chapterIndex)=>{
+      const label=document.createElement("label");
+      label.className="chapter";
 
-      const checkbox = document.createElement("input");
-      checkbox.type = "checkbox";
-      checkbox.checked = chapter.done;
+      const checkbox=document.createElement("input");
+      checkbox.type="checkbox";
+      checkbox.checked=chapter.done;
 
-      checkbox.addEventListener("change",() => {
-        data.subjects[index].chapters[chapterIndex].done =
-          checkbox.checked;
-
+      checkbox.addEventListener("change",()=>{
+        data.subjects[index].chapters[chapterIndex].done=checkbox.checked;
         saveData();
         renderSubjects();
       });
 
-      const name = document.createElement("span");
-      name.textContent = chapter.name;
-
+      const name=document.createElement("span");
+      name.textContent=chapter.name;
       label.appendChild(checkbox);
       label.appendChild(name);
       card.appendChild(label);
@@ -923,111 +505,231 @@ function renderSubjects(){
     grid.appendChild(card);
   });
 
+  renderSelects();
   updateDashboard();
 }
 
-// DASHBOARD CALCULATIONS
+/* DASHBOARD */
 
 function updateDashboard(){
-  let total = 0;
-  let done = 0;
+  let total=0,done=0;
 
-  data.subjects.forEach(subject => {
-    subject.chapters.forEach(chapter => {
+  data.subjects.forEach(subject=>{
+    subject.chapters.forEach(chapter=>{
       total++;
-      if(chapter.done) done++;
+      if(chapter.done)done++;
     });
   });
 
-  const percentage = total
-    ? Math.round(done/total*100)
-    : 0;
+  const percentage=total?Math.round(done/total*100):0;
 
-  document.getElementById("totalChapters").textContent = total;
-  document.getElementById("doneChapters").textContent = done;
-  document.getElementById("overall").textContent = percentage + "%";
-
-  document.getElementById("overallBar").style.width =
-    percentage + "%";
-
-  document.getElementById("progressPill").textContent =
-    percentage + "%";
-
-  document.getElementById("completedText").textContent =
-    done + " chapters completed";
-
-  document.getElementById("remainingText").textContent =
-    (total-done) + " remaining";
+  document.getElementById("totalChapters").textContent=total;
+  document.getElementById("doneChapters").textContent=done;
+  document.getElementById("overall").textContent=percentage+"%";
+  document.getElementById("overallBar").style.width=percentage+"%";
+  document.getElementById("progressPill").textContent=percentage+"%";
+  document.getElementById("completedText").textContent=done+" chapters completed";
+  document.getElementById("remainingText").textContent=(total-done)+" remaining";
 }
 
-// ADD CUSTOM CHAPTER
+/* ADD CHAPTER */
 
 function addChapter(){
-  const index = Number(
-    document.getElementById("chapterSubject").value
-  );
+  const index=Number(document.getElementById("chapterSubject").value);
+  const input=document.getElementById("chapterName");
+  const name=input.value.trim();
 
-  const input = document.getElementById("chapterName");
-  const name = input.value.trim();
+  if(!name){alert("Please enter a chapter name.");return}
 
-  if(!name){
-    alert("Please enter a chapter name.");
-    return;
+  const subject=data.subjects[index];
+  if(!subject){alert("Please select a subject.");return}
+
+  if(subject.chapters.some(c=>c.name.toLowerCase()===name.toLowerCase())){
+    alert("This chapter already exists.");return;
   }
 
-  const subject = data.subjects[index];
-
-  if(subject.chapters.some(c =>
-    c.name.toLowerCase() === name.toLowerCase())){
-    alert("This chapter already exists.");
-    return;
-  }
-
-  subject.chapters.push({
-    name:name,
-    done:false
-  });
-
-  input.value = "";
-
+  subject.chapters.push({name:name,done:false});
+  input.value="";
   saveData();
   renderSubjects();
 }
 
-// TEST TRACKER
+/* ADD STUDY TASK */
+
+function addTask(){
+  const name=document.getElementById("taskName").value.trim();
+  const subject=document.getElementById("taskSubject").value;
+  const date=document.getElementById("taskDate").value;
+
+  if(!name){alert("Please enter a task name.");return}
+  if(!date){alert("Please select a due date.");return}
+  if(!subject){alert("Please select a subject.");return}
+
+  tasks.push({
+    id:Date.now().toString()+"-"+Math.random().toString(36).slice(2,8),
+    name:name,
+    subject:subject,
+    date:date,
+    done:false,
+    completedAt:null
+  });
+
+  document.getElementById("taskName").value="";
+  document.getElementById("taskDate").value=localDateString();
+
+  saveTasks();
+  renderTasks();
+}
+
+function toggleTask(id,checked){
+  const task=tasks.find(t=>t.id===id);
+  if(!task)return;
+
+  task.done=checked;
+  task.completedAt=checked?new Date().toISOString():null;
+
+  saveTasks();
+  renderTasks();
+}
+
+function deleteTask(id){
+  if(!confirm("Delete this study task?"))return;
+  tasks=tasks.filter(t=>t.id!==id);
+  saveTasks();
+  renderTasks();
+}
+
+/* TASK STATUS */
+
+function getTaskStatus(task){
+  if(task.done)return {text:"Completed",className:"status-done"};
+  const today=localDateString();
+
+  if(task.date<today)return {text:"Overdue",className:"status-overdue"};
+  if(task.date===today)return {text:"Due today",className:"status-today"};
+  return {text:"Upcoming",className:"status-today"};
+}
+
+function createTaskElement(task){
+  const item=document.createElement("div");
+  item.className="task-item"+(task.done?" completed":"");
+
+  const checkbox=document.createElement("input");
+  checkbox.type="checkbox";
+  checkbox.className="task-check";
+  checkbox.checked=task.done;
+  checkbox.setAttribute("aria-label","Mark task completed");
+  checkbox.addEventListener("change",()=>toggleTask(task.id,checkbox.checked));
+
+  const info=document.createElement("div");
+  info.className="task-info";
+
+  const title=document.createElement("div");
+  title.className="task-title";
+  title.textContent=task.name;
+
+  const meta=document.createElement("div");
+  meta.className="task-meta";
+  meta.textContent=task.subject+" • Due: "+formatDate(task.date);
+
+  info.appendChild(title);
+  info.appendChild(meta);
+
+  const status=getTaskStatus(task);
+  const badge=document.createElement("span");
+  badge.className="task-status "+status.className;
+  badge.textContent=status.text;
+
+  const remove=document.createElement("button");
+  remove.className="task-delete";
+  remove.textContent="×";
+  remove.title="Delete task";
+  remove.setAttribute("aria-label","Delete task");
+  remove.addEventListener("click",()=>deleteTask(task.id));
+
+  item.appendChild(checkbox);
+  item.appendChild(info);
+  item.appendChild(badge);
+  item.appendChild(remove);
+
+  return item;
+}
+
+/* RENDER PLANNER AND HISTORY */
+
+function renderTasks(){
+  const list=document.getElementById("taskList");
+  const history=document.getElementById("taskHistory");
+
+  list.innerHTML="";
+  history.innerHTML="";
+
+  const today=localDateString();
+
+  const todayTasks=tasks.filter(t=>t.date===today);
+  const todayCompleted=todayTasks.filter(t=>t.done).length;
+  const todayPercent=todayTasks.length
+    ?Math.round(todayCompleted/todayTasks.length*100):0;
+
+  document.getElementById("todayTotal").textContent=todayTasks.length;
+  document.getElementById("todayDone").textContent=todayCompleted;
+  document.getElementById("todayPercent").textContent=todayPercent+"%";
+  document.getElementById("dailyBar").style.width=todayPercent+"%";
+
+  const pending=tasks.filter(t=>!t.done).sort((a,b)=>a.date.localeCompare(b.date));
+
+  if(pending.length===0){
+    const empty=document.createElement("p");
+    empty.className="empty";
+    empty.textContent="No pending tasks. Add a new task whenever you need!";
+    list.appendChild(empty);
+  }else{
+    pending.forEach(task=>list.appendChild(createTaskElement(task)));
+  }
+
+  const completed=tasks.filter(t=>t.done).sort((a,b)=>{
+    return (b.completedAt||"").localeCompare(a.completedAt||"");
+  });
+
+  if(completed.length===0){
+    const empty=document.createElement("p");
+    empty.className="empty";
+    empty.textContent="Your completed tasks will appear here.";
+    history.appendChild(empty);
+  }else{
+    completed.forEach(task=>{
+      history.appendChild(createTaskElement(task));
+    });
+  }
+}
+
+/* TEST TRACKER */
 
 function addTest(){
-  const name = document.getElementById("testName").value.trim();
-  const subject = document.getElementById("testSubject").value;
+  const name=document.getElementById("testName").value.trim();
+  const subject=document.getElementById("testSubject").value;
+  const marksInput=document.getElementById("obtained").value;
+  const totalInput=document.getElementById("maximum").value;
 
-  const marksInput = document.getElementById("obtained").value;
-  const totalInput = document.getElementById("maximum").value;
+  const marks=Number(marksInput);
+  const total=Number(totalInput);
 
-  const marks = Number(marksInput);
-  const total = Number(totalInput);
-
-  if(!name || marksInput === "" || totalInput === "" ||
-     !Number.isFinite(marks) ||
-     !Number.isFinite(total) ||
-     total <= 0 || marks < 0 || marks > total){
-
+  if(!name||marksInput===""||totalInput===""||
+     !Number.isFinite(marks)||!Number.isFinite(total)||
+     total<=0||marks<0||marks>total){
     alert("Please enter valid test details.");
     return;
   }
 
-  const percentage = Math.round(marks/total*100);
+  const percentage=Math.round(marks/total*100);
 
   data.tests.push({
-    name:name,
-    subject:subject,
-    marks:marks,
-    total:total,
-    percentage:percentage
+    name:name,subject:subject,marks:marks,total:total,percentage:percentage
   });
 
-  document.getElementById("testName").value = "";
-  document.getElementById("obtained").value = "";
-  document.getElementById("maximum").value = "";
+  document.getElementById("testName").value="";
+  document.getElementById("obtained").value="";
+  document.getElementById("maximum").value="";
 
   saveData();
   renderTests();
@@ -1040,72 +742,74 @@ function deleteTest(index){
 }
 
 function renderTests(){
-  const container = document.getElementById("testResults");
-  container.innerHTML = "";
+  const container=document.getElementById("testResults");
+  container.innerHTML="";
+  let sum=0;
 
-  let sum = 0;
-
-  if(data.tests.length === 0){
-    const empty = document.createElement("p");
-    empty.className = "empty";
-    empty.textContent = "No test results recorded yet.";
+  if(data.tests.length===0){
+    const empty=document.createElement("p");
+    empty.className="empty";
+    empty.textContent="No test results recorded yet.";
     container.appendChild(empty);
   }
 
-  data.tests.forEach((test,index) => {
-    sum += test.percentage;
+  data.tests.forEach((test,index)=>{
+    sum+=test.percentage;
 
-    const result = document.createElement("div");
-    result.className = "result";
+    const result=document.createElement("div");
+    result.className="result";
 
-    const row = document.createElement("div");
-    row.className = "result-actions";
+    const row=document.createElement("div");
+    row.className="result-actions";
 
-    const details = document.createElement("strong");
-    details.textContent = test.name;
+    const details=document.createElement("strong");
+    details.textContent=test.name;
 
-    const percentage = document.createElement("span");
-    percentage.className = "pill";
-    percentage.textContent = test.percentage + "%";
+    const percentage=document.createElement("span");
+    percentage.className="pill";
+    percentage.textContent=test.percentage+"%";
 
     row.appendChild(details);
     row.appendChild(percentage);
 
-    const info = document.createElement("p");
-    info.textContent =
-      test.subject + " • " +
-      test.marks + "/" + test.total + " marks";
+    const info=document.createElement("p");
+    info.textContent=test.subject+" • "+test.marks+"/"+test.total+" marks";
 
-    const remove = document.createElement("button");
-    remove.className = "delete-btn";
-    remove.textContent = "Delete";
+    const remove=document.createElement("button");
+    remove.className="delete-btn";
+    remove.textContent="Delete";
+    remove.addEventListener("click",()=>deleteTest(index));
 
-    remove.addEventListener("click",() => deleteTest(index));
-
-    const actions = document.createElement("div");
-    actions.className = "result-actions";
+    const actions=document.createElement("div");
+    actions.className="result-actions";
     actions.appendChild(remove);
 
     result.appendChild(row);
     result.appendChild(info);
     result.appendChild(actions);
-
     container.appendChild(result);
   });
 
-  const average = data.tests.length
-    ? Math.round(sum/data.tests.length)
-    : 0;
-
-  document.getElementById("average").textContent =
-    average + "%";
+  const average=data.tests.length?Math.round(sum/data.tests.length):0;
+  document.getElementById("average").textContent=average+"%";
 }
 
-// INITIALISE
+/* NAVIGATION HIGHLIGHT */
+
+document.querySelectorAll(".nav-link[href^='#']").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.querySelectorAll(".nav-link").forEach(item=>item.classList.remove("active"));
+    link.classList.add("active");
+  });
+});
+
+/* INITIALISE */
 
 updateNameDisplay();
 renderSubjects();
 renderTests();
+renderTasks();
+document.getElementById("taskDate").value=localDateString();
 
 </script>
 </body>
