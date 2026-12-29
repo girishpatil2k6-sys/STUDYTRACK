@@ -3,11 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STUDYTRACK | Student Study Planner & Progress Tracker</title>
-
-<meta name="description" content="STUDYTRACK is a student productivity workspace to organise subjects, track chapter progress, plan study sessions and monitor academic performance.">
-
-<link rel="canonical" href="https://girishpatil2k6-sys.github.io/STUDYTRACK/">
+<title>STUDYTRACK | Student Workspace</title>
 
 <link rel="icon" type="image/png" href="1798431481522.png">
 <link rel="apple-touch-icon" href="1798431481522.png">
@@ -356,6 +352,7 @@ button {cursor:pointer;border:0}
   background:#f8faff;border-radius:11px;
 }
 
+/* Compact founder credit */
 .about-box {
   background:linear-gradient(145deg,#fff,#f0f4ff);
   border:1px solid #dce5ff;
@@ -363,6 +360,104 @@ button {cursor:pointer;border:0}
   line-height:1.9;font-size:12px;color:#66738e;
 }
 .about-box h2 {color:#315bea;margin-bottom:12px;font-size:19px}
+.founder-credit {
+  width:fit-content;
+  max-width:100%;
+  margin:18px 0 0 auto;
+  padding:10px 14px;
+  border:1px solid #dce5ff;
+  border-radius:11px;
+  background:linear-gradient(135deg,#f4f7ff,#f8f0ff);
+  text-align:right;
+  line-height:1.5;
+}
+.founder-credit strong {
+  display:block;
+  color:#4659c7;
+  font-size:11px;
+}
+.founder-credit span {
+  display:block;
+  color:#8792aa;
+  font-size:9px;
+}
+
+/* First-time student setup */
+.setup-overlay {
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:rgba(24,35,70,.55);
+  backdrop-filter:blur(7px);
+  overflow-y:auto;
+}
+.setup-overlay.show {display:flex}
+.setup-card {
+  width:100%;
+  max-width:460px;
+  max-height:calc(100vh - 36px);
+  overflow-y:auto;
+  background:linear-gradient(145deg,#fff,#f8f9ff);
+  border:1px solid #e1e8ff;
+  border-radius:22px;
+  padding:27px;
+  box-shadow:0 20px 60px #17255435;
+}
+.setup-brand {
+  text-align:center;
+  margin-bottom:22px;
+}
+.setup-brand h1 {
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:-1px;
+  background:linear-gradient(100deg,#4169f5,#8655ed);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.setup-brand p {
+  color:#8792aa;
+  font-size:9px;
+  letter-spacing:1.5px;
+  font-weight:700;
+  margin-top:5px;
+}
+.setup-card h2 {
+  font-size:19px;
+  color:#263b78;
+  margin-bottom:6px;
+}
+.setup-description {
+  font-size:11px;
+  color:#8290a9;
+  line-height:1.6;
+  margin-bottom:19px;
+}
+.setup-card .field {margin-bottom:14px}
+.setup-card .field label {font-size:11px}
+.setup-card .field input,
+.setup-card .field select {
+  padding:12px;
+  font-size:12px;
+}
+.setup-save {
+  width:100%;
+  padding:13px;
+  margin-top:5px;
+  font-size:12px;
+}
+.setup-note {
+  text-align:center;
+  font-size:9px;
+  color:#929db3;
+  margin-top:13px;
+  line-height:1.5;
+}
 
 .mobile-menu {display:none}
 
@@ -387,11 +482,103 @@ button {cursor:pointer;border:0}
   .form-grid {grid-template-columns:1fr}
   .welcome h1 {font-size:21px}
   .page-heading h1 {font-size:23px}
+  .setup-card {padding:22px}
 }
 </style>
 </head>
 
 <body>
+
+<!-- FIRST-TIME STUDENT SETUP -->
+<div class="setup-overlay" id="setupOverlay">
+  <div class="setup-card">
+    <div class="setup-brand">
+      <h1>STUDYTRACK</h1>
+      <p>YOUR PERSONAL STUDENT WORKSPACE</p>
+    </div>
+
+    <h2>Welcome! 👋</h2>
+    <p class="setup-description">
+      Let's set up your student profile to personalise your STUDYTRACK experience.
+    </p>
+
+    <form id="setupForm">
+      <div class="field">
+        <label for="setupCountry">Country</label>
+        <select id="setupCountry" required>
+          <option value="India" selected>India</option>
+          <option value="United States">United States</option>
+          <option value="United Kingdom">United Kingdom</option>
+          <option value="Canada">Canada</option>
+          <option value="Australia">Australia</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="setupLanguage">Language</label>
+        <select id="setupLanguage" required>
+          <option value="English" selected>English</option>
+          <option value="Hindi">Hindi</option>
+          <option value="Kannada">Kannada</option>
+          <option value="Tamil">Tamil</option>
+          <option value="Telugu">Telugu</option>
+          <option value="Malayalam">Malayalam</option>
+          <option value="Marathi">Marathi</option>
+          <option value="Bengali">Bengali</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="setupName">Your Name</label>
+        <input
+          type="text"
+          id="setupName"
+          placeholder="e.g. Krishna"
+          maxlength="40"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="setupClass">Your Class</label>
+        <select id="setupClass" required>
+          <option value="">Select your class</option>
+          <option value="Class 6">Class 6</option>
+          <option value="Class 7">Class 7</option>
+          <option value="Class 8">Class 8</option>
+          <option value="Class 9">Class 9</option>
+          <option value="Class 10">Class 10</option>
+          <option value="Class 11">Class 11</option>
+          <option value="Class 12">Class 12</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="setupBoard">Your Board</label>
+        <select id="setupBoard" required>
+          <option value="">Select your board</option>
+          <option value="CBSE">CBSE</option>
+          <option value="ICSE">ICSE</option>
+          <option value="State Board">State Board</option>
+          <option value="IB">IB</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn primary-btn setup-save">
+        SAVE
+      </button>
+    </form>
+
+    <p class="setup-note">
+      Your profile is saved in this browser. You can use STUDYTRACK after saving.
+    </p>
+  </div>
+</div>
+
 <div class="app">
 
 <aside class="sidebar" id="sidebar">
@@ -691,11 +878,10 @@ button {cursor:pointer;border:0}
       <p><strong>Development Status</strong></p>
       <p>STUDYTRACK is under active development. Its features, design and capabilities may continue to evolve through future updates.</p>
 
-      <br>
-
-      <p><strong>Developed under</strong></p>
-      <h2 style="margin-top:5px;margin-bottom:8px">NEXORA TECHNOLOGIES</h2>
-      <p><em>Making Intelligence Work.</em></p>
+      <div class="founder-credit">
+        <strong>Krishna Patil (Founder)</strong>
+        <span>NEXORA TECHNOLOGIES</span>
+      </div>
 
       <br>
 
@@ -728,6 +914,7 @@ const SUBJECT_KEY = "studyTrackV15Subjects";
 const TASK_KEY = "studyTrackV15Tasks";
 const TEST_KEY = "studyTrackV15Tests";
 const NAME_KEY = "studyTrackStudentName";
+const PROFILE_KEY = "studyTrackStudentProfile";
 
 function load(key,fallback) {
   try {
@@ -749,6 +936,7 @@ if (!Array.isArray(subjectData) || subjectData.length === 0) {
 let tasks = load(TASK_KEY,[]);
 let tests = load(TEST_KEY,[]);
 let studentName = localStorage.getItem(NAME_KEY) || "Student";
+let studentProfile = load(PROFILE_KEY,null);
 
 function saveAll() {
   localStorage.setItem(SUBJECT_KEY,JSON.stringify(subjectData));
@@ -782,6 +970,69 @@ function getChapterStats() {
 function getAverage() {
   if(!tests.length) return 0;
   return tests.reduce((sum,t)=>sum+(t.marks/t.max*100),0)/tests.length;
+}
+
+// ======================================
+// FIRST-TIME PROFILE SETUP
+// ======================================
+
+function showSetup() {
+  document.getElementById("setupOverlay").classList.add("show");
+}
+
+function hideSetup() {
+  document.getElementById("setupOverlay").classList.remove("show");
+}
+
+function saveStudentProfile(event) {
+  event.preventDefault();
+
+  const country=document.getElementById("setupCountry").value;
+  const language=document.getElementById("setupLanguage").value;
+  const name=document.getElementById("setupName").value.trim();
+  const studentClass=document.getElementById("setupClass").value;
+  const board=document.getElementById("setupBoard").value;
+
+  if(!country || !language || !name || !studentClass || !board) {
+    return alert("Please complete all the profile fields.");
+  }
+
+  studentProfile={
+    country,
+    language,
+    name,
+    studentClass,
+    board,
+    savedAt:new Date().toISOString()
+  };
+
+  studentName=name;
+
+  localStorage.setItem(PROFILE_KEY,JSON.stringify(studentProfile));
+  localStorage.setItem(NAME_KEY,studentName);
+
+  updateProfile();
+  hideSetup();
+}
+
+function checkFirstVisit() {
+  if(studentProfile && studentProfile.name) {
+    studentName=studentProfile.name;
+    updateProfile();
+    return;
+  }
+
+  // Existing users who already saved a name can continue without
+  // being forced through setup again.
+  const existingName=localStorage.getItem(NAME_KEY);
+
+  if(existingName && existingName!=="Student") {
+    studentName=existingName;
+    updateProfile();
+    return;
+  }
+
+  showSetup();
 }
 
 // ======================================
@@ -834,6 +1085,12 @@ function changeName() {
   if(value && value.trim()) {
     studentName=value.trim();
     localStorage.setItem(NAME_KEY,studentName);
+
+    if(studentProfile) {
+      studentProfile.name=studentName;
+      localStorage.setItem(PROFILE_KEY,JSON.stringify(studentProfile));
+    }
+
     updateProfile();
   }
 }
@@ -931,7 +1188,8 @@ function renderManageChapters() {
 }
 
 function addChapter() {
-  const si=Number(document.getElementById("chapterSubject").value);
+  const subjectSelect=document.getElementById("chapterSubject");
+  const si=Number(subjectSelect.value);
   const name=document.getElementById("chapterName").value.trim();
 
   if(!name) return alert("Please enter a chapter name.");
@@ -940,11 +1198,17 @@ function addChapter() {
   if(subjectData[si].chapters.some(c=>c.name.toLowerCase()===name.toLowerCase()))
     return alert("This chapter already exists.");
 
+  // Remember the selected subject before refreshing the dropdowns.
+  const selectedSubject=String(si);
+
   subjectData[si].chapters.push({name,done:false});
   document.getElementById("chapterName").value="";
 
   saveAll();
   refreshSubjectViews();
+
+  // Keep the same subject selected after adding the chapter.
+  subjectSelect.value=selectedSubject;
 }
 
 function deleteChapter(si,ci) {
@@ -956,12 +1220,22 @@ function deleteChapter(si,ci) {
 }
 
 function fillSubjectSelects() {
-  const options=subjectData.map((s,i)=>
-    `<option value="${i}">${escapeHTML(s.name)}</option>`
-  ).join("");
+  const ids=["taskSubject","chapterSubject","testSubject"];
 
-  ["taskSubject","chapterSubject","testSubject"].forEach(id=>{
-    document.getElementById(id).innerHTML=options;
+  ids.forEach(id=>{
+    const select=document.getElementById(id);
+    const previousValue=select.value;
+
+    const options=subjectData.map((s,i)=>
+      `<option value="${i}">${escapeHTML(s.name)}</option>`
+    ).join("");
+
+    select.innerHTML=options;
+
+    // Retain the previous selection whenever it is still valid.
+    if(subjectData[Number(previousValue)]) {
+      select.value=previousValue;
+    }
   });
 }
 
@@ -1353,6 +1627,8 @@ function renderAll() {
 }
 
 function init() {
+  document.getElementById("setupForm").addEventListener("submit",saveStudentProfile);
+
   updateProfile();
   fillSubjectSelects();
   renderAll();
@@ -1360,6 +1636,8 @@ function init() {
   renderManageChapters();
 
   document.getElementById("taskDate").min=todayString();
+
+  checkFirstVisit();
 }
 
 init();
