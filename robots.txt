@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://girishpatil2k6-sys.github.io/STUDYTRACK/sitemap.xml
