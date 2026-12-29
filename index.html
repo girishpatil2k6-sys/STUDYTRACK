@@ -69,7 +69,14 @@ button {cursor:pointer;border:0}
 }
 
 .brand h2 {font-size:19px;font-weight:800;letter-spacing:-.5px}
-.brand small {display:block;color:#8792ae;font-size:10px;margin-top:3px;letter-spacing:1px}
+.brand small {
+  display:block;
+  color:#8792ae;
+  font-size:9px;
+  margin-top:4px;
+  letter-spacing:1px;
+  font-weight:700;
+}
 
 .nav-label {
   font-size:10px;
@@ -386,7 +393,10 @@ button {cursor:pointer;border:0}
 <aside class="sidebar" id="sidebar">
   <div class="brand">
     <img class="logo" src="1798431481522.png" alt="STUDYTRACK Logo">
-    <div><h2>STUDYTRACK</h2><small>YOUR STUDENT WORKSPACE</small></div>
+    <div>
+      <h2>STUDYTRACK</h2>
+      <small>BY NEXORA TECHNOLOGIES</small>
+    </div>
   </div>
 
   <div class="nav-label">WORKSPACE</div>
@@ -648,16 +658,49 @@ button {cursor:pointer;border:0}
       <h1>ℹ️ About STUDYTRACK</h1>
       <p>Learn more about this student-focused application.</p>
     </div>
+
     <div class="about-box">
       <h2>STUDYTRACK ✨</h2>
-      <p><strong>STUDYTRACK</strong> is a student productivity and academic tracking application designed to help students organise their studies, monitor progress and plan their learning journey.</p>
+
+      <p><strong>STUDYTRACK</strong> is a student productivity and academic progress management web application designed to help learners organise their subjects, structure their study activities and monitor their learning progress through one workspace.</p>
+
       <br>
-      <p>Features include subject tracking, chapter management, daily planning, test performance tracking and study intelligence tools.</p>
+
+      <p><strong>Key Features</strong></p>
+      <ul style="padding-left:20px">
+        <li>Academic organisation through subject and chapter tracking.</li>
+        <li>Daily study planning with task management and overdue task rescheduling.</li>
+        <li>Assessment tracking through test records and score summaries.</li>
+        <li>Study insights, including completion summaries, focus areas and the Knowledge Tree.</li>
+        <li>A planning-based readiness indicator and Future Self Simulator.</li>
+      </ul>
+
       <br>
-      <p>This application is purely for students and is still under development. No part of this application or its original design and code should be copied, reproduced or distributed without the notice and permission of its owner, <strong>Krishna G. Patil</strong>.</p>
+
+      <p><strong>Technology & Data</strong></p>
+      <p>The current release is a browser-based front-end application built using HTML, CSS and JavaScript. User-created subjects, tasks, test records and profile information are stored locally in the browser using local storage.</p>
+
+      <p>This version does not provide user accounts, server-side storage or automatic cross-device synchronisation. Clearing browser data may remove locally stored records.</p>
+
       <br>
+
+      <p><strong>Development Status</strong></p>
+      <p>STUDYTRACK is under active development. Its features, design and capabilities may continue to evolve through future updates.</p>
+
+      <br>
+
+      <p><strong>Developed under</strong></p>
+      <h2 style="margin-top:5px;margin-bottom:8px">NEXORA TECHNOLOGIES</h2>
+      <p><em>Making Intelligence Work.</em></p>
+
+      <br>
+
       <p><strong>Version:</strong> STUDYTRACK 1.6</p>
       <p><strong>Purpose:</strong> Learn. Organise. Improve.</p>
+
+      <br>
+
+      <p>The STUDYTRACK name, interface design and original source code are part of the NEXORA TECHNOLOGIES project. Reuse or redistribution of original materials requires prior permission.</p>
     </div>
   </section>
 </main>
@@ -691,7 +734,6 @@ function load(key,fallback) {
 
 let subjectData = load(SUBJECT_KEY,null);
 
-// IMPORTANT: Preserve custom subject counts and saved data.
 if (!Array.isArray(subjectData) || subjectData.length === 0) {
   subjectData = subjects.map(s => ({
     name:s.name,
@@ -803,7 +845,6 @@ function subjectPercent(subject) {
   return total?Math.round(done/total*100):0;
 }
 
-// Chapters are displayed directly without a View Chapters button.
 function renderSubjectCard(s,index) {
   const chapters=s.chapters || [];
   const done=chapters.filter(c=>c.done).length;
