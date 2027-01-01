@@ -54,6 +54,18 @@ button{cursor:pointer;border:0}
 .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#4169f5,#8b5cf6,#ec4899);border-radius:20px;transition:.3s}
 .muted{font-size:11px;color:var(--muted);line-height:1.7}
 
+/* DASHBOARD */
+.welcome{padding:25px 27px;border-radius:17px;background:linear-gradient(110deg,#4169f5,#8655ed,#a855d9);color:white;margin-bottom:19px;box-shadow:0 8px 22px #7958ed25}
+.welcome h1{font-size:22px;font-weight:800;margin-bottom:8px}
+.welcome p{font-size:12px;line-height:1.7;color:#f1edff}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:19px}
+.stat{padding:18px;border-radius:14px;background:linear-gradient(145deg,#fff,#f5f6ff);border:1px solid #e1e8ff;box-shadow:0 5px 18px #263b7209}
+.stat span{font-size:10px;color:#77839e;font-weight:700}
+.stat h2{font-size:25px;color:#654fe0;margin-top:9px}
+.stat:nth-child(2) h2{color:#16a36a}
+.stat:nth-child(3) h2{color:#ec4899}
+
 .subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .subject-card{border-radius:16px;padding:17px;border:1px solid #fff;box-shadow:0 5px 18px #263b7210;transition:.2s}
 .subject-card:hover{transform:translateY(-3px)}
@@ -131,7 +143,7 @@ button{cursor:pointer;border:0}
 .sim-result p{font-size:11px;color:#4d5475;line-height:1.8}
 
 #readinessScore{font-size:46px;font-weight:800;background:linear-gradient(90deg,#4169f5,#8b5cf6,#ec4899);background-clip:text;-webkit-background-clip:text;color:transparent}
-.readiness-panel{padding:28px;background:linear-gradient(145deg,#fff,#f4f2ff);border:1px solid #dce3ff;border-radius:20px;box-shadow:0 10px 30px #263b7210}
+.readiness-panel{padding:28px;background:linear-gradient(145deg,#fff,#f4f2ff);border:1px solid #dce3ff;border-radius:20px;box-shadow:0 10px 30px #263b7210;margin-bottom:19px}
 .readiness-panel .panel-heading h2{font-size:18px}
 .readiness-panel .progress-track{height:14px;margin:18px 0}
 
@@ -172,8 +184,10 @@ button{cursor:pointer;border:0}
 .daily-grid{grid-template-columns:1fr}
 .intel-grid{grid-template-columns:1fr}
 .form-grid{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr}
 .page-heading h1{font-size:23px}
 .setup-card{padding:22px}
+.welcome{padding:21px}
 }
 </style>
 </head>
@@ -276,8 +290,6 @@ button{cursor:pointer;border:0}
       <button class="btn secondary-btn mobile-menu" onclick="toggleMenu()">☰ Menu</button>
       <div class="breadcrumb" id="breadcrumb">Workspace / Dashboard</div>
     </div>
-
-    <!-- Tap Edit Profile to change saved student details -->
     <div class="profile">
       <div class="avatar" id="avatar">S</div>
       <div>
@@ -287,8 +299,9 @@ button{cursor:pointer;border:0}
     </div>
   </div>
 
-  <!-- DASHBOARD: READINESS METER ONLY -->
+  <!-- DASHBOARD: READINESS METER + ORIGINAL DASHBOARD CONTENT -->
   <section class="page active-page" id="dashboard">
+
     <div class="readiness-panel">
       <div class="panel-heading">
         <h2>🎯 Exam Readiness</h2>
@@ -297,6 +310,45 @@ button{cursor:pointer;border:0}
       <div id="readinessScore">0%</div>
       <div class="progress-track"><div class="progress-fill" id="readinessBar"></div></div>
       <p class="muted" id="readinessText">Your readiness indicator will update as you track chapters and test results.</p>
+    </div>
+
+    <div class="welcome">
+      <h1>Welcome to STUDYTRACK! 👋</h1>
+      <p>Your learning. Your progress. Your success.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span>📚 TOTAL CHAPTERS</span>
+        <h2 id="totalChapters">0</h2>
+      </div>
+      <div class="stat">
+        <span>✅ COMPLETED CHAPTERS</span>
+        <h2 id="completedChapters">0</h2>
+      </div>
+      <div class="stat">
+        <span>📈 OVERALL PROGRESS</span>
+        <h2 id="overallPercent">0%</h2>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading">
+        <h2>📈 Overall Academic Progress</h2>
+        <span id="progressLabel">0% completed</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="overallBar"></div>
+      </div>
+      <p class="muted">Your overall chapter completion across all subjects.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading">
+        <h2>📚 Your Subjects</h2>
+        <span>Your learning progress</span>
+      </div>
+      <div class="subject-grid" id="dashboardSubjects"></div>
     </div>
   </section>
 
@@ -409,12 +461,6 @@ button{cursor:pointer;border:0}
       <div class="panel-heading"><h2>🌳 Knowledge Tree</h2><span>Your chapter journey</span></div>
       <p class="muted">Green = completed chapter. Blue = next chapter to work on. Grey = not completed yet.</p>
       <div id="knowledgeTree"></div>
-    </div>
-    <div class="panel">
-      <div class="panel-heading"><h2>🏁 Exam Readiness Indicator</h2></div>
-      <div id="intelReadinessScore" style="font-size:36px;font-weight:800;color:#7958ed">0%</div>
-      <div class="progress-track"><div class="progress-fill" id="intelReadinessBar"></div></div>
-      <p class="muted" id="intelReadinessText">This is a planning indicator, not a prediction of your exam result.</p>
     </div>
     <div class="panel">
       <div class="panel-heading"><h2>🔮 Future Self Simulator</h2><span>Study Scenario Planner</span></div>
@@ -567,8 +613,6 @@ function checkFirstVisit(){
     return;
   }
 
-  // Existing visitors who already have a saved name are asked
-  // to complete the new profile fields once.
   fillProfileForm({name:localStorage.getItem(NAME_KEY)||""});
   document.getElementById("setupHeading").textContent="Welcome! 👋";
   document.getElementById("setupDescription").textContent="Let's set up your student profile to personalise your STUDYTRACK experience.";
@@ -595,6 +639,7 @@ function showPage(name,button){
   document.getElementById("breadcrumb").textContent="Workspace / "+labels[name];
   document.getElementById("sidebar").classList.remove("open");
 
+  if(name==="dashboard")renderDashboard();
   if(name==="intelligence")renderIntelligence();
   if(name==="planner")renderTasks();
   if(name==="subjects")renderSubjects();
@@ -649,12 +694,26 @@ function renderSubjects(){
   document.getElementById("subjectCards").innerHTML=subjectData.map((s,i)=>renderSubjectCard(s,i)).join("");
   renderRemoveSubjectOptions();
 }
+
 function renderDashboardSubjects(){
-  document.getElementById("dashboardSubjectCount")?.textContent;
+  const container=document.getElementById("dashboardSubjects");
+  if(!container)return;
+  container.innerHTML=subjectData.map((s,i)=>renderSubjectCard(s,i)).join("");
 }
+
 function renderDashboard(){
+  const stats=getChapterStats();
+
+  document.getElementById("totalChapters").textContent=stats.total;
+  document.getElementById("completedChapters").textContent=stats.done;
+  document.getElementById("overallPercent").textContent=stats.percent+"%";
+  document.getElementById("progressLabel").textContent=stats.percent+"% completed";
+  document.getElementById("overallBar").style.width=stats.percent+"%";
+
+  renderDashboardSubjects();
   updateReadiness();
 }
+
 function toggleChapter(si,ci,checked){
   if(!subjectData[si]||!subjectData[si].chapters[ci])return;
   subjectData[si].chapters[ci].done=checked;
@@ -904,7 +963,7 @@ function renderTests(){
 }
 
 // ======================================
-// EXAM READINESS
+// EXAM READINESS - DASHBOARD ONLY
 // ======================================
 
 function updateReadiness(){
@@ -917,15 +976,6 @@ function updateReadiness(){
   document.getElementById("readinessText").textContent=tests.length?
     "Based on chapter completion (70%) and your recorded test average (30%). This is a planning indicator, not a prediction of your exam result.":
     "Based on chapter completion so far. Add test results to include your test performance. This is a planning indicator, not an exam prediction.";
-
-  const intelScore=document.getElementById("intelReadinessScore");
-  const intelBar=document.getElementById("intelReadinessBar");
-  const intelText=document.getElementById("intelReadinessText");
-  if(intelScore){
-    intelScore.textContent=readiness+"%";
-    intelBar.style.width=readiness+"%";
-    intelText.textContent=document.getElementById("readinessText").textContent;
-  }
 }
 
 // ======================================
@@ -963,8 +1013,6 @@ function renderIntelligence(){
     }).join("");
     return `<div class="tree-subject"><h4>${escapeHTML(s.icon)} ${escapeHTML(s.name)}</h4><div class="tree-nodes">${nodes||'<span class="muted">No chapters added</span>'}</div></div>`;
   }).join("");
-
-  updateReadiness();
 }
 
 function simulateFuture(){
