@@ -35,28 +35,24 @@ button{cursor:pointer;border:0}
 .main{margin-left:250px;width:calc(100% - 250px);padding:26px 32px 45px;max-width:1600px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}
 .breadcrumb{font-size:12px;color:#8490aa}
+.topbar-right{display:flex;align-items:center;gap:12px}
 .profile{display:flex;align-items:center;gap:10px;background:#fff;padding:8px 13px;border-radius:30px;border:1px solid var(--line);box-shadow:0 3px 12px #263b7209}
 .avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#4169f5,#bd65e9);color:white;font-weight:800}
 .profile-name{font-size:12px;font-weight:700}
 .edit-name{font-size:10px;color:#6578d9;background:none;margin-left:5px}
 
 /* DIAMOND WALLET */
-.diamond-wallet{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:9px 14px;
-  border-radius:30px;
-  background:linear-gradient(135deg,#fff8df,#fff);
-  border:1px solid #f5d77b;
-  box-shadow:0 3px 12px #d9a92818;
-  white-space:nowrap;
-}
-.diamond-icon{font-size:19px}
+.diamond-wallet{display:flex;align-items:center;gap:9px;padding:8px 13px;border-radius:30px;background:linear-gradient(135deg,#fff8dc,#fff);border:1px solid #f5d77b;box-shadow:0 3px 12px #d9a52018;flex-shrink:0}
+.diamond-icon{font-size:22px}
 .diamond-info{display:flex;flex-direction:column;gap:2px}
-.diamond-label{font-size:9px;color:#a17b22;font-weight:800;letter-spacing:.5px}
-.diamond-balance{font-size:15px;font-weight:800;color:#8b6414}
-.diamond-status{font-size:9px;color:#9a854f;margin-top:3px}
+.diamond-label{font-size:9px;color:#9a7618;font-weight:800;letter-spacing:.5px}
+.diamond-balance{font-size:14px;color:#805c00;font-weight:800}
+
+/* DIAMOND REWARD NOTIFICATION */
+.diamond-toast{position:fixed;right:20px;bottom:20px;z-index:2000;width:min(340px,calc(100vw - 30px));padding:15px 17px;border-radius:14px;background:linear-gradient(120deg,#263b78,#6848d8);color:white;box-shadow:0 10px 30px #17255440;opacity:0;transform:translateY(15px);pointer-events:none;transition:opacity .3s,transform .3s}
+.diamond-toast.show{opacity:1;transform:translateY(0)}
+.diamond-toast strong{display:block;font-size:13px;margin-bottom:5px}
+.diamond-toast span{font-size:11px;line-height:1.5;color:#eeeaff}
 
 .page{display:none}
 .page.active-page{display:block}
@@ -206,8 +202,16 @@ button{cursor:pointer;border:0}
 .page-heading h1{font-size:23px}
 .setup-card{padding:22px}
 .welcome{padding:21px}
-.topbar{flex-wrap:wrap}
-.diamond-wallet{order:3}
+.topbar{align-items:flex-start}
+.topbar-right{gap:7px}
+.diamond-wallet{padding:7px 9px;gap:6px}
+.diamond-icon{font-size:19px}
+.diamond-label{font-size:8px}
+.diamond-balance{font-size:12px}
+.profile{padding:6px 8px;gap:6px}
+.profile-name{font-size:10px}
+.avatar{width:30px;height:30px}
+.diamond-toast{right:15px;bottom:15px}
 }
 </style>
 </head>
@@ -286,6 +290,12 @@ button{cursor:pointer;border:0}
   </div>
 </div>
 
+<!-- DIAMOND REWARD TOAST -->
+<div class="diamond-toast" id="diamondToast" role="status" aria-live="polite">
+  <strong id="diamondToastTitle">💎 Diamonds earned!</strong>
+  <span id="diamondToastMessage"></span>
+</div>
+
 <div class="app">
 <aside class="sidebar" id="sidebar">
   <div class="brand">
@@ -301,7 +311,7 @@ button{cursor:pointer;border:0}
   <div class="nav-label">SMART TOOLS</div>
   <button class="nav-link" onclick="showPage('intelligence',this)">🧠 Study Intelligence</button>
   <button class="nav-link" onclick="showPage('about',this)">ℹ️ About StudyTrack</button>
-  <div class="sidebar-bottom">✨ <strong>Keep moving forward!</strong><br>Every chapter completed is another step towards your goals.</div>
+  <div class="sidebar-bottom">✨ <strong>Greatness is built through discipline.</strong><br>Stay focused, keep learning, and make every day count.</div>
 </aside>
 
 <main class="main">
@@ -311,20 +321,21 @@ button{cursor:pointer;border:0}
       <div class="breadcrumb" id="breadcrumb">Workspace / Dashboard</div>
     </div>
 
-    <!-- DIAMOND WALLET -->
-    <div class="diamond-wallet" title="Your STUDYTRACK Diamond Balance">
-      <div class="diamond-icon">💎</div>
-      <div class="diamond-info">
-        <span class="diamond-label">DIAMONDS</span>
-        <span class="diamond-balance" id="diamondBalance">0</span>
+    <div class="topbar-right">
+      <div class="diamond-wallet">
+        <span class="diamond-icon">💎</span>
+        <div class="diamond-info">
+          <span class="diamond-label">DIAMONDS</span>
+          <span class="diamond-balance" id="diamondBalance">0</span>
+        </div>
       </div>
-    </div>
 
-    <div class="profile">
-      <div class="avatar" id="avatar">S</div>
-      <div>
-        <div class="profile-name" id="profileName">Student</div>
-        <button class="edit-name" onclick="editProfile()">Edit Profile</button>
+      <div class="profile">
+        <div class="avatar" id="avatar">S</div>
+        <div>
+          <div class="profile-name" id="profileName">Student</div>
+          <button class="edit-name" onclick="editProfile()">Edit Profile</button>
+        </div>
       </div>
     </div>
   </div>
@@ -549,8 +560,6 @@ const TASK_KEY="studyTrackV15Tasks";
 const TEST_KEY="studyTrackV15Tests";
 const NAME_KEY="studyTrackStudentName";
 const PROFILE_KEY="studyTrackStudentProfile";
-
-/* DIAMOND SYSTEM STORAGE */
 const DIAMOND_KEY="studyTrackDiamondsV1";
 
 function load(key,fallback){
@@ -567,105 +576,181 @@ let tests=load(TEST_KEY,[]);
 let studentName=localStorage.getItem(NAME_KEY)||"Student";
 let studentProfile=load(PROFILE_KEY,null);
 
-/* DIAMOND SYSTEM DATA */
-let diamondData=load(DIAMOND_KEY,{
-  balance:0,
-  loginClaimDate:"",
-  usageClaimDate:"",
-  usageDate:"",
-  activeSeconds:0
-});
-
-if(!diamondData||typeof diamondData!=="object"||Array.isArray(diamondData)){
-  diamondData={
-    balance:0,
-    loginClaimDate:"",
-    usageClaimDate:"",
-    usageDate:"",
-    activeSeconds:0
-  };
-}
-
-diamondData.balance=Math.max(0,Number(diamondData.balance)||0);
-diamondData.activeSeconds=Math.max(0,Number(diamondData.activeSeconds)||0);
-
 function saveAll(){
   localStorage.setItem(SUBJECT_KEY,JSON.stringify(subjectData));
   localStorage.setItem(TASK_KEY,JSON.stringify(tasks));
   localStorage.setItem(TEST_KEY,JSON.stringify(tests));
 }
-
 function todayString(){
   const d=new Date();
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 }
-
 function escapeHTML(value){
   return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
 function getChapterStats(){
   let total=0,done=0;
   subjectData.forEach(s=>(s.chapters||[]).forEach(c=>{total++;if(c.done)done++}));
   return {total,done,remaining:total-done,percent:total?Math.round(done/total*100):0};
 }
-
 function getAverage(){
   if(!tests.length)return 0;
   return tests.reduce((sum,t)=>sum+(t.marks/t.max*100),0)/tests.length;
 }
 
 // ======================================
-// DIAMOND SYSTEM
+// DIAMOND REWARD SYSTEM
 // ======================================
+
+let diamondData=load(DIAMOND_KEY,null);
+let diamondQueue=[];
+let diamondToastTimer=null;
+let activityTimer=null;
+let lastActivityTime=Date.now();
+
+function createDiamondData(){
+  return {
+    balance:0,
+    lastLoginDate:"",
+    usageDate:todayString(),
+    activeSeconds:0,
+    usageRewardDate:""
+  };
+}
 
 function saveDiamonds(){
   localStorage.setItem(DIAMOND_KEY,JSON.stringify(diamondData));
+  updateDiamondBalance();
 }
 
-function updateDiamondDisplay(){
+function updateDiamondBalance(){
   const balanceElement=document.getElementById("diamondBalance");
   if(balanceElement){
     balanceElement.textContent=diamondData.balance;
   }
 }
 
-function awardDiamonds(amount,reason){
+function addDiamonds(amount,title,message){
   diamondData.balance+=amount;
   saveDiamonds();
-  updateDiamondDisplay();
 
-  alert("💎 +" + amount + " Diamonds!\n\n" + reason);
+  diamondQueue.push({
+    title:title,
+    message:message
+  });
+
+  displayNextDiamondMessage();
 }
 
-function checkDailyLoginReward(){
+function displayNextDiamondMessage(){
+  const overlay=document.getElementById("setupOverlay");
+
+  // Wait until the page is visible and the profile setup is closed.
+  if(document.visibilityState!=="visible")return;
+  if(overlay&&overlay.classList.contains("show"))return;
+  if(diamondToastTimer||diamondQueue.length===0)return;
+
+  const reward=diamondQueue.shift();
+  const toast=document.getElementById("diamondToast");
+
+  document.getElementById("diamondToastTitle").textContent=reward.title;
+  document.getElementById("diamondToastMessage").textContent=reward.message;
+
+  toast.classList.add("show");
+
+  diamondToastTimer=setTimeout(()=>{
+    toast.classList.remove("show");
+    diamondToastTimer=null;
+
+    setTimeout(displayNextDiamondMessage,400);
+  },4000);
+}
+
+function initialiseDiamonds(){
+  if(!diamondData||typeof diamondData!=="object"){
+    diamondData=createDiamondData();
+  }
+
+  if(!Number.isFinite(diamondData.balance))diamondData.balance=0;
+
   const today=todayString();
 
-  if(diamondData.loginClaimDate!==today){
-    diamondData.loginClaimDate=today;
-    awardDiamonds(5,"Daily login reward claimed!");
-  }else{
-    updateDiamondDisplay();
+  // Reset daily usage tracking when a new day begins.
+  if(diamondData.usageDate!==today){
+    diamondData.usageDate=today;
+    diamondData.activeSeconds=0;
+    diamondData.usageRewardDate="";
   }
+
+  if(!Number.isFinite(diamondData.activeSeconds)){
+    diamondData.activeSeconds=0;
+  }
+
+  if(!diamondData.lastLoginDate){
+    diamondData.lastLoginDate="";
+  }
+
+  if(!diamondData.usageRewardDate){
+    diamondData.usageRewardDate="";
+  }
+
+  updateDiamondBalance();
+
+  // Daily login reward: +5 diamonds, once per day.
+  if(diamondData.lastLoginDate!==today){
+    diamondData.lastLoginDate=today;
+    addDiamonds(
+      5,
+      "💎 Daily login reward!",
+      "You earned 5 diamonds for visiting STUDYTRACK today."
+    );
+  }
+
+  saveDiamonds();
+  startActiveUsageTracking();
 }
 
-function resetUsageProgressForNewDay(){
+function recordUserActivity(){
+  lastActivityTime=Date.now();
+}
+
+function countActiveUsage(){
+  if(document.visibilityState!=="visible")return;
+
+  // Count active use only when there has been recent interaction.
+  const recentlyActive=(Date.now()-lastActivityTime)<=60000;
+  if(!recentlyActive)return;
+
   const today=todayString();
 
   if(diamondData.usageDate!==today){
     diamondData.usageDate=today;
     diamondData.activeSeconds=0;
-    saveDiamonds();
+    diamondData.usageRewardDate="";
+  }
+
+  if(diamondData.usageRewardDate===today)return;
+
+  diamondData.activeSeconds++;
+
+  if(diamondData.activeSeconds>=600){
+    diamondData.activeSeconds=600;
+    diamondData.usageRewardDate=today;
+
+    addDiamonds(
+      20,
+      "🏆 Active usage reward!",
+      "You earned 20 diamonds for spending 10 active minutes on STUDYTRACK today."
+    );
+  }else{
+    // Save progress periodically so it can continue after reopening.
+    if(diamondData.activeSeconds%10===0){
+      saveDiamonds();
+    }
   }
 }
 
-let lastDiamondActivity=Date.now();
-
-function recordDiamondActivity(){
-  lastDiamondActivity=Date.now();
-}
-
-function startDiamondUsageTimer(){
+function startActiveUsageTracking(){
   const activityEvents=[
     "mousemove",
     "mousedown",
@@ -676,36 +761,21 @@ function startDiamondUsageTimer(){
   ];
 
   activityEvents.forEach(eventName=>{
-    document.addEventListener(eventName,recordDiamondActivity,{passive:true});
+    document.addEventListener(eventName,recordUserActivity,{passive:true});
   });
 
   document.addEventListener("visibilitychange",()=>{
     if(document.visibilityState==="visible"){
-      recordDiamondActivity();
-      resetUsageProgressForNewDay();
-    }
-  });
-
-  setInterval(()=>{
-    resetUsageProgressForNewDay();
-
-    if(document.visibilityState!=="visible")return;
-
-    const recentlyActive=(Date.now()-lastDiamondActivity)<=60000;
-    if(!recentlyActive)return;
-
-    if(diamondData.usageClaimDate===todayString())return;
-
-    diamondData.activeSeconds++;
-
-    if(diamondData.activeSeconds>=600){
-      diamondData.activeSeconds=600;
-      diamondData.usageClaimDate=todayString();
-      awardDiamonds(20,"You completed 10 minutes of active STUDYTRACK usage!");
+      recordUserActivity();
+      displayNextDiamondMessage();
     }else{
       saveDiamonds();
     }
-  },1000);
+  });
+
+  if(activityTimer)clearInterval(activityTimer);
+
+  activityTimer=setInterval(countActiveUsage,1000);
 }
 
 // ======================================
@@ -717,6 +787,9 @@ function showSetup(){
 }
 function hideSetup(){
   document.getElementById("setupOverlay").classList.remove("show");
+
+  // Display queued diamond rewards only after the setup screen closes.
+  setTimeout(displayNextDiamondMessage,500);
 }
 
 function fillProfileForm(profile={}){
@@ -762,6 +835,9 @@ function checkFirstVisit(){
   if(studentProfile&&studentProfile.name){
     studentName=studentProfile.name;
     updateProfile();
+
+    // Existing profile: allow queued rewards to appear after page startup.
+    setTimeout(displayNextDiamondMessage,700);
     return;
   }
 
@@ -1215,13 +1291,12 @@ function init(){
   renderManageChapters();
 
   document.getElementById("taskDate").min=todayString();
-  checkFirstVisit();
 
-  /* START DIAMOND SYSTEM */
-  updateDiamondDisplay();
-  checkDailyLoginReward();
-  resetUsageProgressForNewDay();
-  startDiamondUsageTimer();
+  // Start the diamond system before checking the profile.
+  // Notifications remain queued until the website is ready.
+  initialiseDiamonds();
+
+  checkFirstVisit();
 }
 
 init();
