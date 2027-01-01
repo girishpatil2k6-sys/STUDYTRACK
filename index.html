@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>STUDYTRACK | Student Workspace</title>
-
 <link rel="icon" type="image/png" href="1798431481522.png">
 <link rel="apple-touch-icon" href="1798431481522.png">
 
@@ -12,501 +11,190 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --blue:#4169f5;
-  --purple:#8655ed;
-  --pink:#ec4899;
-  --green:#16a36a;
-  --orange:#f59e0b;
-  --dark:#1e2b4d;
-  --muted:#71809d;
-  --bg:#f3f5ff;
-  --white:#ffffff;
-  --line:#e5eaff;
+  --blue:#4169f5;--purple:#8655ed;--pink:#ec4899;
+  --green:#16a36a;--orange:#f59e0b;--dark:#1e2b4d;
+  --muted:#71809d;--bg:#f3f5ff;--white:#ffffff;--line:#e5eaff;
 }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:linear-gradient(135deg,#edf3ff,#fbf0ff,#effcff);color:var(--dark);min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+.app{display:flex;min-height:100vh}
 
-* {box-sizing:border-box;margin:0;padding:0}
+.sidebar{width:250px;flex-shrink:0;background:linear-gradient(180deg,#fff,#f0f2ff);border-right:1px solid #e1e6ff;padding:24px 16px;display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 25px}
+.logo{width:43px;height:43px;flex-shrink:0;object-fit:contain;border-radius:14px;display:block}
+.brand h2{font-size:19px;font-weight:800;letter-spacing:-.5px}
+.brand small{display:block;color:#8792ae;font-size:9px;margin-top:4px;letter-spacing:1px;font-weight:700}
+.nav-label{font-size:10px;color:#9aa5bf;font-weight:800;letter-spacing:1.5px;padding:12px 12px 8px}
+.nav-link{width:100%;padding:12px 13px;border-radius:11px;background:transparent;color:#66738e;text-align:left;margin:3px 0;font-size:13px;font-weight:600;transition:.2s}
+.nav-link:hover{background:#e9edff;color:#4359d8}
+.nav-link.active{background:linear-gradient(100deg,#4169f5,#8655ed);color:white;box-shadow:0 5px 15px #4169f533}
+.sidebar-bottom{margin-top:auto;padding:15px;border-radius:14px;background:linear-gradient(135deg,#e5edff,#f5eaff);color:#5362a0;font-size:11px;line-height:1.7}
 
-body {
-  font-family:Inter,Arial,sans-serif;
-  background:linear-gradient(135deg,#edf3ff,#fbf0ff,#effcff);
-  color:var(--dark);
-  min-height:100vh;
-}
+.main{margin-left:250px;width:calc(100% - 250px);padding:26px 32px 45px;max-width:1600px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}
+.breadcrumb{font-size:12px;color:#8490aa}
+.profile{display:flex;align-items:center;gap:10px;background:#fff;padding:8px 13px;border-radius:30px;border:1px solid var(--line);box-shadow:0 3px 12px #263b7209}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#4169f5,#bd65e9);color:white;font-weight:800}
+.profile-name{font-size:12px;font-weight:700}
+.edit-name{font-size:10px;color:#6578d9;background:none;margin-left:5px}
 
-button,input,select {font:inherit}
-button {cursor:pointer;border:0}
+.page{display:none}
+.page.active-page{display:block}
+.page-heading{margin-bottom:22px}
+.page-heading h1{font-size:27px;font-weight:800;letter-spacing:-1px}
+.page-heading p{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6}
 
-.app {display:flex;min-height:100vh}
+.panel{background:linear-gradient(145deg,#fff,#fbfcff);border:1px solid #e1e8ff;border-radius:17px;padding:20px;box-shadow:0 6px 22px #263b720b;margin-bottom:19px}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
+.panel-heading h2{font-size:15px;color:#263b78}
+.panel-heading span{font-size:10px;color:#8792aa}
+.progress-track{height:11px;background:#e7eaff;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#4169f5,#8b5cf6,#ec4899);border-radius:20px;transition:.3s}
+.muted{font-size:11px;color:var(--muted);line-height:1.7}
 
-.sidebar {
-  width:250px;
-  flex-shrink:0;
-  background:linear-gradient(180deg,#fff,#f0f2ff);
-  border-right:1px solid #e1e6ff;
-  padding:24px 16px;
-  display:flex;
-  flex-direction:column;
-  position:fixed;
-  top:0;bottom:0;left:0;
-  z-index:20;
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:4px 8px 25px;
-}
-
-.logo {
-  width:43px;
-  height:43px;
-  flex-shrink:0;
-  object-fit:contain;
-  border-radius:14px;
-  display:block;
-  background:transparent;
-}
-
-.brand h2 {font-size:19px;font-weight:800;letter-spacing:-.5px}
-.brand small {
-  display:block;
-  color:#8792ae;
-  font-size:9px;
-  margin-top:4px;
-  letter-spacing:1px;
-  font-weight:700;
-}
-
-.nav-label {
-  font-size:10px;
-  color:#9aa5bf;
-  font-weight:800;
-  letter-spacing:1.5px;
-  padding:12px 12px 8px;
-}
-
-.nav-link {
-  width:100%;
-  padding:12px 13px;
-  border-radius:11px;
-  background:transparent;
-  color:#66738e;
-  text-align:left;
-  margin:3px 0;
-  font-size:13px;
-  font-weight:600;
-  transition:.2s;
-}
-
-.nav-link:hover {background:#e9edff;color:#4359d8}
-.nav-link.active {
-  background:linear-gradient(100deg,#4169f5,#8655ed);
-  color:white;
-  box-shadow:0 5px 15px #4169f533;
-}
-
-.sidebar-bottom {
-  margin-top:auto;
-  padding:15px;
-  border-radius:14px;
-  background:linear-gradient(135deg,#e5edff,#f5eaff);
-  color:#5362a0;
-  font-size:11px;
-  line-height:1.7;
-}
-
-.main {
-  margin-left:250px;
-  width:calc(100% - 250px);
-  padding:26px 32px 45px;
-  max-width:1600px;
-}
-
-.topbar {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  margin-bottom:26px;
-}
-
-.breadcrumb {font-size:12px;color:#8490aa}
-.profile {
-  display:flex;align-items:center;gap:10px;
-  background:#fff;padding:8px 13px;
-  border-radius:30px;border:1px solid var(--line);
-  box-shadow:0 3px 12px #263b7209;
-}
-.avatar {
-  width:34px;height:34px;border-radius:50%;
-  display:grid;place-items:center;
-  background:linear-gradient(135deg,#4169f5,#bd65e9);
-  color:white;font-weight:800;
-}
-.profile-name {font-size:12px;font-weight:700}
-.edit-name {font-size:10px;color:#6578d9;background:none;margin-left:5px}
-
-.page {display:none}
-.page.active-page {display:block}
-
-.page-heading {margin-bottom:22px}
-.page-heading h1 {font-size:27px;font-weight:800;letter-spacing:-1px}
-.page-heading p {font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6}
-
-.welcome {
-  padding:27px;
-  border-radius:20px;
-  background:linear-gradient(115deg,#315bea,#7654e9,#a855f7);
-  color:white;
-  box-shadow:0 12px 28px #6259e533;
-  margin-bottom:23px;
-  position:relative;overflow:hidden;
-}
-.welcome:after {
-  content:"✦";
-  position:absolute;right:35px;top:-15px;
-  font-size:125px;color:#ffffff20;
-}
-.welcome h1 {font-size:25px;margin-bottom:9px;position:relative;z-index:1}
-.welcome p {font-size:12px;opacity:.9;line-height:1.7;position:relative;z-index:1}
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:15px;margin-bottom:22px;
-}
-.stat {
-  border-radius:16px;padding:19px;
-  box-shadow:0 5px 18px #263b7210;
-  border:1px solid #ffffff;
-  transition:.2s;
-}
-.stat:hover {transform:translateY(-3px)}
-.stat:nth-child(1){background:linear-gradient(135deg,#e5edff,#fff);border-left:5px solid #4169f5}
-.stat:nth-child(2){background:linear-gradient(135deg,#dcfce9,#fff);border-left:5px solid #22c55e}
-.stat:nth-child(3){background:linear-gradient(135deg,#f3e8ff,#fff);border-left:5px solid #a855f7}
-.stat span {font-size:11px;color:#77839e;font-weight:600}
-.stat h2 {font-size:29px;margin-top:9px}
-.stat:nth-child(1) h2{color:#315bea}
-.stat:nth-child(2) h2{color:#16a34a}
-.stat:nth-child(3) h2{color:#9333ea}
-
-.panel {
-  background:linear-gradient(145deg,#fff,#fbfcff);
-  border:1px solid #e1e8ff;
-  border-radius:17px;padding:20px;
-  box-shadow:0 6px 22px #263b720b;
-  margin-bottom:19px;
-}
-.panel-heading {
-  display:flex;justify-content:space-between;
-  align-items:center;gap:10px;margin-bottom:17px;
-}
-.panel-heading h2 {font-size:15px;color:#263b78}
-.panel-heading span {font-size:10px;color:#8792aa}
-
-.progress-track {
-  height:11px;background:#e7eaff;
-  border-radius:20px;overflow:hidden;margin:12px 0;
-}
-.progress-fill {
-  height:100%;width:0;
-  background:linear-gradient(90deg,#4169f5,#8b5cf6,#ec4899);
-  border-radius:20px;transition:.3s;
-}
-.muted {font-size:11px;color:var(--muted);line-height:1.7}
-
-.subject-grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:15px;
-}
-.subject-card {
-  border-radius:16px;padding:17px;
-  border:1px solid #fff;
-  box-shadow:0 5px 18px #263b7210;
-  transition:.2s;
-}
-.subject-card:hover {transform:translateY(-3px)}
+.subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.subject-card{border-radius:16px;padding:17px;border:1px solid #fff;box-shadow:0 5px 18px #263b7210;transition:.2s}
+.subject-card:hover{transform:translateY(-3px)}
 .subject-card:nth-child(6n+1){background:linear-gradient(145deg,#e8efff,#fff);border-top:5px solid #4169f5}
 .subject-card:nth-child(6n+2){background:linear-gradient(145deg,#e1faee,#fff);border-top:5px solid #22c55e}
 .subject-card:nth-child(6n+3){background:linear-gradient(145deg,#fff1dc,#fff);border-top:5px solid #f59e0b}
 .subject-card:nth-child(6n+4){background:linear-gradient(145deg,#fce7f3,#fff);border-top:5px solid #ec4899}
 .subject-card:nth-child(6n+5){background:linear-gradient(145deg,#ede9fe,#fff);border-top:5px solid #8b5cf6}
 .subject-card:nth-child(6n){background:linear-gradient(145deg,#dff7ff,#fff);border-top:5px solid #06b6d4}
-.subject-icon {font-size:25px;margin-bottom:12px}
-.subject-card h3 {font-size:14px;margin-bottom:6px}
-.subject-card p {font-size:10px;color:#7b88a2}
-.subject-card .progress-track {height:7px;margin:13px 0 7px}
+.subject-icon{font-size:25px;margin-bottom:12px}
+.subject-card h3{font-size:14px;margin-bottom:6px}
+.subject-card p{font-size:10px;color:#7b88a2}
+.subject-card .progress-track{height:7px;margin:13px 0 7px}
 
-.btn {
-  padding:10px 15px;border-radius:9px;
-  font-size:11px;font-weight:700;
-  transition:.2s;
-}
-.btn:hover {transform:translateY(-2px)}
-.primary-btn {background:linear-gradient(100deg,#4169f5,#7958ed);color:white;box-shadow:0 5px 13px #4169f533}
-.secondary-btn {background:linear-gradient(100deg,#e5edff,#f0e8ff);color:#5749d5}
-.danger-btn {background:#ffe8ec;color:#d43e55}
-.success-btn {background:#dcfce9;color:#168344}
-.orange-btn {background:linear-gradient(100deg,#ff9f43,#ff6b6b);color:white}
-.pink-btn {background:linear-gradient(100deg,#8b5cf6,#ec4899);color:white}
+.btn{padding:10px 15px;border-radius:9px;font-size:11px;font-weight:700;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.primary-btn{background:linear-gradient(100deg,#4169f5,#7958ed);color:white;box-shadow:0 5px 13px #4169f533}
+.secondary-btn{background:linear-gradient(100deg,#e5edff,#f0e8ff);color:#5749d5}
+.danger-btn{background:#ffe8ec;color:#d43e55}
+.success-btn{background:#dcfce9;color:#168344}
+.orange-btn{background:linear-gradient(100deg,#ff9f43,#ff6b6b);color:white}
+.pink-btn{background:linear-gradient(100deg,#8b5cf6,#ec4899);color:white}
 
-.field {margin-bottom:12px}
-.field label {display:block;font-size:10px;font-weight:700;color:#66738e;margin-bottom:6px}
-.field input,.field select {
-  width:100%;padding:11px 12px;
-  border:1px solid #dce4ff;border-radius:9px;
-  background:#fbfcff;color:#263b78;
-  outline:none;font-size:12px;
-}
-.field input:focus,.field select:focus {
-  border-color:#7964f5;box-shadow:0 0 0 3px #7964f51c;
-}
-.form-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.form-actions {display:flex;gap:8px;flex-wrap:wrap}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:10px;font-weight:700;color:#66738e;margin-bottom:6px}
+.field input,.field select{width:100%;padding:11px 12px;border:1px solid #dce4ff;border-radius:9px;background:#fbfcff;color:#263b78;outline:none;font-size:12px}
+.field input:focus,.field select:focus{border-color:#7964f5;box-shadow:0 0 0 3px #7964f51c}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 
-.chapter-list {margin-top:13px}
-.chapter {
-  display:flex;align-items:flex-start;gap:10px;
-  padding:10px 7px;border-top:1px solid #e8edfa;
-  font-size:12px;color:#53617e;
-  line-height:1.5;
-}
-.chapter input {accent-color:#4169f5;width:16px;height:16px;flex-shrink:0;margin-top:1px}
-.chapter.done span {text-decoration:line-through;color:#9aa5b8}
+.chapter-list{margin-top:13px}
+.chapter{display:flex;align-items:flex-start;gap:10px;padding:10px 7px;border-top:1px solid #e8edfa;font-size:12px;color:#53617e;line-height:1.5}
+.chapter input{accent-color:#4169f5;width:16px;height:16px;flex-shrink:0;margin-top:1px}
+.chapter.done span{text-decoration:line-through;color:#9aa5b8}
 
-.task-item,.result,.manage-chapter {
-  background:linear-gradient(100deg,#fff,#f7f9ff);
-  border:1px solid #e1e8ff;border-radius:11px;
-  padding:13px;margin:9px 0;
-}
-.task-item {display:flex;justify-content:space-between;gap:12px;align-items:center}
-.task-item.completed {background:linear-gradient(100deg,#e7faee,#f5fff8);border-color:#c6efd5}
-.task-item h4 {font-size:12px;margin-bottom:5px}
-.task-item p {font-size:10px;color:#8290a9}
-.task-actions {display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.task-actions button {padding:7px 9px;border-radius:7px;font-size:10px;font-weight:700}
-.status {
-  display:inline-block;padding:5px 8px;border-radius:20px;
-  font-size:9px;font-weight:700;margin-top:5px;
-}
-.status-today {background:#e4edff;color:#315bea}
-.status-overdue {background:#ffe5e8;color:#d52f49}
-.status-done {background:#dcfce9;color:#168344}
-.status-upcoming {background:#fff0d9;color:#b76b0b}
+.task-item,.result,.manage-chapter{background:linear-gradient(100deg,#fff,#f7f9ff);border:1px solid #e1e8ff;border-radius:11px;padding:13px;margin:9px 0}
+.task-item{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.task-item.completed{background:linear-gradient(100deg,#e7faee,#f5fff8);border-color:#c6efd5}
+.task-item h4{font-size:12px;margin-bottom:5px}
+.task-item p{font-size:10px;color:#8290a9}
+.task-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.task-actions button{padding:7px 9px;border-radius:7px;font-size:10px;font-weight:700}
+.status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:700;margin-top:5px}
+.status-today{background:#e4edff;color:#315bea}
+.status-overdue{background:#ffe5e8;color:#d52f49}
+.status-done{background:#dcfce9;color:#168344}
+.status-upcoming{background:#fff0d9;color:#b76b0b}
 
-.daily-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
-.daily-box {padding:17px;border-radius:13px}
+.daily-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.daily-box{padding:17px;border-radius:13px}
 .daily-box:nth-child(1){background:linear-gradient(135deg,#e1ebff,#f2f6ff);border-bottom:4px solid #4169f5}
 .daily-box:nth-child(2){background:linear-gradient(135deg,#dcfce9,#f0fff5);border-bottom:4px solid #22c55e}
 .daily-box:nth-child(3){background:linear-gradient(135deg,#f3e8ff,#fbf5ff);border-bottom:4px solid #a855f7}
-.daily-box span {font-size:10px;color:#77839e}
-.daily-box strong {display:block;font-size:25px;margin-top:8px}
+.daily-box span{font-size:10px;color:#77839e}
+.daily-box strong{display:block;font-size:25px;margin-top:8px}
 .daily-box:nth-child(1) strong{color:#315bea}
 .daily-box:nth-child(2) strong{color:#16a34a}
 .daily-box:nth-child(3) strong{color:#9333ea}
 
-.intel-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.intel-card {
-  padding:18px;border-radius:14px;
-  background:linear-gradient(145deg,#e5edff,#fff);
-  border-left:4px solid #4169f5;
-}
+.intel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.intel-card{padding:18px;border-radius:14px;background:linear-gradient(145deg,#e5edff,#fff);border-left:4px solid #4169f5}
 .intel-card:nth-child(4n+2){background:linear-gradient(145deg,#e0faed,#fff);border-left-color:#22c55e}
 .intel-card:nth-child(4n+3){background:linear-gradient(145deg,#fff0df,#fff);border-left-color:#f59e0b}
 .intel-card:nth-child(4n){background:linear-gradient(145deg,#f3e8ff,#fff);border-left-color:#a855f7}
-.intel-card span {font-size:10px;color:#77839e}
-.intel-card h2 {font-size:25px;margin:8px 0;color:#5749d5}
-.intel-card p {font-size:10px;color:#77839e;line-height:1.6}
+.intel-card span{font-size:10px;color:#77839e}
+.intel-card h2{font-size:25px;margin:8px 0;color:#5749d5}
+.intel-card p{font-size:10px;color:#77839e;line-height:1.6}
+.tree-subject{background:linear-gradient(120deg,#f0f5ff,#fff);border:1px solid #dce6ff;border-left:5px solid #6685f5;border-radius:11px;padding:13px;margin:10px 0}
+.tree-subject h4{font-size:12px;margin-bottom:9px}
+.tree-nodes{display:flex;flex-wrap:wrap;gap:7px}
+.tree-node{background:#edf0f8;color:#78839b;padding:7px 9px;border-radius:7px;font-size:9px}
+.tree-node.unlocked{background:#d5f8e0;color:#147c3d}
+.tree-node.current{background:#dce7ff;color:#4b43cb;border:1px solid #b7c6ff}
+.sim-result{background:linear-gradient(135deg,#e4edff,#f1e8ff,#ffeafa);border:1px solid #d9d5ff;border-radius:14px;padding:19px;margin-top:15px}
+.sim-result h3{color:#5741cb;font-size:17px;margin-bottom:8px}
+.sim-result p{font-size:11px;color:#4d5475;line-height:1.8}
 
-.tree-subject {
-  background:linear-gradient(120deg,#f0f5ff,#fff);
-  border:1px solid #dce6ff;border-left:5px solid #6685f5;
-  border-radius:11px;padding:13px;margin:10px 0;
-}
-.tree-subject h4 {font-size:12px;margin-bottom:9px}
-.tree-nodes {display:flex;flex-wrap:wrap;gap:7px}
-.tree-node {background:#edf0f8;color:#78839b;padding:7px 9px;border-radius:7px;font-size:9px}
-.tree-node.unlocked {background:#d5f8e0;color:#147c3d}
-.tree-node.current {background:#dce7ff;color:#4b43cb;border:1px solid #b7c6ff}
+#readinessScore{font-size:46px;font-weight:800;background:linear-gradient(90deg,#4169f5,#8b5cf6,#ec4899);background-clip:text;-webkit-background-clip:text;color:transparent}
+.readiness-panel{padding:28px;background:linear-gradient(145deg,#fff,#f4f2ff);border:1px solid #dce3ff;border-radius:20px;box-shadow:0 10px 30px #263b7210}
+.readiness-panel .panel-heading h2{font-size:18px}
+.readiness-panel .progress-track{height:14px;margin:18px 0}
 
-.sim-result {
-  background:linear-gradient(135deg,#e4edff,#f1e8ff,#ffeafa);
-  border:1px solid #d9d5ff;border-radius:14px;
-  padding:19px;margin-top:15px;
-}
-.sim-result h3 {color:#5741cb;font-size:17px;margin-bottom:8px}
-.sim-result p {font-size:11px;color:#4d5475;line-height:1.8}
+.empty{padding:22px;text-align:center;color:#929db3;font-size:11px;background:#f8faff;border-radius:11px}
+.about-box{background:linear-gradient(145deg,#fff,#f0f4ff);border:1px solid #dce5ff;padding:24px;border-radius:16px;line-height:1.9;font-size:12px;color:#66738e}
+.about-box h2{color:#315bea;margin-bottom:12px;font-size:19px}
+.founder-credit{width:fit-content;max-width:100%;margin:18px 0 0 auto;padding:10px 14px;border:1px solid #dce5ff;border-radius:11px;background:linear-gradient(135deg,#f4f7ff,#f8f0ff);text-align:right;line-height:1.5}
+.founder-credit strong{display:block;color:#4659c7;font-size:11px}
+.founder-credit span{display:block;color:#8792aa;font-size:9px}
 
-#readinessScore {
-  font-size:36px;font-weight:800;
-  background:linear-gradient(90deg,#4169f5,#8b5cf6,#ec4899);
-  background-clip:text;-webkit-background-clip:text;color:transparent;
-}
+/* Profile setup and editing */
+.setup-overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(24,35,70,.55);backdrop-filter:blur(7px);overflow-y:auto}
+.setup-overlay.show{display:flex}
+.setup-card{width:100%;max-width:460px;max-height:calc(100vh - 36px);overflow-y:auto;background:linear-gradient(145deg,#fff,#f8f9ff);border:1px solid #e1e8ff;border-radius:22px;padding:27px;box-shadow:0 20px 60px #17255435}
+.setup-brand{text-align:center;margin-bottom:22px}
+.setup-brand h1{font-size:25px;font-weight:800;letter-spacing:-1px;background:linear-gradient(100deg,#4169f5,#8655ed);background-clip:text;-webkit-background-clip:text;color:transparent}
+.setup-brand p{color:#8792aa;font-size:9px;letter-spacing:1.5px;font-weight:700;margin-top:5px}
+.setup-card h2{font-size:19px;color:#263b78;margin-bottom:6px}
+.setup-description{font-size:11px;color:#8290a9;line-height:1.6;margin-bottom:19px}
+.setup-card .field{margin-bottom:14px}
+.setup-card .field label{font-size:11px}
+.setup-card .field input,.setup-card .field select{padding:12px;font-size:12px}
+.setup-save{width:100%;padding:13px;margin-top:5px;font-size:12px}
+.setup-note{text-align:center;font-size:9px;color:#929db3;margin-top:13px;line-height:1.5}
+.mobile-menu{display:none}
 
-.empty {
-  padding:22px;text-align:center;
-  color:#929db3;font-size:11px;
-  background:#f8faff;border-radius:11px;
+@media(max-width:950px){
+.sidebar{width:215px}
+.main{margin-left:215px;width:calc(100% - 215px);padding:22px}
+.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
-/* Compact founder credit */
-.about-box {
-  background:linear-gradient(145deg,#fff,#f0f4ff);
-  border:1px solid #dce5ff;
-  padding:24px;border-radius:16px;
-  line-height:1.9;font-size:12px;color:#66738e;
-}
-.about-box h2 {color:#315bea;margin-bottom:12px;font-size:19px}
-.founder-credit {
-  width:fit-content;
-  max-width:100%;
-  margin:18px 0 0 auto;
-  padding:10px 14px;
-  border:1px solid #dce5ff;
-  border-radius:11px;
-  background:linear-gradient(135deg,#f4f7ff,#f8f0ff);
-  text-align:right;
-  line-height:1.5;
-}
-.founder-credit strong {
-  display:block;
-  color:#4659c7;
-  font-size:11px;
-}
-.founder-credit span {
-  display:block;
-  color:#8792aa;
-  font-size:9px;
-}
-
-/* First-time student setup */
-.setup-overlay {
-  position:fixed;
-  inset:0;
-  z-index:1000;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-  background:rgba(24,35,70,.55);
-  backdrop-filter:blur(7px);
-  overflow-y:auto;
-}
-.setup-overlay.show {display:flex}
-.setup-card {
-  width:100%;
-  max-width:460px;
-  max-height:calc(100vh - 36px);
-  overflow-y:auto;
-  background:linear-gradient(145deg,#fff,#f8f9ff);
-  border:1px solid #e1e8ff;
-  border-radius:22px;
-  padding:27px;
-  box-shadow:0 20px 60px #17255435;
-}
-.setup-brand {
-  text-align:center;
-  margin-bottom:22px;
-}
-.setup-brand h1 {
-  font-size:25px;
-  font-weight:800;
-  letter-spacing:-1px;
-  background:linear-gradient(100deg,#4169f5,#8655ed);
-  background-clip:text;
-  -webkit-background-clip:text;
-  color:transparent;
-}
-.setup-brand p {
-  color:#8792aa;
-  font-size:9px;
-  letter-spacing:1.5px;
-  font-weight:700;
-  margin-top:5px;
-}
-.setup-card h2 {
-  font-size:19px;
-  color:#263b78;
-  margin-bottom:6px;
-}
-.setup-description {
-  font-size:11px;
-  color:#8290a9;
-  line-height:1.6;
-  margin-bottom:19px;
-}
-.setup-card .field {margin-bottom:14px}
-.setup-card .field label {font-size:11px}
-.setup-card .field input,
-.setup-card .field select {
-  padding:12px;
-  font-size:12px;
-}
-.setup-save {
-  width:100%;
-  padding:13px;
-  margin-top:5px;
-  font-size:12px;
-}
-.setup-note {
-  text-align:center;
-  font-size:9px;
-  color:#929db3;
-  margin-top:13px;
-  line-height:1.5;
-}
-
-.mobile-menu {display:none}
-
-@media(max-width:950px) {
-  .sidebar {width:215px}
-  .main {margin-left:215px;width:calc(100% - 215px);padding:22px}
-  .subject-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:650px) {
-  .sidebar {
-    display:none;width:250px;
-    box-shadow:10px 0 30px #17255422;
-  }
-  .sidebar.open {display:flex}
-  .main {margin-left:0;width:100%;padding:16px}
-  .mobile-menu {display:block}
-  .topbar {align-items:flex-start}
-  .stats {grid-template-columns:1fr}
-  .subject-grid {grid-template-columns:1fr}
-  .daily-grid {grid-template-columns:1fr}
-  .intel-grid {grid-template-columns:1fr}
-  .form-grid {grid-template-columns:1fr}
-  .welcome h1 {font-size:21px}
-  .page-heading h1 {font-size:23px}
-  .setup-card {padding:22px}
+@media(max-width:650px){
+.sidebar{display:none;width:250px;box-shadow:10px 0 30px #17255422}
+.sidebar.open{display:flex}
+.main{margin-left:0;width:100%;padding:16px}
+.mobile-menu{display:block}
+.subject-grid{grid-template-columns:1fr}
+.daily-grid{grid-template-columns:1fr}
+.intel-grid{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}
+.page-heading h1{font-size:23px}
+.setup-card{padding:22px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- FIRST-TIME STUDENT SETUP -->
+<!-- STUDENT PROFILE SETUP / EDIT PROFILE -->
 <div class="setup-overlay" id="setupOverlay">
   <div class="setup-card">
     <div class="setup-brand">
       <h1>STUDYTRACK</h1>
       <p>YOUR PERSONAL STUDENT WORKSPACE</p>
     </div>
-
-    <h2>Welcome! 👋</h2>
-    <p class="setup-description">
-      Let's set up your student profile to personalise your STUDYTRACK experience.
-    </p>
+    <h2 id="setupHeading">Welcome! 👋</h2>
+    <p class="setup-description" id="setupDescription">Let's set up your student profile to personalise your STUDYTRACK experience.</p>
 
     <form id="setupForm">
       <div class="field">
         <label for="setupCountry">Country</label>
         <select id="setupCountry" required>
-          <option value="India" selected>India</option>
+          <option value="India">India</option>
           <option value="United States">United States</option>
           <option value="United Kingdom">United Kingdom</option>
           <option value="Canada">Canada</option>
@@ -514,11 +202,10 @@ button {cursor:pointer;border:0}
           <option value="Other">Other</option>
         </select>
       </div>
-
       <div class="field">
         <label for="setupLanguage">Language</label>
         <select id="setupLanguage" required>
-          <option value="English" selected>English</option>
+          <option value="English">English</option>
           <option value="Hindi">Hindi</option>
           <option value="Kannada">Kannada</option>
           <option value="Tamil">Tamil</option>
@@ -529,18 +216,10 @@ button {cursor:pointer;border:0}
           <option value="Other">Other</option>
         </select>
       </div>
-
       <div class="field">
         <label for="setupName">Your Name</label>
-        <input
-          type="text"
-          id="setupName"
-          placeholder="e.g. Krishna"
-          maxlength="40"
-          required
-        >
+        <input type="text" id="setupName" placeholder="e.g. Krishna" maxlength="40" required>
       </div>
-
       <div class="field">
         <label for="setupClass">Your Class</label>
         <select id="setupClass" required>
@@ -555,7 +234,6 @@ button {cursor:pointer;border:0}
           <option value="Other">Other</option>
         </select>
       </div>
-
       <div class="field">
         <label for="setupBoard">Your Board</label>
         <select id="setupBoard" required>
@@ -564,47 +242,32 @@ button {cursor:pointer;border:0}
           <option value="ICSE">ICSE</option>
           <option value="State Board">State Board</option>
           <option value="IB">IB</option>
+          <option value="Cambridge">Cambridge</option>
           <option value="Other">Other</option>
         </select>
       </div>
-
-      <button type="submit" class="btn primary-btn setup-save">
-        SAVE
-      </button>
+      <button type="submit" class="btn primary-btn setup-save" id="setupSaveButton">SAVE</button>
     </form>
-
-    <p class="setup-note">
-      Your profile is saved in this browser. You can use STUDYTRACK after saving.
-    </p>
+    <p class="setup-note">Your profile is saved in this browser. It is not a secure online account.</p>
   </div>
 </div>
 
 <div class="app">
-
 <aside class="sidebar" id="sidebar">
   <div class="brand">
     <img class="logo" src="1798431481522.png" alt="STUDYTRACK Logo">
-    <div>
-      <h2>STUDYTRACK</h2>
-      <small>BY NEXORA TECHNOLOGIES</small>
-    </div>
+    <div><h2>STUDYTRACK</h2><small>BY NEXORA TECHNOLOGIES</small></div>
   </div>
-
   <div class="nav-label">WORKSPACE</div>
   <button class="nav-link active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
   <button class="nav-link" onclick="showPage('planner',this)">📅 Study Planner</button>
   <button class="nav-link" onclick="showPage('subjects',this)">📚 My Subjects</button>
   <button class="nav-link" onclick="showPage('chapters',this)">✏️ Custom Chapters</button>
   <button class="nav-link" onclick="showPage('tests',this)">📊 Test Tracker</button>
-
   <div class="nav-label">SMART TOOLS</div>
   <button class="nav-link" onclick="showPage('intelligence',this)">🧠 Study Intelligence</button>
   <button class="nav-link" onclick="showPage('about',this)">ℹ️ About StudyTrack</button>
-
-  <div class="sidebar-bottom">
-    ✨ <strong>Keep moving forward!</strong><br>
-    Every chapter completed is another step towards your goals.
-  </div>
+  <div class="sidebar-bottom">✨ <strong>Keep moving forward!</strong><br>Every chapter completed is another step towards your goals.</div>
 </aside>
 
 <main class="main">
@@ -613,59 +276,43 @@ button {cursor:pointer;border:0}
       <button class="btn secondary-btn mobile-menu" onclick="toggleMenu()">☰ Menu</button>
       <div class="breadcrumb" id="breadcrumb">Workspace / Dashboard</div>
     </div>
+
+    <!-- Tap Edit Profile to change saved student details -->
     <div class="profile">
       <div class="avatar" id="avatar">S</div>
       <div>
         <div class="profile-name" id="profileName">Student</div>
-        <button class="edit-name" onclick="changeName()">Edit Name</button>
+        <button class="edit-name" onclick="editProfile()">Edit Profile</button>
       </div>
     </div>
   </div>
 
-  <!-- DASHBOARD -->
+  <!-- DASHBOARD: READINESS METER ONLY -->
   <section class="page active-page" id="dashboard">
-    <div class="welcome">
-      <h1 id="welcomeTitle">Welcome to STUDYTRACK! 👋</h1>
-      <p>Your personal student workspace. Plan better, track progress and keep improving every day.</p>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><span>📚 TOTAL CHAPTERS</span><h2 id="totalChapters">0</h2></div>
-      <div class="stat"><span>✅ COMPLETED CHAPTERS</span><h2 id="completedChapters">0</h2></div>
-      <div class="stat"><span>🚀 OVERALL PROGRESS</span><h2 id="overallPercent">0%</h2></div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-heading"><h2>🎯 Overall Academic Progress</h2><span id="progressLabel">0% completed</span></div>
-      <div class="progress-track"><div class="progress-fill" id="overallBar"></div></div>
-      <p class="muted">Your progress is calculated from the chapters you mark as completed.</p>
-    </div>
-
-    <div class="panel">
-      <div class="panel-heading"><h2>📚 Your Subjects</h2><span id="dashboardSubjectCount">Your learning areas</span></div>
-      <div class="subject-grid" id="dashboardSubjects"></div>
+    <div class="readiness-panel">
+      <div class="panel-heading">
+        <h2>🎯 Exam Readiness</h2>
+        <span>YOUR CURRENT INDICATOR</span>
+      </div>
+      <div id="readinessScore">0%</div>
+      <div class="progress-track"><div class="progress-fill" id="readinessBar"></div></div>
+      <p class="muted" id="readinessText">Your readiness indicator will update as you track chapters and test results.</p>
     </div>
   </section>
 
   <!-- PLANNER -->
   <section class="page" id="planner">
-    <div class="page-heading">
-      <h1>📅 Daily Study Planner</h1>
-      <p>Organise your study tasks and stay on top of your daily goals.</p>
-    </div>
-
+    <div class="page-heading"><h1>📅 Daily Study Planner</h1><p>Organise your study tasks and stay on top of your daily goals.</p></div>
     <div class="daily-grid">
       <div class="daily-box"><span>📌 Today's Tasks</span><strong id="todayCount">0</strong></div>
       <div class="daily-box"><span>✅ Completed Today</span><strong id="doneToday">0</strong></div>
       <div class="daily-box"><span>⚡ Daily Progress</span><strong id="dailyPercent">0%</strong></div>
     </div>
-
     <div class="panel">
       <div class="panel-heading"><h2>📈 Today's Progress</h2></div>
       <div class="progress-track"><div class="progress-fill" id="dailyBar"></div></div>
       <p class="muted">Complete your planned tasks to improve your daily progress.</p>
     </div>
-
     <div class="panel">
       <div class="panel-heading"><h2>➕ Add a Study Task</h2></div>
       <div class="form-grid">
@@ -675,70 +322,37 @@ button {cursor:pointer;border:0}
       </div>
       <button class="btn primary-btn" onclick="addTask()">+ Add Task</button>
     </div>
-
     <div class="panel">
       <div class="panel-heading"><h2>🚀 Smart Rescue Planner</h2><span>Reschedule overdue tasks</span></div>
-      <p class="muted">Move unfinished overdue tasks to today and the following days. Completed tasks and future tasks will remain unchanged.</p>
-      <br>
+      <p class="muted">Move unfinished overdue tasks to today and the following days. Completed tasks and future tasks will remain unchanged.</p><br>
       <button class="btn orange-btn" onclick="rescueTasks()">⚡ Rescue My Overdue Tasks</button>
       <div id="rescueMessage" class="muted" style="margin-top:12px"></div>
     </div>
-
-    <div class="panel">
-      <div class="panel-heading"><h2>⏳ Pending Tasks</h2><span id="pendingCount">0 tasks</span></div>
-      <div id="pendingTasks"></div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-heading"><h2>🏆 Completed Tasks</h2></div>
-      <div id="completedTasks"></div>
-    </div>
+    <div class="panel"><div class="panel-heading"><h2>⏳ Pending Tasks</h2><span id="pendingCount">0 tasks</span></div><div id="pendingTasks"></div></div>
+    <div class="panel"><div class="panel-heading"><h2>🏆 Completed Tasks</h2></div><div id="completedTasks"></div></div>
   </section>
 
   <!-- SUBJECTS -->
   <section class="page" id="subjects">
-    <div class="page-heading">
-      <h1>📚 My Subjects</h1>
-      <p>Track your chapter completion and manage your learning areas.</p>
-    </div>
-
+    <div class="page-heading"><h1>📚 My Subjects</h1><p>Track your chapter completion and manage your learning areas.</p></div>
     <div class="panel">
       <div class="panel-heading"><h2>➕ Add a New Subject</h2><span>Customise your workspace</span></div>
       <div class="form-grid">
-        <div class="field">
-          <label>Subject Name</label>
-          <input id="newSubjectName" placeholder="e.g. Computer Science">
-        </div>
-        <div class="field">
-          <label>Choose an Icon</label>
+        <div class="field"><label>Subject Name</label><input id="newSubjectName" placeholder="e.g. Computer Science"></div>
+        <div class="field"><label>Choose an Icon</label>
           <select id="newSubjectIcon">
-            <option value="📚">📚 Books</option>
-            <option value="📐">📐 Mathematics</option>
-            <option value="🔬">🔬 Science</option>
-            <option value="🌍">🌍 Social Science</option>
-            <option value="📖">📖 English</option>
-            <option value="✍️">✍️ Language</option>
-            <option value="💻">💻 Technology</option>
-            <option value="🎨">🎨 Arts</option>
-            <option value="⚽">⚽ Sports</option>
-            <option value="🧪">🧪 Laboratory</option>
-            <option value="⭐">⭐ Other</option>
+            <option value="📚">📚 Books</option><option value="📐">📐 Mathematics</option><option value="🔬">🔬 Science</option><option value="🌍">🌍 Social Science</option><option value="📖">📖 English</option><option value="✍️">✍️ Language</option><option value="💻">💻 Technology</option><option value="🎨">🎨 Arts</option><option value="⚽">⚽ Sports</option><option value="🧪">🧪 Laboratory</option><option value="⭐">⭐ Other</option>
           </select>
         </div>
       </div>
       <button class="btn primary-btn" onclick="addSubject()">+ Add Subject</button>
     </div>
-
     <div class="panel">
       <div class="panel-heading"><h2>🗑️ Remove an Existing Subject</h2><span>Manage your subjects</span></div>
-      <div class="field">
-        <label>Select Subject</label>
-        <select id="removeSubjectSelect"></select>
-      </div>
+      <div class="field"><label>Select Subject</label><select id="removeSubjectSelect"></select></div>
       <button class="btn danger-btn" onclick="removeSubject()">Remove Selected Subject</button>
       <p class="muted" style="margin-top:10px">Removing a subject also removes its chapter progress. Related planner tasks and test records are not deleted.</p>
     </div>
-
     <div class="panel">
       <div class="panel-heading"><h2>📖 All Your Subjects & Chapters</h2><span>Tick chapters directly below</span></div>
       <div class="subject-grid" id="subjectCards"></div>
@@ -747,30 +361,19 @@ button {cursor:pointer;border:0}
 
   <!-- CUSTOM CHAPTERS -->
   <section class="page" id="chapters">
-    <div class="page-heading">
-      <h1>✏️ Custom Chapter Manager</h1>
-      <p>Add your own chapters and customise your learning tracker.</p>
-    </div>
+    <div class="page-heading"><h1>✏️ Custom Chapter Manager</h1><p>Add numbered chapters to your subjects and customise your learning tracker.</p></div>
     <div class="panel">
       <div class="panel-heading"><h2>➕ Add a Chapter</h2></div>
-      <div class="form-grid">
-        <div class="field"><label>Choose Subject</label><select id="chapterSubject"></select></div>
-        <div class="field"><label>Chapter Name</label><input id="chapterName" placeholder="Enter chapter name"></div>
-      </div>
-      <button class="btn primary-btn" onclick="addChapter()">Add Chapter</button>
+      <div class="field"><label>Choose Subject</label><select id="chapterSubject"></select></div>
+      <p class="muted" style="margin-bottom:13px">Chapter names are generated automatically: Chapter 1, Chapter 2, Chapter 3...</p>
+      <button class="btn primary-btn" onclick="addChapter()">+ Add Next Chapter</button>
     </div>
-    <div class="panel">
-      <div class="panel-heading"><h2>📖 Manage Chapters</h2></div>
-      <div id="manageChapters"></div>
-    </div>
+    <div class="panel"><div class="panel-heading"><h2>📖 Manage Chapters</h2></div><div id="manageChapters"></div></div>
   </section>
 
   <!-- TEST TRACKER -->
   <section class="page" id="tests">
-    <div class="page-heading">
-      <h1>📊 Test Tracker</h1>
-      <p>Record your test results and monitor your performance.</p>
-    </div>
+    <div class="page-heading"><h1>📊 Test Tracker</h1><p>Record your test results and monitor your performance.</p></div>
     <div class="stats">
       <div class="stat"><span>📝 TOTAL TESTS</span><h2 id="testCount">0</h2></div>
       <div class="stat"><span>🎯 AVERAGE SCORE</span><h2 id="average">0%</h2></div>
@@ -786,19 +389,12 @@ button {cursor:pointer;border:0}
       </div>
       <button class="btn primary-btn" onclick="addTest()">Save Test Result</button>
     </div>
-    <div class="panel">
-      <div class="panel-heading"><h2>📋 Test History</h2></div>
-      <div id="testHistory"></div>
-    </div>
+    <div class="panel"><div class="panel-heading"><h2>📋 Test History</h2></div><div id="testHistory"></div></div>
   </section>
 
   <!-- INTELLIGENCE -->
   <section class="page" id="intelligence">
-    <div class="page-heading">
-      <h1>🧠 Study Intelligence</h1>
-      <p>Understand your progress, discover focus areas and explore possible study scenarios.</p>
-    </div>
-
+    <div class="page-heading"><h1>🧠 Study Intelligence</h1><p>Understand your progress, discover focus areas and explore possible study scenarios.</p></div>
     <div class="panel">
       <div class="panel-heading"><h2>🧬 Your Study DNA</h2><span>Based on your tracker data</span></div>
       <div class="intel-grid">
@@ -808,55 +404,33 @@ button {cursor:pointer;border:0}
         <div class="intel-card"><span>Tasks Completed</span><h2 id="dnaTasks">0</h2><p>Total study planner tasks completed.</p></div>
       </div>
     </div>
-
-    <div class="panel">
-      <div class="panel-heading"><h2>🎯 Recommended Focus Areas</h2></div>
-      <div id="focusAreas"></div>
-    </div>
-
+    <div class="panel"><div class="panel-heading"><h2>🎯 Recommended Focus Areas</h2></div><div id="focusAreas"></div></div>
     <div class="panel">
       <div class="panel-heading"><h2>🌳 Knowledge Tree</h2><span>Your chapter journey</span></div>
       <p class="muted">Green = completed chapter. Blue = next chapter to work on. Grey = not completed yet.</p>
       <div id="knowledgeTree"></div>
     </div>
-
     <div class="panel">
       <div class="panel-heading"><h2>🏁 Exam Readiness Indicator</h2></div>
-      <div id="readinessScore">0%</div>
-      <div class="progress-track"><div class="progress-fill" id="readinessBar"></div></div>
-      <p class="muted" id="readinessText">This is a planning indicator based on your chapter completion and test records, not a prediction of your exam result.</p>
+      <div id="intelReadinessScore" style="font-size:36px;font-weight:800;color:#7958ed">0%</div>
+      <div class="progress-track"><div class="progress-fill" id="intelReadinessBar"></div></div>
+      <p class="muted" id="intelReadinessText">This is a planning indicator, not a prediction of your exam result.</p>
     </div>
-
     <div class="panel">
       <div class="panel-heading"><h2>🔮 Future Self Simulator</h2><span>Study Scenario Planner</span></div>
-      <p class="muted">Explore how long it could take to finish your remaining chapters at different weekly study rates.</p>
-      <br>
-      <div class="field">
-        <label>How many chapters can you complete per week?</label>
-        <input type="number" id="chaptersPerWeek" min="1" max="100" value="5">
-      </div>
-      <button class="btn pink-btn" id="simulateBtn" onclick="simulateFuture()">✨ Simulate My Future</button>
-      <div class="sim-result" id="simResult">
-        <h3>Your future study scenario awaits!</h3>
-        <p>Enter your weekly chapter target and press the simulation button to see your estimated timeline.</p>
-      </div>
+      <p class="muted">Explore how long it could take to finish your remaining chapters at different weekly study rates.</p><br>
+      <div class="field"><label>How many chapters can you complete per week?</label><input type="number" id="chaptersPerWeek" min="1" max="100" value="5"></div>
+      <button class="btn pink-btn" onclick="simulateFuture()">✨ Simulate My Future</button>
+      <div class="sim-result" id="simResult"><h3>Your future study scenario awaits!</h3><p>Enter your weekly chapter target and press the simulation button to see your estimated timeline.</p></div>
     </div>
   </section>
 
   <!-- ABOUT -->
   <section class="page" id="about">
-    <div class="page-heading">
-      <h1>ℹ️ About STUDYTRACK</h1>
-      <p>Learn more about this student-focused application.</p>
-    </div>
-
+    <div class="page-heading"><h1>ℹ️ About STUDYTRACK</h1><p>Learn more about this student-focused application.</p></div>
     <div class="about-box">
       <h2>STUDYTRACK ✨</h2>
-
-      <p><strong>STUDYTRACK</strong> is a student productivity and academic progress management web application designed to help learners organise their subjects, structure their study activities and monitor their learning progress through one workspace.</p>
-
-      <br>
-
+      <p><strong>STUDYTRACK</strong> is a student productivity and academic progress management web application designed to help learners organise their subjects, structure their study activities and monitor their learning progress through one workspace.</p><br>
       <p><strong>Key Features</strong></p>
       <ul style="padding-left:20px">
         <li>Academic organisation through subject and chapter tracking.</li>
@@ -864,32 +438,16 @@ button {cursor:pointer;border:0}
         <li>Assessment tracking through test records and score summaries.</li>
         <li>Study insights, including completion summaries, focus areas and the Knowledge Tree.</li>
         <li>A planning-based readiness indicator and Future Self Simulator.</li>
-      </ul>
-
-      <br>
-
+      </ul><br>
       <p><strong>Technology & Data</strong></p>
       <p>The current release is a browser-based front-end application built using HTML, CSS and JavaScript. User-created subjects, tasks, test records and profile information are stored locally in the browser using local storage.</p>
-
-      <p>This version does not provide user accounts, server-side storage or automatic cross-device synchronisation. Clearing browser data may remove locally stored records.</p>
-
-      <br>
-
+      <p>This version does not provide user accounts, server-side storage or automatic cross-device synchronisation. Clearing browser data may remove locally stored records.</p><br>
       <p><strong>Development Status</strong></p>
       <p>STUDYTRACK is under active development. Its features, design and capabilities may continue to evolve through future updates.</p>
-
-      <div class="founder-credit">
-        <strong>Krishna Patil (Founder)</strong>
-        <span>NEXORA TECHNOLOGIES</span>
-      </div>
-
+      <div class="founder-credit"><strong>Krishna Patil (Founder)</strong><span>NEXORA TECHNOLOGIES</span></div>
       <br>
-
-      <p><strong>Version:</strong> STUDYTRACK 1.6</p>
-      <p><strong>Purpose:</strong> Learn. Organise. Improve.</p>
-
-      <br>
-
+      <p><strong>Version:</strong> STUDYTRACK 1.7</p>
+      <p><strong>Purpose:</strong> Learn. Organise. Improve.</p><br>
       <p>The STUDYTRACK name, interface design and original source code are part of the NEXORA TECHNOLOGIES project. Reuse or redistribution of original materials requires prior permission.</p>
     </div>
   </section>
@@ -898,93 +456,88 @@ button {cursor:pointer;border:0}
 
 <script>
 // ======================================
-// STUDYTRACK DATA AND STORAGE
+// DATA AND STORAGE
 // ======================================
 
-const subjects = [
-  {name:"Mathematics",icon:"📐",chapters:["Real Numbers","Polynomials","Pair of Linear Equations"]},
-  {name:"Science",icon:"🔬",chapters:["Chemical Reactions and Equations","Acids, Bases and Salts","Light – Reflection and Refraction"]},
-  {name:"Social Science",icon:"🌍",chapters:["Nationalism in India","Federalism","Resources and Development"]},
-  {name:"English",icon:"📖",chapters:["Reading Skills","Writing Skills","Grammar"]},
-  {name:"Kannada",icon:"✍️",chapters:["Prose","Poetry","Grammar"]},
-  {name:"Information Technology",icon:"💻",chapters:["Introduction to Styles","Working with Images","Advanced Features of Writer"]}
+const subjects=[
+{name:"Mathematics",icon:"📐",chapters:["Real Numbers","Polynomials","Pair of Linear Equations"]},
+{name:"Science",icon:"🔬",chapters:["Chemical Reactions and Equations","Acids, Bases and Salts","Light – Reflection and Refraction"]},
+{name:"Social Science",icon:"🌍",chapters:["Nationalism in India","Federalism","Resources and Development"]},
+{name:"English",icon:"📖",chapters:["Reading Skills","Writing Skills","Grammar"]},
+{name:"Kannada",icon:"✍️",chapters:["Prose","Poetry","Grammar"]},
+{name:"Information Technology",icon:"💻",chapters:["Introduction to Styles","Working with Images","Advanced Features of Writer"]}
 ];
 
-const SUBJECT_KEY = "studyTrackV15Subjects";
-const TASK_KEY = "studyTrackV15Tasks";
-const TEST_KEY = "studyTrackV15Tests";
-const NAME_KEY = "studyTrackStudentName";
-const PROFILE_KEY = "studyTrackStudentProfile";
+const SUBJECT_KEY="studyTrackV15Subjects";
+const TASK_KEY="studyTrackV15Tasks";
+const TEST_KEY="studyTrackV15Tests";
+const NAME_KEY="studyTrackStudentName";
+const PROFILE_KEY="studyTrackStudentProfile";
 
-function load(key,fallback) {
-  try {
-    const value = JSON.parse(localStorage.getItem(key));
-    return value ?? fallback;
-  } catch(e) { return fallback; }
+function load(key,fallback){
+  try{return JSON.parse(localStorage.getItem(key))??fallback}
+  catch(e){return fallback}
 }
 
-let subjectData = load(SUBJECT_KEY,null);
-
-if (!Array.isArray(subjectData) || subjectData.length === 0) {
-  subjectData = subjects.map(s => ({
-    name:s.name,
-    icon:s.icon,
-    chapters:s.chapters.map(name=>({name,done:false}))
-  }));
+let subjectData=load(SUBJECT_KEY,null);
+if(!Array.isArray(subjectData)||subjectData.length===0){
+  subjectData=subjects.map(s=>({name:s.name,icon:s.icon,chapters:s.chapters.map(name=>({name,done:false}))}));
 }
+let tasks=load(TASK_KEY,[]);
+let tests=load(TEST_KEY,[]);
+let studentName=localStorage.getItem(NAME_KEY)||"Student";
+let studentProfile=load(PROFILE_KEY,null);
 
-let tasks = load(TASK_KEY,[]);
-let tests = load(TEST_KEY,[]);
-let studentName = localStorage.getItem(NAME_KEY) || "Student";
-let studentProfile = load(PROFILE_KEY,null);
-
-function saveAll() {
+function saveAll(){
   localStorage.setItem(SUBJECT_KEY,JSON.stringify(subjectData));
   localStorage.setItem(TASK_KEY,JSON.stringify(tasks));
   localStorage.setItem(TEST_KEY,JSON.stringify(tests));
 }
-
-function todayString() {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth()+1).padStart(2,"0");
-  const day = String(d.getDate()).padStart(2,"0");
-  return `${y}-${m}-${day}`;
+function todayString(){
+  const d=new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 }
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
-function getChapterStats() {
+function getChapterStats(){
   let total=0,done=0;
-  subjectData.forEach(s=>(s.chapters || []).forEach(c=>{
-    total++;
-    if(c.done) done++;
-  }));
+  subjectData.forEach(s=>(s.chapters||[]).forEach(c=>{total++;if(c.done)done++}));
   return {total,done,remaining:total-done,percent:total?Math.round(done/total*100):0};
 }
-
-function getAverage() {
-  if(!tests.length) return 0;
+function getAverage(){
+  if(!tests.length)return 0;
   return tests.reduce((sum,t)=>sum+(t.marks/t.max*100),0)/tests.length;
 }
 
 // ======================================
-// FIRST-TIME PROFILE SETUP
+// PROFILE SETUP AND EDITING
 // ======================================
 
-function showSetup() {
+function showSetup(){
   document.getElementById("setupOverlay").classList.add("show");
 }
-
-function hideSetup() {
+function hideSetup(){
   document.getElementById("setupOverlay").classList.remove("show");
 }
 
-function saveStudentProfile(event) {
+function fillProfileForm(profile={}){
+  document.getElementById("setupCountry").value=profile.country||"India";
+  document.getElementById("setupLanguage").value=profile.language||"English";
+  document.getElementById("setupName").value=profile.name||studentName||"";
+  document.getElementById("setupClass").value=profile.studentClass||"";
+  document.getElementById("setupBoard").value=profile.board||"";
+}
+
+function editProfile(){
+  fillProfileForm(studentProfile||{name:studentName});
+  document.getElementById("setupHeading").textContent="Edit Your Profile";
+  document.getElementById("setupDescription").textContent="Update your student information and save your changes.";
+  document.getElementById("setupSaveButton").textContent="SAVE CHANGES";
+  showSetup();
+}
+
+function saveStudentProfile(event){
   event.preventDefault();
 
   const country=document.getElementById("setupCountry").value;
@@ -993,19 +546,11 @@ function saveStudentProfile(event) {
   const studentClass=document.getElementById("setupClass").value;
   const board=document.getElementById("setupBoard").value;
 
-  if(!country || !language || !name || !studentClass || !board) {
+  if(!country||!language||!name||!studentClass||!board){
     return alert("Please complete all the profile fields.");
   }
 
-  studentProfile={
-    country,
-    language,
-    name,
-    studentClass,
-    board,
-    savedAt:new Date().toISOString()
-  };
-
+  studentProfile={country,language,name,studentClass,board};
   studentName=name;
 
   localStorage.setItem(PROFILE_KEY,JSON.stringify(studentProfile));
@@ -1015,23 +560,19 @@ function saveStudentProfile(event) {
   hideSetup();
 }
 
-function checkFirstVisit() {
-  if(studentProfile && studentProfile.name) {
+function checkFirstVisit(){
+  if(studentProfile&&studentProfile.name){
     studentName=studentProfile.name;
     updateProfile();
     return;
   }
 
-  // Existing users who already saved a name can continue without
-  // being forced through setup again.
-  const existingName=localStorage.getItem(NAME_KEY);
-
-  if(existingName && existingName!=="Student") {
-    studentName=existingName;
-    updateProfile();
-    return;
-  }
-
+  // Existing visitors who already have a saved name are asked
+  // to complete the new profile fields once.
+  fillProfileForm({name:localStorage.getItem(NAME_KEY)||""});
+  document.getElementById("setupHeading").textContent="Welcome! 👋";
+  document.getElementById("setupDescription").textContent="Let's set up your student profile to personalise your STUDYTRACK experience.";
+  document.getElementById("setupSaveButton").textContent="SAVE";
   showSetup();
 }
 
@@ -1039,114 +580,83 @@ function checkFirstVisit() {
 // NAVIGATION
 // ======================================
 
-function showPage(name,button) {
+function showPage(name,button){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active-page"));
   document.getElementById(name).classList.add("active-page");
-
   document.querySelectorAll(".nav-link").forEach(b=>b.classList.remove("active"));
-  if(button) button.classList.add("active");
-  else {
+
+  if(button)button.classList.add("active");
+  else{
     const match=[...document.querySelectorAll(".nav-link")].find(b=>b.getAttribute("onclick").includes("'"+name+"'"));
-    if(match) match.classList.add("active");
+    if(match)match.classList.add("active");
   }
 
-  const labels={
-    dashboard:"Dashboard",planner:"Study Planner",subjects:"My Subjects",
-    chapters:"Custom Chapters",tests:"Test Tracker",
-    intelligence:"Study Intelligence",about:"About StudyTrack"
-  };
-
+  const labels={dashboard:"Dashboard",planner:"Study Planner",subjects:"My Subjects",chapters:"Custom Chapters",tests:"Test Tracker",intelligence:"Study Intelligence",about:"About StudyTrack"};
   document.getElementById("breadcrumb").textContent="Workspace / "+labels[name];
   document.getElementById("sidebar").classList.remove("open");
 
-  if(name==="intelligence") renderIntelligence();
-  if(name==="planner") renderTasks();
-  if(name==="subjects") renderSubjects();
-  if(name==="chapters") renderManageChapters();
-  if(name==="tests") renderTests();
+  if(name==="intelligence")renderIntelligence();
+  if(name==="planner")renderTasks();
+  if(name==="subjects")renderSubjects();
+  if(name==="chapters")renderManageChapters();
+  if(name==="tests")renderTests();
 }
-
-function toggleMenu() {
-  document.getElementById("sidebar").classList.toggle("open");
-}
+function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
 
 // ======================================
-// PROFILE
+// PROFILE DISPLAY
 // ======================================
 
-function updateProfile() {
+function updateProfile(){
   document.getElementById("profileName").textContent=studentName;
   document.getElementById("avatar").textContent=(studentName.trim()[0]||"S").toUpperCase();
-  document.getElementById("welcomeTitle").textContent="Welcome, "+studentName+"! 👋";
-}
-
-function changeName() {
-  const value=prompt("Enter your name:",studentName);
-  if(value && value.trim()) {
-    studentName=value.trim();
-    localStorage.setItem(NAME_KEY,studentName);
-
-    if(studentProfile) {
-      studentProfile.name=studentName;
-      localStorage.setItem(PROFILE_KEY,JSON.stringify(studentProfile));
-    }
-
-    updateProfile();
-  }
 }
 
 // ======================================
 // SUBJECT AND CHAPTER TRACKING
 // ======================================
 
-function subjectPercent(subject) {
-  const chapters=subject.chapters || [];
+function subjectPercent(subject){
+  const chapters=subject.chapters||[];
   const total=chapters.length;
   const done=chapters.filter(c=>c.done).length;
   return total?Math.round(done/total*100):0;
 }
 
-function renderSubjectCard(s,index) {
-  const chapters=s.chapters || [];
+function renderSubjectCard(s,index){
+  const chapters=s.chapters||[];
   const done=chapters.filter(c=>c.done).length;
   const percent=subjectPercent(s);
 
   return `
-    <div class="subject-card">
-      <div class="subject-icon">${escapeHTML(s.icon)}</div>
-      <h3>${escapeHTML(s.name)}</h3>
-      <p>${done} of ${chapters.length} chapters completed</p>
-      <div class="progress-track">
-        <div class="progress-fill" style="width:${percent}%"></div>
-      </div>
-      <p><strong>${percent}% complete</strong></p>
-
-      <div class="chapter-list">
-        ${chapters.length ? chapters.map((c,ci)=>`
-          <label class="chapter ${c.done?'done':''}">
-            <input type="checkbox"
-              ${c.done?'checked':''}
-              onchange="toggleChapter(${index},${ci},this.checked)">
-            <span>${escapeHTML(c.name)}</span>
-          </label>
-        `).join("") : '<p class="muted" style="margin-top:12px">No chapters added yet. Add chapters from Custom Chapters.</p>'}
-      </div>
-    </div>`;
+  <div class="subject-card">
+    <div class="subject-icon">${escapeHTML(s.icon)}</div>
+    <h3>${escapeHTML(s.name)}</h3>
+    <p>${done} of ${chapters.length} chapters completed</p>
+    <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
+    <p><strong>${percent}% complete</strong></p>
+    <div class="chapter-list">
+      ${chapters.length?chapters.map((c,ci)=>`
+        <label class="chapter ${c.done?'done':''}">
+          <input type="checkbox" ${c.done?'checked':''} onchange="toggleChapter(${index},${ci},this.checked)">
+          <span>${escapeHTML(c.name)}</span>
+        </label>`).join(""):'<p class="muted" style="margin-top:12px">No chapters added yet. Add chapters from Custom Chapters.</p>'}
+    </div>
+  </div>`;
 }
 
-function renderSubjects() {
-  document.getElementById("subjectCards").innerHTML=
-    subjectData.map((s,i)=>renderSubjectCard(s,i)).join("");
-
-  document.getElementById("dashboardSubjectCount").textContent=
-    subjectData.length+" learning area(s)";
-
+function renderSubjects(){
+  document.getElementById("subjectCards").innerHTML=subjectData.map((s,i)=>renderSubjectCard(s,i)).join("");
   renderRemoveSubjectOptions();
 }
-
-function toggleChapter(si,ci,checked) {
-  if(!subjectData[si] || !subjectData[si].chapters[ci]) return;
-
+function renderDashboardSubjects(){
+  document.getElementById("dashboardSubjectCount")?.textContent;
+}
+function renderDashboard(){
+  updateReadiness();
+}
+function toggleChapter(si,ci,checked){
+  if(!subjectData[si]||!subjectData[si].chapters[ci])return;
   subjectData[si].chapters[ci].done=checked;
   saveAll();
   renderAll();
@@ -1154,31 +664,11 @@ function toggleChapter(si,ci,checked) {
   renderManageChapters();
 }
 
-function renderDashboardSubjects() {
-  document.getElementById("dashboardSubjects").innerHTML=
-    subjectData.map((s,i)=>renderSubjectCard(s,i)).join("");
-
-  document.getElementById("dashboardSubjectCount").textContent=
-    subjectData.length+" learning area(s)";
-}
-
-function renderDashboard() {
-  const stats=getChapterStats();
-
-  document.getElementById("totalChapters").textContent=stats.total;
-  document.getElementById("completedChapters").textContent=stats.done;
-  document.getElementById("overallPercent").textContent=stats.percent+"%";
-  document.getElementById("progressLabel").textContent=stats.percent+"% completed";
-  document.getElementById("overallBar").style.width=stats.percent+"%";
-
-  renderDashboardSubjects();
-}
-
-function renderManageChapters() {
+function renderManageChapters(){
   document.getElementById("manageChapters").innerHTML=subjectData.map((s,si)=>`
     <div class="manage-chapter">
       <h3 style="font-size:13px;margin-bottom:9px">${escapeHTML(s.icon)} ${escapeHTML(s.name)}</h3>
-      ${(s.chapters || []).map((c,ci)=>`
+      ${(s.chapters||[]).map((c,ci)=>`
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #e7edff">
           <span style="font-size:11px">${escapeHTML(c.name)} ${c.done?'✅':''}</span>
           <button class="btn danger-btn" onclick="deleteChapter(${si},${ci})">Delete</button>
@@ -1187,55 +677,47 @@ function renderManageChapters() {
     </div>`).join("");
 }
 
-function addChapter() {
+function addChapter(){
   const subjectSelect=document.getElementById("chapterSubject");
   const si=Number(subjectSelect.value);
-  const name=document.getElementById("chapterName").value.trim();
+  if(!subjectData[si])return alert("Please choose a subject.");
 
-  if(!name) return alert("Please enter a chapter name.");
-  if(!subjectData[si]) return alert("Please choose a subject.");
+  const chapters=subjectData[si].chapters;
+  let highest=0;
 
-  if(subjectData[si].chapters.some(c=>c.name.toLowerCase()===name.toLowerCase()))
-    return alert("This chapter already exists.");
+  chapters.forEach(c=>{
+    const match=String(c.name).match(/^Chapter\s+(\d+)$/i);
+    if(match)highest=Math.max(highest,Number(match[1]));
+  });
 
-  // Remember the selected subject before refreshing the dropdowns.
-  const selectedSubject=String(si);
-
-  subjectData[si].chapters.push({name,done:false});
-  document.getElementById("chapterName").value="";
+  const nextName="Chapter "+(highest+1);
+  chapters.push({name:nextName,done:false});
 
   saveAll();
   refreshSubjectViews();
-
-  // Keep the same subject selected after adding the chapter.
-  subjectSelect.value=selectedSubject;
+  subjectSelect.value=String(si);
 }
 
-function deleteChapter(si,ci) {
-  if(!confirm("Delete this chapter?")) return;
-
+function deleteChapter(si,ci){
+  if(!confirm("Delete this chapter?"))return;
   subjectData[si].chapters.splice(ci,1);
   saveAll();
   refreshSubjectViews();
 }
 
-function fillSubjectSelects() {
+function fillSubjectSelects(){
   const ids=["taskSubject","chapterSubject","testSubject"];
 
   ids.forEach(id=>{
     const select=document.getElementById(id);
-    const previousValue=select.value;
+    const oldSelectedName=subjectData[Number(select.value)]?.name;
 
-    const options=subjectData.map((s,i)=>
+    select.innerHTML=subjectData.map((s,i)=>
       `<option value="${i}">${escapeHTML(s.name)}</option>`
     ).join("");
 
-    select.innerHTML=options;
-
-    // Retain the previous selection whenever it is still valid.
-    if(subjectData[Number(previousValue)]) {
-      select.value=previousValue;
-    }
+    const newIndex=subjectData.findIndex(s=>s.name===oldSelectedName);
+    if(newIndex>=0)select.value=String(newIndex);
   });
 }
 
@@ -1243,72 +725,45 @@ function fillSubjectSelects() {
 // ADD AND REMOVE SUBJECTS
 // ======================================
 
-function addSubject() {
+function addSubject(){
   const name=document.getElementById("newSubjectName").value.trim();
   const icon=document.getElementById("newSubjectIcon").value;
+  if(!name)return alert("Please enter a subject name.");
+  if(subjectData.some(s=>s.name.toLowerCase()===name.toLowerCase()))return alert("This subject already exists.");
 
-  if(!name) return alert("Please enter a subject name.");
-
-  const exists=subjectData.some(s=>
-    s.name.toLowerCase()===name.toLowerCase()
-  );
-
-  if(exists) return alert("This subject already exists.");
-
-  subjectData.push({
-    name:name,
-    icon:icon,
-    chapters:[]
-  });
-
+  subjectData.push({name,icon,chapters:[]});
   document.getElementById("newSubjectName").value="";
-
   saveAll();
   refreshSubjectViews();
-
   alert("Your new subject has been added successfully!");
 }
 
-function renderRemoveSubjectOptions() {
+function renderRemoveSubjectOptions(){
   const select=document.getElementById("removeSubjectSelect");
-
-  if(!select) return;
-
-  if(subjectData.length===0) {
+  if(!select)return;
+  if(!subjectData.length){
     select.innerHTML='<option value="">No subjects available</option>';
     return;
   }
-
-  select.innerHTML=subjectData.map((s,i)=>
-    `<option value="${i}">${escapeHTML(s.icon)} ${escapeHTML(s.name)}</option>`
-  ).join("");
+  select.innerHTML=subjectData.map((s,i)=>`<option value="${i}">${escapeHTML(s.icon)} ${escapeHTML(s.name)}</option>`).join("");
 }
 
-function removeSubject() {
-  if(subjectData.length<=1) {
-    return alert("You must keep at least one subject.");
-  }
-
+function removeSubject(){
+  if(subjectData.length<=1)return alert("You must keep at least one subject.");
   const select=document.getElementById("removeSubjectSelect");
   const index=Number(select.value);
-
-  if(!subjectData[index]) return alert("Please select a valid subject.");
-
+  if(!subjectData[index])return alert("Please select a valid subject.");
   const name=subjectData[index].name;
 
-  if(!confirm(
-    'Are you sure you want to remove "'+name+'"? Its chapter list and chapter progress will be deleted. Related tasks and test records will remain.'
-  )) return;
+  if(!confirm('Are you sure you want to remove "'+name+'"? Its chapter list and chapter progress will be deleted. Related tasks and test records will remain.'))return;
 
   subjectData.splice(index,1);
-
   saveAll();
   refreshSubjectViews();
-
   alert("Subject removed successfully.");
 }
 
-function refreshSubjectViews() {
+function refreshSubjectViews(){
   fillSubjectSelects();
   renderAll();
   renderSubjects();
@@ -1319,84 +774,62 @@ function refreshSubjectViews() {
 // DAILY STUDY PLANNER
 // ======================================
 
-function addTask() {
+function addTask(){
   const name=document.getElementById("taskName").value.trim();
   const si=Number(document.getElementById("taskSubject").value);
   const date=document.getElementById("taskDate").value;
+  if(!name||!date)return alert("Please enter a task name and due date.");
+  if(!subjectData[si])return alert("Please choose a valid subject.");
 
-  if(!name || !date) return alert("Please enter a task name and due date.");
-  if(!subjectData[si]) return alert("Please choose a valid subject.");
-
-  tasks.push({
-    id:Date.now()+Math.random(),
-    name,
-    subject:subjectData[si].name,
-    date,
-    done:false,
-    completedDate:null
-  });
-
+  tasks.push({id:Date.now()+Math.random(),name,subject:subjectData[si].name,date,done:false,completedDate:null});
   document.getElementById("taskName").value="";
   document.getElementById("taskDate").value="";
-
   saveAll();
   renderTasks();
   renderIntelligence();
 }
 
-function toggleTask(id,checked) {
+function toggleTask(id,checked){
   const task=tasks.find(t=>t.id===id);
-  if(!task) return;
-
+  if(!task)return;
   task.done=checked;
   task.completedDate=checked?todayString():null;
-
   saveAll();
   renderTasks();
   renderIntelligence();
 }
-
-function deleteTask(id) {
+function deleteTask(id){
   tasks=tasks.filter(t=>t.id!==id);
   saveAll();
   renderTasks();
   renderIntelligence();
 }
-
-function taskStatus(task) {
-  if(task.done) return ["Completed","status-done"];
-  if(task.date<todayString()) return ["Overdue","status-overdue"];
-  if(task.date===todayString()) return ["Due today","status-today"];
+function taskStatus(task){
+  if(task.done)return ["Completed","status-done"];
+  if(task.date<todayString())return ["Overdue","status-overdue"];
+  if(task.date===todayString())return ["Due today","status-today"];
   return ["Upcoming","status-upcoming"];
 }
-
-function taskHTML(task) {
+function taskHTML(task){
   const status=taskStatus(task);
-
   return `
-    <div class="task-item ${task.done?'completed':''}">
-      <div>
-        <h4>${escapeHTML(task.name)}</h4>
-        <p>${escapeHTML(task.subject)} · ${escapeHTML(task.date)}</p>
-        <span class="status ${status[1]}">${status[0]}</span>
-      </div>
-      <div class="task-actions">
-        <label style="font-size:10px;display:flex;gap:5px;align-items:center">
-          <input type="checkbox" ${task.done?'checked':''}
-            onchange="toggleTask(${task.id},this.checked)">
-          Done
-        </label>
-        <button class="danger-btn" onclick="deleteTask(${task.id})">Delete</button>
-      </div>
-    </div>`;
+  <div class="task-item ${task.done?'completed':''}">
+    <div>
+      <h4>${escapeHTML(task.name)}</h4>
+      <p>${escapeHTML(task.subject)} · ${escapeHTML(task.date)}</p>
+      <span class="status ${status[1]}">${status[0]}</span>
+    </div>
+    <div class="task-actions">
+      <label style="font-size:10px;display:flex;gap:5px;align-items:center">
+        <input type="checkbox" ${task.done?'checked':''} onchange="toggleTask(${task.id},this.checked)">Done
+      </label>
+      <button class="danger-btn" onclick="deleteTask(${task.id})">Delete</button>
+    </div>
+  </div>`;
 }
-
-function renderTasks() {
+function renderTasks(){
   const pending=tasks.filter(t=>!t.done).sort((a,b)=>a.date.localeCompare(b.date));
-  const completed=tasks.filter(t=>t.done).sort((a,b)=>
-    (b.completedDate||"").localeCompare(a.completedDate||"")
-  );
-
+  const completed=tasks.filter(t=>t.done).sort((a,b)=>(b.completedDate||"").localeCompare(a.completedDate||""));
   const today=tasks.filter(t=>t.date===todayString());
   const todayDone=today.filter(t=>t.done).length;
   const percent=today.length?Math.round(todayDone/today.length*100):0;
@@ -1406,116 +839,100 @@ function renderTasks() {
   document.getElementById("dailyPercent").textContent=percent+"%";
   document.getElementById("dailyBar").style.width=percent+"%";
   document.getElementById("pendingCount").textContent=pending.length+" tasks";
-
-  document.getElementById("pendingTasks").innerHTML=pending.length?
-    pending.map(taskHTML).join(""):'<div class="empty">No pending tasks. Great work!</div>';
-
-  document.getElementById("completedTasks").innerHTML=completed.length?
-    completed.map(taskHTML).join(""):'<div class="empty">Your completed tasks will appear here.</div>';
+  document.getElementById("pendingTasks").innerHTML=pending.length?pending.map(taskHTML).join(""):'<div class="empty">No pending tasks. Great work!</div>';
+  document.getElementById("completedTasks").innerHTML=completed.length?completed.map(taskHTML).join(""):'<div class="empty">Your completed tasks will appear here.</div>';
 }
-
-function rescueTasks() {
-  const overdue=tasks.filter(t=>!t.done && t.date<todayString())
-    .sort((a,b)=>a.date.localeCompare(b.date));
-
-  if(!overdue.length) {
-    document.getElementById("rescueMessage").textContent=
-      "🎉 No overdue tasks found. You're up to date!";
+function rescueTasks(){
+  const overdue=tasks.filter(t=>!t.done&&t.date<todayString()).sort((a,b)=>a.date.localeCompare(b.date));
+  if(!overdue.length){
+    document.getElementById("rescueMessage").textContent="🎉 No overdue tasks found. You're up to date!";
     return;
   }
-
   overdue.forEach((task,index)=>{
     const d=new Date();
     d.setDate(d.getDate()+index);
-
-    const y=d.getFullYear();
-    const m=String(d.getMonth()+1).padStart(2,"0");
-    const day=String(d.getDate()).padStart(2,"0");
-
-    task.date=`${y}-${m}-${day}`;
+    task.date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
   });
-
   saveAll();
   renderTasks();
-
-  document.getElementById("rescueMessage").textContent=
-    "✅ Successfully rescheduled "+overdue.length+
-    " overdue task(s). Your completed and future tasks were left unchanged.";
+  document.getElementById("rescueMessage").textContent="✅ Successfully rescheduled "+overdue.length+" overdue task(s). Your completed and future tasks were left unchanged.";
 }
 
 // ======================================
 // TEST TRACKER
 // ======================================
 
-function addTest() {
+function addTest(){
   const name=document.getElementById("testName").value.trim();
   const si=Number(document.getElementById("testSubject").value);
   const marks=Number(document.getElementById("testMarks").value);
   const max=Number(document.getElementById("maxMarks").value);
 
-  if(!name || !Number.isFinite(marks) || !Number.isFinite(max) ||
-     max<=0 || marks<0 || marks>max) {
+  if(!name||!Number.isFinite(marks)||!Number.isFinite(max)||max<=0||marks<0||marks>max)
     return alert("Enter a test name and valid marks. Obtained marks cannot exceed maximum marks.");
-  }
+  if(!subjectData[si])return alert("Please choose a valid subject.");
 
-  if(!subjectData[si]) return alert("Please choose a valid subject.");
-
-  tests.push({
-    id:Date.now()+Math.random(),
-    name,
-    subject:subjectData[si].name,
-    marks,
-    max
-  });
-
-  ["testName","testMarks","maxMarks"].forEach(id=>
-    document.getElementById(id).value=""
-  );
-
+  tests.push({id:Date.now()+Math.random(),name,subject:subjectData[si].name,marks,max});
+  ["testName","testMarks","maxMarks"].forEach(id=>document.getElementById(id).value="");
   saveAll();
   renderTests();
   renderIntelligence();
 }
-
-function deleteTest(id) {
+function deleteTest(id){
   tests=tests.filter(t=>t.id!==id);
   saveAll();
   renderTests();
   renderIntelligence();
 }
-
-function renderTests() {
+function renderTests(){
   const avg=getAverage();
-  const best=tests.length?
-    Math.max(...tests.map(t=>t.marks/t.max*100)):0;
-
+  const best=tests.length?Math.max(...tests.map(t=>t.marks/t.max*100)):0;
   document.getElementById("testCount").textContent=tests.length;
   document.getElementById("average").textContent=avg.toFixed(1)+"%";
   document.getElementById("bestScore").textContent=best.toFixed(1)+"%";
 
-  document.getElementById("testHistory").innerHTML=tests.length?
-    [...tests].reverse().map(t=>`
-      <div class="result">
-        <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
-          <div>
-            <strong style="font-size:12px">${escapeHTML(t.name)}</strong>
-            <p class="muted">${escapeHTML(t.subject)} · ${t.marks}/${t.max} marks</p>
-          </div>
-          <div style="text-align:right">
-            <strong style="color:#6d4be8">${(t.marks/t.max*100).toFixed(1)}%</strong><br>
-            <button class="btn danger-btn" style="margin-top:6px"
-              onclick="deleteTest(${t.id})">Delete</button>
-          </div>
+  document.getElementById("testHistory").innerHTML=tests.length?[...tests].reverse().map(t=>`
+    <div class="result">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+        <div><strong style="font-size:12px">${escapeHTML(t.name)}</strong><p class="muted">${escapeHTML(t.subject)} · ${t.marks}/${t.max} marks</p></div>
+        <div style="text-align:right">
+          <strong style="color:#6d4be8">${(t.marks/t.max*100).toFixed(1)}%</strong><br>
+          <button class="btn danger-btn" style="margin-top:6px" onclick="deleteTest(${t.id})">Delete</button>
         </div>
-      </div>`).join("")
-    :'<div class="empty">No test results recorded yet.</div>';
+      </div>
+    </div>`).join(""):'<div class="empty">No test results recorded yet.</div>';
+}
+
+// ======================================
+// EXAM READINESS
+// ======================================
+
+function updateReadiness(){
+  const stats=getChapterStats();
+  const avg=getAverage();
+  const readiness=tests.length?Math.min(100,Math.round(stats.percent*.7+avg*.3)):Math.round(stats.percent*.7);
+
+  document.getElementById("readinessScore").textContent=readiness+"%";
+  document.getElementById("readinessBar").style.width=readiness+"%";
+  document.getElementById("readinessText").textContent=tests.length?
+    "Based on chapter completion (70%) and your recorded test average (30%). This is a planning indicator, not a prediction of your exam result.":
+    "Based on chapter completion so far. Add test results to include your test performance. This is a planning indicator, not an exam prediction.";
+
+  const intelScore=document.getElementById("intelReadinessScore");
+  const intelBar=document.getElementById("intelReadinessBar");
+  const intelText=document.getElementById("intelReadinessText");
+  if(intelScore){
+    intelScore.textContent=readiness+"%";
+    intelBar.style.width=readiness+"%";
+    intelText.textContent=document.getElementById("readinessText").textContent;
+  }
 }
 
 // ======================================
 // STUDY INTELLIGENCE
 // ======================================
 
-function renderIntelligence() {
+function renderIntelligence(){
   const stats=getChapterStats();
   const avg=getAverage();
   const doneTasks=tasks.filter(t=>t.done).length;
@@ -1525,83 +942,46 @@ function renderIntelligence() {
   document.getElementById("dnaRemaining").textContent=stats.remaining;
   document.getElementById("dnaTasks").textContent=doneTasks;
 
-  const focus=[...subjectData].sort((a,b)=>
-    subjectPercent(a)-subjectPercent(b)
-  );
-
+  const focus=[...subjectData].sort((a,b)=>subjectPercent(a)-subjectPercent(b));
   document.getElementById("focusAreas").innerHTML=focus.map(s=>`
     <div class="manage-chapter">
       <div style="display:flex;justify-content:space-between;gap:10px">
         <strong style="font-size:11px">${escapeHTML(s.icon)} ${escapeHTML(s.name)}</strong>
         <strong style="font-size:11px;color:#5749d5">${subjectPercent(s)}%</strong>
       </div>
-      <div class="progress-track">
-        <div class="progress-fill" style="width:${subjectPercent(s)}%"></div>
-      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${subjectPercent(s)}%"></div></div>
       <p class="muted">${s.chapters.filter(c=>!c.done).length} chapter(s) remaining</p>
     </div>`).join("");
 
   document.getElementById("knowledgeTree").innerHTML=subjectData.map(s=>{
     let nextFound=false;
-
     const nodes=s.chapters.map(c=>{
       let cls="tree-node";
-
-      if(c.done) cls+=" unlocked";
-      else if(!nextFound) {
-        cls+=" current";
-        nextFound=true;
-      }
-
+      if(c.done)cls+=" unlocked";
+      else if(!nextFound){cls+=" current";nextFound=true}
       return `<span class="${cls}">${escapeHTML(c.name)}</span>`;
     }).join("");
-
-    return `
-      <div class="tree-subject">
-        <h4>${escapeHTML(s.icon)} ${escapeHTML(s.name)}</h4>
-        <div class="tree-nodes">
-          ${nodes || '<span class="muted">No chapters added</span>'}
-        </div>
-      </div>`;
+    return `<div class="tree-subject"><h4>${escapeHTML(s.icon)} ${escapeHTML(s.name)}</h4><div class="tree-nodes">${nodes||'<span class="muted">No chapters added</span>'}</div></div>`;
   }).join("");
 
-  const readiness=Math.round((stats.percent*0.7)+(avg*0.3));
-  const score=tests.length?Math.min(100,readiness):Math.round(stats.percent*0.7);
-
-  document.getElementById("readinessScore").textContent=score+"%";
-  document.getElementById("readinessBar").style.width=score+"%";
-
-  document.getElementById("readinessText").textContent=
-    tests.length?
-    "Your indicator combines chapter completion (70%) and recorded test average (30%). It is a planning metric, not a prediction of your actual exam result.":
-    "Your indicator currently uses chapter completion only. Add test results to include performance data. This is a planning metric, not an exam prediction.";
+  updateReadiness();
 }
 
-function simulateFuture() {
+function simulateFuture(){
   const perWeek=Number(document.getElementById("chaptersPerWeek").value);
   const remaining=getChapterStats().remaining;
-
-  if(!Number.isFinite(perWeek)||perWeek<1)
-    return alert("Enter at least 1 chapter per week.");
+  if(!Number.isFinite(perWeek)||perWeek<1)return alert("Enter at least 1 chapter per week.");
 
   const weeks=Math.ceil(remaining/perWeek);
   const days=weeks*7;
   const finish=new Date();
-
   finish.setDate(finish.getDate()+days);
-
-  const dateText=finish.toLocaleDateString(undefined,{
-    day:"numeric",month:"long",year:"numeric"
-  });
+  const dateText=finish.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"});
 
   let message;
-
-  if(remaining===0)
-    message="Amazing! All your tracked chapters are complete.";
-  else if(weeks===1)
-    message="At this pace, you could finish your remaining chapters in about one week.";
-  else
-    message="At this pace, you could finish your remaining chapters in about "+weeks+" weeks.";
+  if(remaining===0)message="Amazing! All your tracked chapters are complete.";
+  else if(weeks===1)message="At this pace, you could finish your remaining chapters in about one week.";
+  else message="At this pace, you could finish your remaining chapters in about "+weeks+" weeks.";
 
   document.getElementById("simResult").innerHTML=`
     <h3>✨ Your Future Study Scenario</h3>
@@ -1619,24 +999,22 @@ function simulateFuture() {
 // INITIALISE APPLICATION
 // ======================================
 
-function renderAll() {
+function renderAll(){
   renderDashboard();
   renderTasks();
   renderTests();
   renderIntelligence();
 }
 
-function init() {
+function init(){
   document.getElementById("setupForm").addEventListener("submit",saveStudentProfile);
 
-  updateProfile();
   fillSubjectSelects();
   renderAll();
   renderSubjects();
   renderManageChapters();
 
   document.getElementById("taskDate").min=todayString();
-
   checkFirstVisit();
 }
 
