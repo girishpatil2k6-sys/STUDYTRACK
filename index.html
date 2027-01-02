@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,12 +6,15 @@
 <title>STUDYTRACK | Student Workspace</title>
 <link rel="icon" type="image/png" href="1798431481522.png">
 <link rel="apple-touch-icon" href="1798431481522.png">
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 :root{--blue:#4169f5;--purple:#8655ed;--pink:#ec4899;--green:#16a36a;--orange:#f59e0b;--dark:#1e2b4d;--muted:#71809d;--bg:#f3f5ff;--white:#fff;--line:#e5eaff}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,Arial,sans-serif;background:linear-gradient(135deg,#edf3ff,#fbf0ff,#effcff);color:var(--dark);min-height:100vh}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
 .app{display:flex;min-height:100vh}
 .sidebar{width:250px;flex-shrink:0;background:linear-gradient(180deg,#fff,#f0f2ff);border-right:1px solid #e1e6ff;padding:24px 16px;display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;z-index:20;overflow-y:auto}
 .brand{display:flex;align-items:center;gap:12px;padding:4px 8px 25px}
@@ -34,45 +36,125 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
 .profile-name{font-size:12px;font-weight:700}
 .edit-name{font-size:10px;color:#6578d9;background:none;margin-left:5px}
 .diamond-wallet{display:flex;align-items:center;gap:9px;padding:8px 13px;border-radius:30px;background:linear-gradient(135deg,#fff8dc,#fff);border:1px solid #f5d77b;flex-shrink:0}
-.diamond-icon{font-size:22px}.diamond-info{display:flex;flex-direction:column;gap:2px}
+.diamond-icon{font-size:22px}
+.diamond-info{display:flex;flex-direction:column;gap:2px}
 .diamond-label{font-size:9px;color:#9a7618;font-weight:800;letter-spacing:.5px}
 .diamond-balance{font-size:14px;color:#805c00;font-weight:800}
 .diamond-toast{position:fixed;right:20px;bottom:20px;z-index:2000;width:min(340px,calc(100vw - 30px));padding:15px 17px;border-radius:14px;background:linear-gradient(120deg,#263b78,#6848d8);color:white;box-shadow:0 10px 30px #17255440;opacity:0;transform:translateY(15px);pointer-events:none;transition:.3s}
 .diamond-toast.show{opacity:1;transform:translateY(0)}
-.diamond-toast strong{display:block;font-size:13px;margin-bottom:5px}.diamond-toast span{font-size:11px;line-height:1.5}
-.pro-overlay{position:fixed;inset:0;background:#11182766;z-index:1500;opacity:0;visibility:hidden;transition:.3s}
+.diamond-toast strong{display:block;font-size:13px;margin-bottom:5px}
+.diamond-toast span{font-size:11px;line-height:1.5}
+
+/* FULL-SCREEN PRO WORKSPACE */
+.pro-overlay{position:fixed;inset:0;background:#080b16e8;z-index:1500;opacity:0;visibility:hidden;transition:.25s}
 .pro-overlay.show{opacity:1;visibility:visible}
-.pro-drawer{position:fixed;top:0;right:0;height:100vh;width:min(390px,90vw);z-index:1501;background:linear-gradient(160deg,#fff,#fff3f4,#f5f0ff);box-shadow:-12px 0 40px #17255430;padding:27px 23px;transform:translateX(110%);transition:transform .35s;overflow-y:auto}
-.pro-drawer.show{transform:translateX(0)}
-.pro-drawer-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:27px}
-.pro-drawer-header h2{color:#920018;font-size:19px}
-.pro-close{width:35px;height:35px;border-radius:50%;background:#ffe4e8;color:#9c1830;font-size:20px}
-.pro-hero{padding:25px 19px;border-radius:17px;text-align:center;background:linear-gradient(135deg,#64000c,#a40020,#d51b43);color:white;margin-bottom:20px}
-.pro-diamond{font-size:38px;margin-bottom:12px}.pro-hero h1{font-size:22px;margin-bottom:9px}
-.pro-hero p{font-size:11px;line-height:1.7;color:#ffe5e9}
-.coming-soon{display:inline-block;margin-top:14px;padding:7px 12px;border-radius:20px;background:#ffffff22;border:1px solid #ffffff55;font-size:10px;font-weight:800}
-.pro-cost{padding:18px;border-radius:14px;background:linear-gradient(135deg,#fff7dc,#fff);border:1px solid #f3d77d;text-align:center;margin-bottom:17px}
-.pro-cost span{font-size:10px;color:#94721b;font-weight:700}.pro-cost strong{display:block;font-size:32px;color:#805c00;margin-top:5px}
-.pro-info-card{padding:17px;background:white;border:1px solid #e9e5f5;border-radius:13px;margin-bottom:13px}
-.pro-info-card h3{font-size:12px;margin-bottom:10px}.pro-info-card p{font-size:11px;color:#71809d;line-height:1.8}
-.pro-reward-line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f0eff7;font-size:11px;color:#64718b}
-.pro-reward-line strong{color:#7652d8}
-.pro-footer-note{margin-top:18px;font-size:10px;line-height:1.7;text-align:center;color:#8992a7}
-.page{display:none}.page.active-page{display:block}
-.page-heading{margin-bottom:22px}.page-heading h1{font-size:27px;font-weight:800;letter-spacing:-1px}
+.pro-drawer{
+position:fixed;inset:0;width:100%;height:100%;z-index:1501;
+background:radial-gradient(circle at top right,#48101c 0,#170d16 35%,#0d101a 75%);
+color:#fff;padding:0;transform:translateY(105%);transition:transform .35s ease;
+overflow-y:auto;overscroll-behavior:contain
+}
+.pro-drawer.show{transform:translateY(0)}
+.pro-topbar{
+position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;
+align-items:center;gap:15px;padding:17px 4.5%;
+background:#130d16ed;border-bottom:1px solid #ffffff16;backdrop-filter:blur(15px)
+}
+.pro-brand{display:flex;align-items:center;gap:12px}
+.pro-brand-icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#760014,#e11d48);font-size:23px;box-shadow:0 5px 18px #e11d4833}
+.pro-brand h2{font-size:17px;letter-spacing:.2px;color:#fff}
+.pro-brand small{display:block;font-size:9px;color:#e6a5b0;letter-spacing:1.4px;margin-top:4px}
+.pro-top-actions{display:flex;align-items:center;gap:12px}
+.pro-top-balance{padding:9px 15px;border:1px solid #8b3648;border-radius:30px;background:#35121d;color:#ffd7df;font-size:12px;font-weight:800}
+.pro-close{width:39px;height:39px;border-radius:50%;background:#4b1522;color:#ffdbe2;font-size:23px;border:1px solid #a13b52}
+.pro-close:hover{background:#a40020}
+.pro-content{width:min(1450px,92%);margin:0 auto;padding:30px 0 55px}
+.pro-hero{padding:32px;border:1px solid #8d263b;border-radius:20px;background:linear-gradient(120deg,#57000e,#9b102a,#d71943);color:white;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap;box-shadow:0 12px 40px #8b001f25}
+.pro-hero h1{font-size:clamp(23px,3vw,34px);margin-bottom:9px}
+.pro-hero p{font-size:12px;line-height:1.7;color:#ffe5e9;max-width:650px}
+.pro-hero-tag{display:inline-block;padding:8px 13px;border-radius:20px;background:#ffffff1c;border:1px solid #ffffff55;font-size:10px;font-weight:800;letter-spacing:1px}
+.pro-cost{min-width:190px;padding:18px 22px;border-radius:15px;background:#fff7dc;border:1px solid #f3d77d;text-align:center;color:#805c00}
+.pro-cost span{font-size:10px;font-weight:700}
+.pro-cost strong{display:block;font-size:30px;margin:5px 0}
+.pro-cost small{font-size:9px;color:#94721b}
+.pro-section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:30px 0 15px}
+.pro-section-heading h2{font-size:19px;color:#fff}
+.pro-section-heading p{font-size:10px;color:#b9a6ad}
+.pro-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:25px}
+.pro-info-card{padding:18px;background:linear-gradient(145deg,#21151e,#171923);border:1px solid #512333;border-radius:14px}
+.pro-info-card h3{font-size:12px;color:#ffd5dd;margin-bottom:9px}
+.pro-info-card p{font-size:10px;color:#bdaeb5;line-height:1.8}
+.pro-reward-line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff12;font-size:10px;color:#cbbdc2}
+.pro-reward-line strong{color:#ff8298}
+.pro-footer-note{margin-top:20px;font-size:10px;text-align:center;color:#927f88;line-height:1.7}
+
+/* AI WORKSPACE */
+.pro-ai-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:17px;align-items:start}
+.pro-ai-sidebar{padding:15px;background:#17141d;border:1px solid #48202b;border-radius:15px;position:sticky;top:85px}
+.pro-ai-sidebar h3{font-size:11px;color:#e8a5b3;letter-spacing:1px;margin:5px 7px 12px}
+.ai-tab{display:block;width:100%;text-align:left;padding:13px 12px;border-radius:9px;background:transparent;color:#cbbac0;font-size:11px;font-weight:700;margin:4px 0}
+.ai-tab:hover{background:#351722;color:white}
+.ai-tab.active{background:linear-gradient(100deg,#8d001b,#d71943);color:white;box-shadow:0 5px 16px #d7194330}
+.pro-ai-main{min-width:0}
+.pro-ai-settings{padding:16px;background:#19151d;border:1px solid #48202b;border-radius:14px;margin-bottom:15px}
+.pro-ai-settings h3{font-size:12px;color:#ffd5dd;margin-bottom:12px}
+.pro-ai-settings .field{margin-bottom:0}
+.ai-panel{display:none}
+.ai-panel.active{display:block}
+.ai-box{background:linear-gradient(145deg,#211820,#191720);border:1px solid #552333;border-radius:14px;padding:19px;margin-bottom:13px}
+.ai-box h3{font-size:14px;color:#ffd5dd;margin-bottom:10px}
+.ai-box p.muted{color:#b9a7ae}
+.ai-output{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.8;color:#f0e2e7;min-height:55px}
+.ai-message{padding:12px 14px;border-radius:12px;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.7}
+.ai-message.user{background:#632033;margin-left:35px;color:#fff}
+.ai-message.assistant{background:#29212d;margin-right:35px;color:#f8e8ed}
+.ai-status{font-size:10px;color:#ff9caf;margin-top:12px;min-height:18px;line-height:1.6}
+.ai-disclaimer{font-size:10px;color:#a9969e;line-height:1.7;margin-top:15px}
+.ai-chat-log{max-height:390px;overflow-y:auto;padding:5px}
+.ai-chat-log::-webkit-scrollbar{width:6px}
+.ai-chat-log::-webkit-scrollbar-thumb{background:#783044;border-radius:8px}
+
+/* PRO RED THEME CONTROLS */
+.pro-drawer .field label{display:block;font-size:10px;font-weight:700;color:#d9b8c0;margin-bottom:7px}
+.pro-drawer .field input,.pro-drawer .field select,.pro-drawer .field textarea{
+width:100%;padding:12px;border:1px solid #59303d;border-radius:9px;
+background:#120f17;color:#fff;outline:none;font-size:12px
+}
+.pro-drawer .field input:focus,.pro-drawer .field select:focus,.pro-drawer .field textarea:focus{border-color:#e11d48;box-shadow:0 0 0 3px #e11d481c}
+.pro-drawer .field select option{background:#1b141c;color:white}
+.pro-drawer .field textarea{min-height:120px;resize:vertical;line-height:1.6}
+.pro-drawer .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pro-drawer .btn,.pro-drawer button.primary-btn{
+background:linear-gradient(100deg,#97001d,#e11d48);color:white;border:1px solid #e34a68;
+padding:11px 16px;border-radius:9px;font-size:11px;font-weight:800;transition:.2s
+}
+.pro-drawer .btn:hover,.pro-drawer button.primary-btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.pro-drawer button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.pro-drawer .muted{color:#b9a7ae}
+.pro-drawer .ai-output-box{background:#15121a;border:1px solid #4c2632;border-radius:10px;padding:14px;margin-top:13px}
+
+/* GENERAL WORKSPACE */
+.page{display:none}
+.page.active-page{display:block}
+.page-heading{margin-bottom:22px}
+.page-heading h1{font-size:27px;font-weight:800;letter-spacing:-1px}
 .page-heading p{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6}
 .panel{background:linear-gradient(145deg,#fff,#fbfcff);border:1px solid #e1e8ff;border-radius:17px;padding:20px;box-shadow:0 6px 22px #263b720b;margin-bottom:19px}
 .panel-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
-.panel-heading h2{font-size:15px;color:#263b78}.panel-heading span{font-size:10px;color:#8792aa}
+.panel-heading h2{font-size:15px;color:#263b78}
+.panel-heading span{font-size:10px;color:#8792aa}
 .progress-track{height:11px;background:#e7eaff;border-radius:20px;overflow:hidden;margin:12px 0}
 .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#4169f5,#8b5cf6,#ec4899);border-radius:20px;transition:.3s}
 .muted{font-size:11px;color:var(--muted);line-height:1.7}
 .welcome{padding:25px 27px;border-radius:17px;background:linear-gradient(110deg,#4169f5,#8655ed,#a855d9);color:white;margin-bottom:19px}
-.welcome h1{font-size:22px;margin-bottom:8px}.welcome p{font-size:12px;line-height:1.7;color:#f1edff}
+.welcome h1{font-size:22px;margin-bottom:8px}
+.welcome p{font-size:12px;line-height:1.7;color:#f1edff}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:19px}
 .stat{padding:18px;border-radius:14px;background:linear-gradient(145deg,#fff,#f5f6ff);border:1px solid #e1e8ff}
-.stat span{font-size:10px;color:#77839e;font-weight:700}.stat h2{font-size:25px;color:#654fe0;margin-top:9px}
-.stat:nth-child(2) h2{color:#16a36a}.stat:nth-child(3) h2{color:#ec4899}
+.stat span{font-size:10px;color:#77839e;font-weight:700}
+.stat h2{font-size:25px;color:#654fe0;margin-top:9px}
+.stat:nth-child(2) h2{color:#16a36a}
+.stat:nth-child(3) h2{color:#ec4899}
 .subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .subject-card{border-radius:16px;padding:17px;border:1px solid #fff;box-shadow:0 5px 18px #263b7210}
 .subject-card:nth-child(6n+1){background:linear-gradient(145deg,#e8efff,#fff);border-top:5px solid #4169f5}
@@ -81,15 +163,19 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
 .subject-card:nth-child(6n+4){background:linear-gradient(145deg,#fce7f3,#fff);border-top:5px solid #ec4899}
 .subject-card:nth-child(6n+5){background:linear-gradient(145deg,#ede9fe,#fff);border-top:5px solid #8b5cf6}
 .subject-card:nth-child(6n){background:linear-gradient(145deg,#dff7ff,#fff);border-top:5px solid #06b6d4}
-.subject-icon{font-size:25px;margin-bottom:12px}.subject-card h3{font-size:14px;margin-bottom:6px}
-.subject-card p{font-size:10px;color:#7b88a2}.subject-card .progress-track{height:7px;margin:13px 0 7px}
+.subject-icon{font-size:25px;margin-bottom:12px}
+.subject-card h3{font-size:14px;margin-bottom:6px}
+.subject-card p{font-size:10px;color:#7b88a2}
+.subject-card .progress-track{height:7px;margin:13px 0 7px}
 .btn{padding:10px 15px;border-radius:9px;font-size:11px;font-weight:700;transition:.2s}
 .primary-btn{background:linear-gradient(100deg,#4169f5,#7958ed);color:white}
 .secondary-btn{background:linear-gradient(100deg,#e5edff,#f0e8ff);color:#5749d5}
-.danger-btn{background:#ffe8ec;color:#d43e55}.success-btn{background:#dcfce9;color:#168344}
+.danger-btn{background:#ffe8ec;color:#d43e55}
+.success-btn{background:#dcfce9;color:#168344}
 .orange-btn{background:linear-gradient(100deg,#ff9f43,#ff6b6b);color:white}
 .pink-btn{background:linear-gradient(100deg,#8b5cf6,#ec4899);color:white}
-.field{margin-bottom:12px}.field label{display:block;font-size:10px;font-weight:700;color:#66738e;margin-bottom:6px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:10px;font-weight:700;color:#66738e;margin-bottom:6px}
 .field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #dce4ff;border-radius:9px;background:#fbfcff;color:#263b78;outline:none;font-size:12px}
 .field textarea{min-height:110px;resize:vertical;line-height:1.6}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -100,65 +186,115 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
 .task-item,.result,.manage-chapter{background:linear-gradient(100deg,#fff,#f7f9ff);border:1px solid #e1e8ff;border-radius:11px;padding:13px;margin:9px 0}
 .task-item{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .task-item.completed{background:linear-gradient(100deg,#e7faee,#f5fff8);border-color:#c6efd5}
-.task-item h4{font-size:12px;margin-bottom:5px}.task-item p{font-size:10px;color:#8290a9}
+.task-item h4{font-size:12px;margin-bottom:5px}
+.task-item p{font-size:10px;color:#8290a9}
 .task-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .task-actions button{padding:7px 9px;border-radius:7px;font-size:10px;font-weight:700}
 .status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:700;margin-top:5px}
-.status-today{background:#e4edff;color:#315bea}.status-overdue{background:#ffe5e8;color:#d52f49}
-.status-done{background:#dcfce9;color:#168344}.status-upcoming{background:#fff0d9;color:#b76b0b}
+.status-today{background:#e4edff;color:#315bea}
+.status-overdue{background:#ffe5e8;color:#d52f49}
+.status-done{background:#dcfce9;color:#168344}
+.status-upcoming{background:#fff0d9;color:#b76b0b}
 .daily-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
 .daily-box{padding:17px;border-radius:13px;background:linear-gradient(135deg,#e1ebff,#f2f6ff)}
 .daily-box:nth-child(2){background:linear-gradient(135deg,#dcfce9,#f0fff5)}
 .daily-box:nth-child(3){background:linear-gradient(135deg,#f3e8ff,#fbf5ff)}
-.daily-box span{font-size:10px;color:#77839e}.daily-box strong{display:block;font-size:25px;margin-top:8px}
+.daily-box span{font-size:10px;color:#77839e}
+.daily-box strong{display:block;font-size:25px;margin-top:8px}
 .intel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .intel-card{padding:18px;border-radius:14px;background:linear-gradient(145deg,#e5edff,#fff);border-left:4px solid #4169f5}
-.intel-card span{font-size:10px;color:#77839e}.intel-card h2{font-size:25px;margin:8px 0;color:#5749d5}
+.intel-card span{font-size:10px;color:#77839e}
+.intel-card h2{font-size:25px;margin:8px 0;color:#5749d5}
 .intel-card p{font-size:10px;color:#77839e;line-height:1.6}
 .tree-subject{background:linear-gradient(120deg,#f0f5ff,#fff);border:1px solid #dce6ff;border-left:5px solid #6685f5;border-radius:11px;padding:13px;margin:10px 0}
-.tree-subject h4{font-size:12px;margin-bottom:9px}.tree-nodes{display:flex;flex-wrap:wrap;gap:7px}
+.tree-subject h4{font-size:12px;margin-bottom:9px}
+.tree-nodes{display:flex;flex-wrap:wrap;gap:7px}
 .tree-node{background:#edf0f8;color:#78839b;padding:7px 9px;border-radius:7px;font-size:9px}
-.tree-node.unlocked{background:#d5f8e0;color:#147c3d}.tree-node.current{background:#dce7ff;color:#4b43cb;border:1px solid #b7c6ff}
+.tree-node.unlocked{background:#d5f8e0;color:#147c3d}
+.tree-node.current{background:#dce7ff;color:#4b43cb;border:1px solid #b7c6ff}
 .sim-result{background:linear-gradient(135deg,#e4edff,#f1e8ff,#ffeafa);border:1px solid #d9d5ff;border-radius:14px;padding:19px;margin-top:15px}
-.sim-result h3{color:#5741cb;font-size:17px;margin-bottom:8px}.sim-result p{font-size:11px;color:#4d5475;line-height:1.8}
+.sim-result h3{color:#5741cb;font-size:17px;margin-bottom:8px}
+.sim-result p{font-size:11px;color:#4d5475;line-height:1.8}
 #readinessScore{font-size:46px;font-weight:800;background:linear-gradient(90deg,#4169f5,#8b5cf6,#ec4899);background-clip:text;-webkit-background-clip:text;color:transparent}
 .readiness-panel{padding:28px;background:linear-gradient(145deg,#fff,#f4f2ff);border:1px solid #dce3ff;border-radius:20px;margin-bottom:19px}
 .empty{padding:22px;text-align:center;color:#929db3;font-size:11px;background:#f8faff;border-radius:11px}
 .about-box{background:linear-gradient(145deg,#fff,#f0f4ff);border:1px solid #dce5ff;padding:24px;border-radius:16px;line-height:1.9;font-size:12px;color:#66738e}
-.about-box h2{color:#315bea;margin-bottom:12px;font-size:19px}.about-box h3{color:#4d56a3;font-size:14px;margin:8px 0}
-.about-box ul{padding-left:20px}.about-box li{margin:5px 0}
+.about-box h2{color:#315bea;margin-bottom:12px;font-size:19px}
+.about-box h3{color:#4d56a3;font-size:14px;margin:8px 0}
+.about-box ul{padding-left:20px}
+.about-box li{margin:5px 0}
 .founder-credit{width:fit-content;max-width:100%;margin:18px 0 0 auto;padding:10px 14px;border:1px solid #dce5ff;border-radius:11px;background:linear-gradient(135deg,#f4f7ff,#f8f0ff);text-align:right;line-height:1.5}
-.founder-credit strong{display:block;color:#4659c7;font-size:11px}.founder-credit span{display:block;color:#8792aa;font-size:9px}
+.founder-credit strong{display:block;color:#4659c7;font-size:11px}
+.founder-credit span{display:block;color:#8792aa;font-size:9px}
 .diamond-about{margin-top:22px;padding:19px;border-radius:14px;background:linear-gradient(135deg,#fff8df,#fff,#f5f0ff);border:1px solid #f0dfaa}
-.diamond-about h3{font-size:15px;color:#805c00;margin:0 0 12px}.diamond-about p{font-size:11px;line-height:1.8;color:#776b4c}
+.diamond-about h3{font-size:15px;color:#805c00;margin:0 0 12px}
+.diamond-about p{font-size:11px;line-height:1.8;color:#776b4c}
 .diamond-about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px 0}
 .diamond-about-item{padding:13px;background:#ffffffc9;border:1px solid #f1e5c1;border-radius:10px}
-.diamond-about-item span{display:block;font-size:10px;color:#927b38}.diamond-about-item strong{display:block;font-size:19px;color:#805c00;margin-top:5px}
+.diamond-about-item span{display:block;font-size:10px;color:#927b38}
+.diamond-about-item strong{display:block;font-size:19px;color:#805c00;margin-top:5px}
 .setup-overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(24,35,70,.55);backdrop-filter:blur(7px);overflow-y:auto}
-.setup-overlay.show{display:flex}.setup-card{width:100%;max-width:460px;max-height:calc(100vh - 36px);overflow-y:auto;background:linear-gradient(145deg,#fff,#f8f9ff);border:1px solid #e1e8ff;border-radius:22px;padding:27px}
-.setup-brand{text-align:center;margin-bottom:22px}.setup-brand h1{font-size:25px;font-weight:800;background:linear-gradient(100deg,#4169f5,#8655ed);background-clip:text;-webkit-background-clip:text;color:transparent}
+.setup-overlay.show{display:flex}
+.setup-card{width:100%;max-width:460px;max-height:calc(100vh - 36px);overflow-y:auto;background:linear-gradient(145deg,#fff,#f8f9ff);border:1px solid #e1e8ff;border-radius:22px;padding:27px}
+.setup-brand{text-align:center;margin-bottom:22px}
+.setup-brand h1{font-size:25px;font-weight:800;background:linear-gradient(100deg,#4169f5,#8655ed);background-clip:text;-webkit-background-clip:text;color:transparent}
 .setup-brand p{color:#8792aa;font-size:9px;letter-spacing:1.5px;font-weight:700;margin-top:5px}
-.setup-card h2{font-size:19px;color:#263b78;margin-bottom:6px}.setup-description{font-size:11px;color:#8290a9;line-height:1.6;margin-bottom:19px}
-.setup-save{width:100%;padding:13px;margin-top:5px;font-size:12px}.setup-note{text-align:center;font-size:9px;color:#929db3;margin-top:13px;line-height:1.5}
+.setup-card h2{font-size:19px;color:#263b78;margin-bottom:6px}
+.setup-description{font-size:11px;color:#8290a9;line-height:1.6;margin-bottom:19px}
+.setup-save{width:100%;padding:13px;margin-top:5px;font-size:12px}
+.setup-note{text-align:center;font-size:9px;color:#929db3;margin-top:13px;line-height:1.5}
 .mobile-menu{display:none}
-.ai-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:17px}
-.ai-tab{padding:10px 13px;border-radius:9px;background:#edf0ff;color:#5c62a2;font-size:11px;font-weight:700}
-.ai-tab.active{background:linear-gradient(100deg,#4169f5,#8655ed);color:white}
-.ai-box{background:#fff;border:1px solid #e1e8ff;border-radius:13px;padding:15px;margin-top:12px}
-.ai-box h3{font-size:13px;color:#344477;margin-bottom:9px}
-.ai-output{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.8;color:#405071;min-height:55px}
-.ai-message{padding:12px 14px;border-radius:12px;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.7}
-.ai-message.user{background:#e9edff;margin-left:35px}
-.ai-message.assistant{background:#f4f1ff;margin-right:35px}
-.ai-status{font-size:10px;color:#8792aa;margin-top:9px;min-height:16px}
-.ai-disclaimer{font-size:10px;color:#8993aa;line-height:1.6;margin-top:12px}
-.ai-chat-log{max-height:390px;overflow-y:auto;padding:5px}
-@media(max-width:950px){.sidebar{width:215px}.pro-sidebar-button{width:185px;left:15px}.main{margin-left:215px;width:calc(100% - 215px);padding:22px}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.sidebar{display:none;width:250px;box-shadow:10px 0 30px #17255422}.sidebar.open{display:flex}.pro-sidebar-button{width:220px;left:15px;bottom:15px}.main{margin-left:0;width:100%;padding:16px}.mobile-menu{display:block}.subject-grid,.daily-grid,.intel-grid,.form-grid,.stats{grid-template-columns:1fr}.page-heading h1{font-size:23px}.setup-card{padding:22px}.welcome{padding:21px}.topbar{align-items:flex-start}.topbar-right{gap:7px}.diamond-wallet{padding:7px 9px;gap:6px}.diamond-icon{font-size:19px}.diamond-label{font-size:8px}.diamond-balance{font-size:12px}.profile{padding:6px 8px;gap:6px}.profile-name{font-size:10px}.avatar{width:30px;height:30px}.diamond-toast{right:15px;bottom:15px}.diamond-about-grid{grid-template-columns:1fr}}
+
+@media(max-width:950px){
+.sidebar{width:215px}
+.pro-sidebar-button{width:185px;left:15px}
+.main{margin-left:215px;width:calc(100% - 215px);padding:22px}
+.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pro-info-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+.pro-ai-layout{grid-template-columns:1fr}
+.pro-ai-sidebar{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.pro-ai-sidebar h3{grid-column:1/-1}
+.pro-ai-sidebar .ai-tab{margin:0}
+.pro-content{width:94%;padding-top:18px}
+.pro-hero{padding:22px}
+.pro-drawer .form-grid{grid-template-columns:1fr}
+.pro-info-grid{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+.sidebar{display:none;width:250px;box-shadow:10px 0 30px #17255422}
+.sidebar.open{display:flex}
+.pro-sidebar-button{width:220px;left:15px;bottom:15px}
+.main{margin-left:0;width:100%;padding:16px}
+.mobile-menu{display:block}
+.subject-grid,.daily-grid,.intel-grid,.form-grid,.stats{grid-template-columns:1fr}
+.page-heading h1{font-size:23px}
+.setup-card{padding:22px}
+.welcome{padding:21px}
+.topbar{align-items:flex-start}
+.topbar-right{gap:7px}
+.diamond-wallet{padding:7px 9px;gap:6px}
+.diamond-icon{font-size:19px}
+.diamond-label{font-size:8px}
+.diamond-balance{font-size:12px}
+.profile{padding:6px 8px;gap:6px}
+.profile-name{font-size:10px}
+.avatar{width:30px;height:30px}
+.diamond-toast{right:15px;bottom:15px}
+.diamond-about-grid{grid-template-columns:1fr}
+.pro-brand h2{font-size:14px}
+.pro-brand small{font-size:8px}
+.pro-topbar{padding:12px 3%}
+.pro-top-balance{font-size:10px;padding:8px}
+.pro-close{width:35px;height:35px}
+}
 </style>
 </head>
+
 <body>
 
+<!-- PROFILE SETUP -->
 <div class="setup-overlay" id="setupOverlay">
 <div class="setup-card">
 <div class="setup-brand"><h1>STUDYTRACK</h1><p>YOUR PERSONAL STUDENT WORKSPACE</p></div>
@@ -173,22 +309,187 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
 <button class="btn primary-btn setup-save" id="setupSaveButton">SAVE</button>
 </form>
 <p class="setup-note">Your profile is stored in this browser, not in a secure online account.</p>
-</div></div>
+</div>
+</div>
 
-<div class="diamond-toast" id="diamondToast" role="status" aria-live="polite"><strong id="diamondToastTitle">💎 Diamonds earned!</strong><span id="diamondToastMessage"></span></div>
+<div class="diamond-toast" id="diamondToast" role="status" aria-live="polite">
+<strong id="diamondToastTitle">💎 Diamonds earned!</strong>
+<span id="diamondToastMessage"></span>
+</div>
+
 <div class="pro-overlay" id="proOverlay" onclick="closeProPanel()"></div>
-<aside class="pro-drawer" id="proDrawer">
-<div class="pro-drawer-header"><h2>💎 STUDYTRACK PRO</h2><button class="pro-close" onclick="closeProPanel()">×</button></div>
-<div class="pro-hero"><div class="pro-diamond">💎</div><h1>STUDYTRACK PRO</h1><p>A new level of your student workspace is on its way.</p><div class="coming-soon">COMING SOON</div></div>
-<div class="pro-cost"><span>PRO UNLOCK REQUIREMENT</span><strong>500 💎</strong><small>Planned lifetime unlock requirement</small></div>
-<div class="pro-info-card"><h3>🚀 Get ready for Pro</h3><p>STUDYTRACK Pro is currently under development. Collect diamonds for the planned lifetime unlock.</p></div>
-<div class="pro-info-card"><h3>💎 How to collect diamonds</h3><div class="pro-reward-line"><span>Daily login</span><strong>+5 💎</strong></div><div class="pro-reward-line"><span>10 minutes active use</span><strong>+20 💎</strong></div><div class="pro-reward-line"><span>Complete a chapter</span><strong>+5 💎</strong></div></div>
-<p class="pro-footer-note">STUDYTRACK PRO is coming soon! ✨</p>
-</aside>
 
+<!-- FULL-SCREEN STUDYTRACK PRO -->
+<section class="pro-drawer" id="proDrawer" aria-label="STUDYTRACK PRO workspace">
+
+<header class="pro-topbar">
+<div class="pro-brand">
+<div class="pro-brand-icon">💎</div>
+<div><h2>STUDYTRACK PRO</h2><small>ADVANCED STUDENT WORKSPACE</small></div>
+</div>
+<div class="pro-top-actions">
+<div class="pro-top-balance">💎 <span id="proDiamondBalance">0</span></div>
+<button class="pro-close" onclick="closeProPanel()" aria-label="Close Pro">×</button>
+</div>
+</header>
+
+<div class="pro-content">
+
+<div class="pro-hero">
+<div>
+<h1>Welcome to STUDYTRACK PRO</h1>
+<p>Your advanced learning workspace. Explore AI-powered tutoring, step-by-step problem solving, quiz creation and answer evaluation in one place.</p>
+<div class="pro-hero-tag">✦ PRO LEARNING EXPERIENCE</div>
+</div>
+<div class="pro-cost">
+<span>PLANNED LIFETIME UNLOCK</span>
+<strong>500 💎</strong>
+<small>One-time diamond requirement</small>
+</div>
+</div>
+
+<div class="pro-info-grid">
+<div class="pro-info-card">
+<h3>🤖 AI Learning Assistant</h3>
+<p>Ask questions and receive explanations based on your class, subject, curriculum and preferred language.</p>
+</div>
+<div class="pro-info-card">
+<h3>🧮 Step Solver</h3>
+<p>Work through academic problems with a structured explanation of the method and solution.</p>
+</div>
+<div class="pro-info-card">
+<h3>📝 Practice and Feedback</h3>
+<p>Generate quizzes and receive feedback on written answers to support your learning.</p>
+</div>
+</div>
+
+<div class="pro-section-heading">
+<div><h2>🤖 AI Learning Centre</h2><p>Your AI tools are organised below.</p></div>
+<div class="pro-hero-tag">STUDYTRACK AI</div>
+</div>
+
+<div class="pro-ai-layout">
+
+<nav class="pro-ai-sidebar" aria-label="AI tools">
+<h3>AI TOOLS</h3>
+<button class="ai-tab active" onclick="setAITool('chat',this)">💬 AI Tutor Chat</button>
+<button class="ai-tab" onclick="setAITool('solver',this)">🧮 Step Solver</button>
+<button class="ai-tab" onclick="setAITool('quiz',this)">📝 Quiz Generator</button>
+<button class="ai-tab" onclick="setAITool('evaluate',this)">🎯 Answer Evaluator</button>
+</nav>
+
+<div class="pro-ai-main">
+
+<div class="pro-ai-settings">
+<h3>⚙️ Learning Preferences</h3>
+<div class="form-grid">
+<div class="field"><label>Your Class</label><select id="aiClass"><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Other</option></select></div>
+<div class="field"><label>Subject</label><select id="aiSubject"><option>Mathematics</option><option>Science</option><option>Social Science</option><option>English</option><option>Kannada</option><option>Information Technology</option><option>Other</option></select></div>
+<div class="field"><label>Board / Curriculum</label><select id="aiBoard"><option>CBSE</option><option>ICSE</option><option>State Board</option><option>IB</option><option>Cambridge</option><option>Other</option></select></div>
+<div class="field"><label>Explanation Language</label><select id="aiLanguage"><option>English</option><option>Hindi</option><option>Kannada</option><option>Tamil</option><option>Telugu</option><option>Malayalam</option><option>Marathi</option></select></div>
+</div>
+</div>
+
+<!-- AI CHAT -->
+<div class="ai-panel active" id="ai-chat-tool">
+<div class="ai-box">
+<h3>💬 Ask your AI Tutor</h3>
+<div class="ai-chat-log" id="aiChatLog">
+<div class="ai-message assistant">Hello! Welcome to the STUDYTRACK AI Tutor interface. Once the secure AI service is connected, you can ask questions about your studies here.</div>
+</div>
+<div class="field">
+<label>Your question</label>
+<textarea id="aiChatInput" placeholder="Ask a question, request an explanation or tell me what you are finding difficult..."></textarea>
+</div>
+<button class="btn primary-btn" id="aiChatButton" onclick="sendAI('chat')">Send Question</button>
+</div>
+</div>
+
+<!-- STEP SOLVER -->
+<div class="ai-panel" id="ai-solver-tool">
+<div class="ai-box">
+<h3>🧮 Step-by-step Solver</h3>
+<p class="muted">Enter a question or problem. The tutor will be asked to explain the method step by step.</p>
+<div class="field" style="margin-top:15px">
+<label>Question / Problem</label>
+<textarea id="aiSolverInput" placeholder="Enter your maths, science or other subject problem..."></textarea>
+</div>
+<button class="btn primary-btn" onclick="sendAI('solver')">Solve Step by Step</button>
+<div class="ai-output-box">
+<h3>Solution</h3>
+<div class="ai-output" id="aiSolverOutput">Your solution will appear here.</div>
+</div>
+</div>
+</div>
+
+<!-- QUIZ GENERATOR -->
+<div class="ai-panel" id="ai-quiz-tool">
+<div class="ai-box">
+<h3>📝 Quiz Generator</h3>
+<div class="form-grid">
+<div class="field"><label>Topic / Chapter</label><input id="aiQuizTopic" placeholder="e.g. Real Numbers"></div>
+<div class="field"><label>Number of questions</label><select id="aiQuizCount"><option>5</option><option>10</option><option>15</option><option>20</option></select></div>
+<div class="field"><label>Difficulty</label><select id="aiQuizDifficulty"><option>Easy</option><option selected>Medium</option><option>Tricky</option><option>Mixed</option></select></div>
+<div class="field"><label>Question type</label><select id="aiQuizType"><option>Mixed</option><option>Multiple choice</option><option>Short answer</option><option>Long answer</option></select></div>
+</div>
+<button class="btn primary-btn" onclick="sendAI('quiz')">Generate Quiz</button>
+<div class="ai-output-box">
+<h3>Your Quiz</h3>
+<div class="ai-output" id="aiQuizOutput">Your generated quiz will appear here.</div>
+</div>
+</div>
+</div>
+
+<!-- ANSWER EVALUATOR -->
+<div class="ai-panel" id="ai-evaluate-tool">
+<div class="ai-box">
+<h3>🎯 Answer Evaluator</h3>
+<div class="field"><label>Question</label><textarea id="aiEvalQuestion" placeholder="Paste the original question here..."></textarea></div>
+<div class="field"><label>Your answer</label><textarea id="aiEvalAnswer" placeholder="Write or paste your answer here..."></textarea></div>
+<div class="field"><label>Maximum marks</label><input type="number" id="aiEvalMarks" min="1" max="100" value="5"></div>
+<button class="btn primary-btn" onclick="sendAI('evaluate')">Evaluate My Answer</button>
+<div class="ai-output-box">
+<h3>Feedback and Improvements</h3>
+<div class="ai-output" id="aiEvalOutput">Your evaluation will appear here.</div>
+</div>
+</div>
+</div>
+
+<p class="ai-disclaimer">AI-generated explanations and evaluations can contain mistakes. Use your textbook, teacher’s guidance and official marking scheme to verify important academic answers. Do not enter passwords or private personal information.</p>
+<div class="ai-status" id="aiStatus" aria-live="polite"></div>
+
+</div>
+</div>
+
+<div class="pro-section-heading">
+<div><h2>💎 Diamond Rewards</h2><p>Collect diamonds through your study activity.</p></div>
+</div>
+<div class="pro-info-grid">
+<div class="pro-info-card">
+<h3>Daily login</h3>
+<p>Earn +5 diamonds once per day.</p>
+</div>
+<div class="pro-info-card">
+<h3>Active usage</h3>
+<p>Earn +20 diamonds after 10 active minutes in a day.</p>
+</div>
+<div class="pro-info-card">
+<h3>Chapter completion</h3>
+<p>Earn +5 diamonds the first time you complete each chapter.</p>
+</div>
+</div>
+
+<p class="pro-footer-note">STUDYTRACK PRO · A NEXORA TECHNOLOGIES PROJECT</p>
+</div>
+</section>
+
+<!-- MAIN APP -->
 <div class="app">
 <aside class="sidebar" id="sidebar">
-<div class="brand"><img class="logo" src="1798431481522.png" alt="STUDYTRACK Logo"><div><h2>STUDYTRACK</h2><small>BY NEXORA TECHNOLOGIES</small></div></div>
+<div class="brand">
+<img class="logo" src="1798431481522.png" alt="STUDYTRACK Logo">
+<div><h2>STUDYTRACK</h2><small>BY NEXORA TECHNOLOGIES</small></div>
+</div>
 <div class="nav-label">WORKSPACE</div>
 <button class="nav-link active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
 <button class="nav-link" onclick="showPage('planner',this)">📅 Study Planner</button>
@@ -197,124 +498,196 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
 <button class="nav-link" onclick="showPage('tests',this)">📊 Test Tracker</button>
 <div class="nav-label">SMART TOOLS</div>
 <button class="nav-link" onclick="showPage('intelligence',this)">🧠 Study Intelligence</button>
-<button class="nav-link" onclick="showPage('tutor',this)">🤖 STUDYTRACK AI Tutor</button>
 <button class="nav-link" onclick="showPage('about',this)">ℹ️ About StudyTrack</button>
-<button class="pro-sidebar-button" onclick="openProPanel()">💎 STUDYTRACK PRO<span>YOUR NEXT LEVEL IS COMING</span></button>
+<button class="pro-sidebar-button" onclick="openProPanel()">💎 STUDYTRACK PRO<span>OPEN YOUR ADVANCED WORKSPACE</span></button>
 </aside>
 
 <main class="main">
 <div class="topbar">
-<div><button class="btn secondary-btn mobile-menu" onclick="toggleMenu()">☰ Menu</button><div class="breadcrumb" id="breadcrumb">Workspace / Dashboard</div></div>
+<div>
+<button class="btn secondary-btn mobile-menu" onclick="toggleMenu()">☰ Menu</button>
+<div class="breadcrumb" id="breadcrumb">Workspace / Dashboard</div>
+</div>
 <div class="topbar-right">
-<div class="diamond-wallet"><span class="diamond-icon">💎</span><div class="diamond-info"><span class="diamond-label">DIAMONDS</span><span class="diamond-balance" id="diamondBalance">0</span></div></div>
-<div class="profile"><div class="avatar" id="avatar">S</div><div><div class="profile-name" id="profileName">Student</div><button class="edit-name" onclick="editProfile()">Edit Profile</button></div></div>
-</div></div>
+<div class="diamond-wallet">
+<span class="diamond-icon">💎</span>
+<div class="diamond-info"><span class="diamond-label">DIAMONDS</span><span class="diamond-balance" id="diamondBalance">0</span></div>
+</div>
+<div class="profile">
+<div class="avatar" id="avatar">S</div>
+<div><div class="profile-name" id="profileName">Student</div><button class="edit-name" onclick="editProfile()">Edit Profile</button></div>
+</div>
+</div>
+</div>
 
+<!-- DASHBOARD -->
 <section class="page active-page" id="dashboard">
-<div class="readiness-panel"><div class="panel-heading"><h2>🎯 Exam Readiness</h2><span>YOUR CURRENT INDICATOR</span></div><div id="readinessScore">0%</div><div class="progress-track"><div class="progress-fill" id="readinessBar"></div></div><p class="muted" id="readinessText">Your readiness indicator will update as you track chapters and tests.</p></div>
+<div class="readiness-panel">
+<div class="panel-heading"><h2>🎯 Exam Readiness</h2><span>YOUR CURRENT INDICATOR</span></div>
+<div id="readinessScore">0%</div>
+<div class="progress-track"><div class="progress-fill" id="readinessBar"></div></div>
+<p class="muted" id="readinessText">Your readiness indicator will update as you track chapters and tests.</p>
+</div>
 <div class="welcome"><h1>Welcome to STUDYTRACK! 👋</h1><p>Your learning. Your progress. Your success.</p></div>
-<div class="stats"><div class="stat"><span>📚 TOTAL CHAPTERS</span><h2 id="totalChapters">0</h2></div><div class="stat"><span>✅ COMPLETED CHAPTERS</span><h2 id="completedChapters">0</h2></div><div class="stat"><span>📈 OVERALL PROGRESS</span><h2 id="overallPercent">0%</h2></div></div>
-<div class="panel"><div class="panel-heading"><h2>📈 Overall Academic Progress</h2><span id="progressLabel">0% completed</span></div><div class="progress-track"><div class="progress-fill" id="overallBar"></div></div><p class="muted">Your overall chapter completion across all subjects.</p></div>
-<div class="panel"><div class="panel-heading"><h2>📚 Your Subjects</h2><span>Your learning progress</span></div><div class="subject-grid" id="dashboardSubjects"></div></div>
+<div class="stats">
+<div class="stat"><span>📚 TOTAL CHAPTERS</span><h2 id="totalChapters">0</h2></div>
+<div class="stat"><span>✅ COMPLETED CHAPTERS</span><h2 id="completedChapters">0</h2></div>
+<div class="stat"><span>📈 OVERALL PROGRESS</span><h2 id="overallPercent">0%</h2></div>
+</div>
+<div class="panel">
+<div class="panel-heading"><h2>📈 Overall Academic Progress</h2><span id="progressLabel">0% completed</span></div>
+<div class="progress-track"><div class="progress-fill" id="overallBar"></div></div>
+<p class="muted">Your overall chapter completion across all subjects.</p>
+</div>
+<div class="panel">
+<div class="panel-heading"><h2>📚 Your Subjects</h2><span>Your learning progress</span></div>
+<div class="subject-grid" id="dashboardSubjects"></div>
+</div>
 </section>
 
+<!-- PLANNER -->
 <section class="page" id="planner">
 <div class="page-heading"><h1>📅 Daily Study Planner</h1><p>Organise your study tasks and daily goals.</p></div>
-<div class="daily-grid"><div class="daily-box"><span>📌 Today's Tasks</span><strong id="todayCount">0</strong></div><div class="daily-box"><span>✅ Completed Today</span><strong id="doneToday">0</strong></div><div class="daily-box"><span>⚡ Daily Progress</span><strong id="dailyPercent">0%</strong></div></div>
+<div class="daily-grid">
+<div class="daily-box"><span>📌 Today's Tasks</span><strong id="todayCount">0</strong></div>
+<div class="daily-box"><span>✅ Completed Today</span><strong id="doneToday">0</strong></div>
+<div class="daily-box"><span>⚡ Daily Progress</span><strong id="dailyPercent">0%</strong></div>
+</div>
 <div class="panel"><div class="panel-heading"><h2>📈 Today's Progress</h2></div><div class="progress-track"><div class="progress-fill" id="dailyBar"></div></div></div>
-<div class="panel"><div class="panel-heading"><h2>➕ Add a Study Task</h2></div><div class="form-grid"><div class="field"><label>Task Name</label><input id="taskName" placeholder="e.g. Revise Statistics"></div><div class="field"><label>Subject</label><select id="taskSubject"></select></div><div class="field"><label>Due Date</label><input type="date" id="taskDate"></div></div><button class="btn primary-btn" onclick="addTask()">+ Add Task</button></div>
-<div class="panel"><div class="panel-heading"><h2>🚀 Smart Rescue Planner</h2></div><p class="muted">Move unfinished overdue tasks to today and following days.</p><br><button class="btn orange-btn" onclick="rescueTasks()">⚡ Rescue My Overdue Tasks</button><div id="rescueMessage" class="muted" style="margin-top:12px"></div></div>
+<div class="panel">
+<div class="panel-heading"><h2>➕ Add a Study Task</h2></div>
+<div class="form-grid">
+<div class="field"><label>Task Name</label><input id="taskName" placeholder="e.g. Revise Statistics"></div>
+<div class="field"><label>Subject</label><select id="taskSubject"></select></div>
+<div class="field"><label>Due Date</label><input type="date" id="taskDate"></div>
+</div>
+<button class="btn primary-btn" onclick="addTask()">+ Add Task</button>
+</div>
+<div class="panel">
+<div class="panel-heading"><h2>🚀 Smart Rescue Planner</h2></div>
+<p class="muted">Move unfinished overdue tasks to today and following days.</p><br>
+<button class="btn orange-btn" onclick="rescueTasks()">⚡ Rescue My Overdue Tasks</button>
+<div id="rescueMessage" class="muted" style="margin-top:12px"></div>
+</div>
 <div class="panel"><div class="panel-heading"><h2>⏳ Pending Tasks</h2><span id="pendingCount">0 tasks</span></div><div id="pendingTasks"></div></div>
 <div class="panel"><div class="panel-heading"><h2>🏆 Completed Tasks</h2></div><div id="completedTasks"></div></div>
 </section>
 
+<!-- SUBJECTS -->
 <section class="page" id="subjects">
 <div class="page-heading"><h1>📚 My Subjects</h1><p>Track chapter completion and manage your learning areas.</p></div>
-<div class="panel"><div class="panel-heading"><h2>➕ Add a New Subject</h2></div><div class="form-grid"><div class="field"><label>Subject Name</label><input id="newSubjectName" placeholder="e.g. Computer Science"></div><div class="field"><label>Choose an Icon</label><select id="newSubjectIcon"><option>📚</option><option>📐</option><option>🔬</option><option>🌍</option><option>📖</option><option>✍️</option><option>💻</option><option>🎨</option><option>⚽</option><option>🧪</option><option>⭐</option></select></div></div><button class="btn primary-btn" onclick="addSubject()">+ Add Subject</button></div>
-<div class="panel"><div class="panel-heading"><h2>🗑️ Remove an Existing Subject</h2></div><div class="field"><label>Select Subject</label><select id="removeSubjectSelect"></select></div><button class="btn danger-btn" onclick="removeSubject()">Remove Selected Subject</button><p class="muted" style="margin-top:10px">Removing a subject also removes its chapter progress.</p></div>
+<div class="panel">
+<div class="panel-heading"><h2>➕ Add a New Subject</h2></div>
+<div class="form-grid">
+<div class="field"><label>Subject Name</label><input id="newSubjectName" placeholder="e.g. Computer Science"></div>
+<div class="field"><label>Choose an Icon</label><select id="newSubjectIcon"><option>📚</option><option>📐</option><option>🔬</option><option>🌍</option><option>📖</option><option>✍️</option><option>💻</option><option>🎨</option><option>⚽</option><option>🧪</option><option>⭐</option></select></div>
+</div>
+<button class="btn primary-btn" onclick="addSubject()">+ Add Subject</button>
+</div>
+<div class="panel">
+<div class="panel-heading"><h2>🗑️ Remove an Existing Subject</h2></div>
+<div class="field"><label>Select Subject</label><select id="removeSubjectSelect"></select></div>
+<button class="btn danger-btn" onclick="removeSubject()">Remove Selected Subject</button>
+<p class="muted" style="margin-top:10px">Removing a subject also removes its chapter progress.</p>
+</div>
 <div class="panel"><div class="panel-heading"><h2>📖 All Your Subjects & Chapters</h2></div><div class="subject-grid" id="subjectCards"></div></div>
 </section>
 
+<!-- CHAPTERS -->
 <section class="page" id="chapters">
 <div class="page-heading"><h1>✏️ Custom Chapter Manager</h1><p>Add numbered chapters to your subjects.</p></div>
-<div class="panel"><div class="panel-heading"><h2>➕ Add a Chapter</h2></div><div class="field"><label>Choose Subject</label><select id="chapterSubject"></select></div><button class="btn primary-btn" onclick="addChapter()">+ Add Next Chapter</button></div>
+<div class="panel">
+<div class="panel-heading"><h2>➕ Add a Chapter</h2></div>
+<div class="field"><label>Choose Subject</label><select id="chapterSubject"></select></div>
+<button class="btn primary-btn" onclick="addChapter()">+ Add Next Chapter</button>
+</div>
 <div class="panel"><div class="panel-heading"><h2>📖 Manage Chapters</h2></div><div id="manageChapters"></div></div>
 </section>
 
+<!-- TEST TRACKER -->
 <section class="page" id="tests">
 <div class="page-heading"><h1>📊 Test Tracker</h1><p>Record test results and monitor your performance.</p></div>
-<div class="stats"><div class="stat"><span>📝 TOTAL TESTS</span><h2 id="testCount">0</h2></div><div class="stat"><span>🎯 AVERAGE SCORE</span><h2 id="average">0%</h2></div><div class="stat"><span>🏅 BEST SCORE</span><h2 id="bestScore">0%</h2></div></div>
-<div class="panel"><div class="panel-heading"><h2>➕ Record a Test</h2></div><div class="form-grid"><div class="field"><label>Test Name</label><input id="testName" placeholder="e.g. Mathematics Unit Test"></div><div class="field"><label>Subject</label><select id="testSubject"></select></div><div class="field"><label>Marks Obtained</label><input type="number" id="testMarks" min="0"></div><div class="field"><label>Maximum Marks</label><input type="number" id="maxMarks" min="1"></div></div><button class="btn primary-btn" onclick="addTest()">Save Test Result</button></div>
+<div class="stats">
+<div class="stat"><span>📝 TOTAL TESTS</span><h2 id="testCount">0</h2></div>
+<div class="stat"><span>🎯 AVERAGE SCORE</span><h2 id="average">0%</h2></div>
+<div class="stat"><span>🏅 BEST SCORE</span><h2 id="bestScore">0%</h2></div>
+</div>
+<div class="panel">
+<div class="panel-heading"><h2>➕ Record a Test</h2></div>
+<div class="form-grid">
+<div class="field"><label>Test Name</label><input id="testName" placeholder="e.g. Mathematics Unit Test"></div>
+<div class="field"><label>Subject</label><select id="testSubject"></select></div>
+<div class="field"><label>Marks Obtained</label><input type="number" id="testMarks" min="0"></div>
+<div class="field"><label>Maximum Marks</label><input type="number" id="maxMarks" min="1"></div>
+</div>
+<button class="btn primary-btn" onclick="addTest()">Save Test Result</button>
+</div>
 <div class="panel"><div class="panel-heading"><h2>📋 Test History</h2></div><div id="testHistory"></div></div>
 </section>
 
+<!-- STUDY INTELLIGENCE -->
 <section class="page" id="intelligence">
 <div class="page-heading"><h1>🧠 Study Intelligence</h1><p>Understand your progress and discover focus areas.</p></div>
-<div class="panel"><div class="panel-heading"><h2>🧬 Your Study DNA</h2></div><div class="intel-grid"><div class="intel-card"><span>Chapter Completion</span><h2 id="dnaCompletion">0%</h2></div><div class="intel-card"><span>Test Average</span><h2 id="dnaAverage">0%</h2></div><div class="intel-card"><span>Chapters Remaining</span><h2 id="dnaRemaining">0</h2></div><div class="intel-card"><span>Tasks Completed</span><h2 id="dnaTasks">0</h2></div></div></div>
+<div class="panel">
+<div class="panel-heading"><h2>🧬 Your Study DNA</h2></div>
+<div class="intel-grid">
+<div class="intel-card"><span>Chapter Completion</span><h2 id="dnaCompletion">0%</h2></div>
+<div class="intel-card"><span>Test Average</span><h2 id="dnaAverage">0%</h2></div>
+<div class="intel-card"><span>Chapters Remaining</span><h2 id="dnaRemaining">0</h2></div>
+<div class="intel-card"><span>Tasks Completed</span><h2 id="dnaTasks">0</h2></div>
+</div>
+</div>
 <div class="panel"><div class="panel-heading"><h2>🎯 Recommended Focus Areas</h2></div><div id="focusAreas"></div></div>
 <div class="panel"><div class="panel-heading"><h2>🌳 Knowledge Tree</h2></div><div id="knowledgeTree"></div></div>
-<div class="panel"><div class="panel-heading"><h2>🔮 Future Self Simulator</h2></div><div class="field"><label>Chapters per week</label><input type="number" id="chaptersPerWeek" min="1" max="100" value="5"></div><button class="btn pink-btn" onclick="simulateFuture()">✨ Simulate My Future</button><div class="sim-result" id="simResult"><h3>Your future study scenario awaits!</h3><p>Enter a weekly target and run the simulation.</p></div></div>
-</section>
-
-<!-- AI TUTOR -->
-<section class="page" id="tutor">
-<div class="page-heading"><h1>🤖 STUDYTRACK AI Tutor</h1><p>Your learning assistant for explanations, problem solving, quizzes and answer feedback.</p></div>
 <div class="panel">
-<div class="panel-heading"><h2>✨ Your AI Learning Workspace</h2><span>ALL CLASSES · ALL SUBJECTS</span></div>
-<div class="form-grid">
-<div class="field"><label>Your Class</label><select id="aiClass"><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Other</option></select></div>
-<div class="field"><label>Subject</label><select id="aiSubject"><option>Mathematics</option><option>Science</option><option>Social Science</option><option>English</option><option>Kannada</option><option>Information Technology</option><option>Other</option></select></div>
-<div class="field"><label>Board / Curriculum</label><select id="aiBoard"><option>CBSE</option><option>ICSE</option><option>State Board</option><option>IB</option><option>Cambridge</option><option>Other</option></select></div>
-<div class="field"><label>Explanation Language</label><select id="aiLanguage"><option>English</option><option>Hindi</option><option>Kannada</option><option>Tamil</option><option>Telugu</option><option>Malayalam</option><option>Marathi</option></select></div>
-</div>
-<div class="ai-tabs">
-<button class="ai-tab active" onclick="setAITool('chat',this)">💬 AI Chat</button>
-<button class="ai-tab" onclick="setAITool('solver',this)">🧮 Step Solver</button>
-<button class="ai-tab" onclick="setAITool('quiz',this)">📝 Quiz Generator</button>
-<button class="ai-tab" onclick="setAITool('evaluate',this)">🎯 Answer Evaluator</button>
-</div>
-
-<div id="ai-chat-tool">
-<div class="ai-box"><h3>💬 Ask your AI Tutor</h3><div class="ai-chat-log" id="aiChatLog"><div class="ai-message assistant">Hello! I’m the STUDYTRACK AI Tutor interface. Once the secure AI service is connected, you can ask me questions about your studies.</div></div>
-<div class="field"><label>Your question</label><textarea id="aiChatInput" placeholder="Ask a question, request an explanation or tell me what you are finding difficult..."></textarea></div>
-<button class="btn primary-btn" id="aiChatButton" onclick="sendAI('chat')">Send Question</button>
-</div></div>
-
-<div id="ai-solver-tool" style="display:none">
-<div class="ai-box"><h3>🧮 Step-by-step Solver</h3><p class="muted">Enter a question or problem. The tutor will be asked to explain the method step by step.</p><div class="field"><label>Question / Problem</label><textarea id="aiSolverInput" placeholder="Enter your maths, science or other subject problem..."></textarea></div><button class="btn primary-btn" onclick="sendAI('solver')">Solve Step by Step</button><div class="ai-box"><h3>Solution</h3><div class="ai-output" id="aiSolverOutput">Your solution will appear here.</div></div></div>
-</div>
-
-<div id="ai-quiz-tool" style="display:none">
-<div class="ai-box"><h3>📝 Quiz Generator</h3><div class="form-grid"><div class="field"><label>Topic / Chapter</label><input id="aiQuizTopic" placeholder="e.g. Real Numbers"></div><div class="field"><label>Number of questions</label><select id="aiQuizCount"><option>5</option><option>10</option><option>15</option><option>20</option></select></div><div class="field"><label>Difficulty</label><select id="aiQuizDifficulty"><option>Easy</option><option selected>Medium</option><option>Tricky</option><option>Mixed</option></select></div><div class="field"><label>Question type</label><select id="aiQuizType"><option>Mixed</option><option>Multiple choice</option><option>Short answer</option><option>Long answer</option></select></div></div><button class="btn primary-btn" onclick="sendAI('quiz')">Generate Quiz</button><div class="ai-box"><h3>Your Quiz</h3><div class="ai-output" id="aiQuizOutput">Your generated quiz will appear here.</div></div></div>
-</div>
-
-<div id="ai-evaluate-tool" style="display:none">
-<div class="ai-box"><h3>🎯 Answer Evaluator</h3><div class="field"><label>Question</label><textarea id="aiEvalQuestion" placeholder="Paste the original question here..."></textarea></div><div class="field"><label>Your answer</label><textarea id="aiEvalAnswer" placeholder="Write or paste your answer here..."></textarea></div><div class="field"><label>Maximum marks</label><input type="number" id="aiEvalMarks" min="1" max="100" value="5"></div><button class="btn primary-btn" onclick="sendAI('evaluate')">Evaluate My Answer</button><div class="ai-box"><h3>Feedback and Improvements</h3><div class="ai-output" id="aiEvalOutput">Your evaluation will appear here.</div></div></div>
-</div>
-<p class="ai-disclaimer">AI-generated explanations and evaluations can contain mistakes. Use your textbook, teacher’s guidance and official marking scheme to verify important academic answers. Do not enter passwords or private personal information.</p>
-<div class="ai-status" id="aiStatus" aria-live="polite"></div>
+<div class="panel-heading"><h2>🔮 Future Self Simulator</h2></div>
+<div class="field"><label>Chapters per week</label><input type="number" id="chaptersPerWeek" min="1" max="100" value="5"></div>
+<button class="btn pink-btn" onclick="simulateFuture()">✨ Simulate My Future</button>
+<div class="sim-result" id="simResult"><h3>Your future study scenario awaits!</h3><p>Enter a weekly target and run the simulation.</p></div>
 </div>
 </section>
 
+<!-- ABOUT -->
 <section class="page" id="about">
 <div class="page-heading"><h1>ℹ️ About STUDYTRACK</h1><p>Learn more about this student-focused application.</p></div>
 <div class="about-box">
 <h2>STUDYTRACK ✨</h2>
 <p><strong>STUDYTRACK</strong> is a student productivity and academic progress management web application designed to help learners organise their subjects, study activities and learning progress in one workspace.</p><br>
-<p><strong>Key Features</strong></p><ul><li>Subject and chapter tracking.</li><li>Daily study planning and task management.</li><li>Test records and score summaries.</li><li>Study Intelligence and Knowledge Tree.</li><li>STUDYTRACK AI Tutor interface with chat, solver, quiz generator and answer evaluator.</li></ul><br>
-<p><strong>Technology & Data</strong></p><p>The website uses HTML, CSS and JavaScript. Your profile, subjects, tasks, test records and diamond balance are stored locally in this browser. The AI Tutor requires a separately configured secure backend to connect to an AI service.</p>
-<div class="diamond-about"><h3>💎 DIAMOND REWARD SYSTEM</h3><div class="diamond-about-grid"><div class="diamond-about-item"><span>Daily login reward</span><strong>+5 💎</strong></div><div class="diamond-about-item"><span>10 minutes active use</span><strong>+20 💎</strong></div><div class="diamond-about-item"><span>Complete a chapter</span><strong>+5 💎</strong></div><div class="diamond-about-item"><span>Planned Pro unlock</span><strong>500 💎</strong></div></div><p>Diamonds are stored locally in this browser. They do not automatically transfer between devices or browsers. Pro is planned as a lifetime unlock and is not currently available.</p></div>
-<br><p><strong>STUDYTRACK PRO</strong></p><p>STUDYTRACK PRO is an upcoming version and is currently under development.</p>
+<p><strong>Key Features</strong></p>
+<ul>
+<li>Subject and chapter tracking.</li>
+<li>Daily study planning and task management.</li>
+<li>Test records and score summaries.</li>
+<li>Study Intelligence and Knowledge Tree.</li>
+<li>STUDYTRACK PRO with AI Tutor, Step Solver, Quiz Generator and Answer Evaluator.</li>
+</ul><br>
+<p><strong>Technology & Data</strong></p>
+<p>The website uses HTML, CSS and JavaScript. Your profile, subjects, tasks, test records and diamond balance are stored locally in this browser. The AI Tutor requires a separately configured secure backend to connect to an AI service.</p>
+<div class="diamond-about">
+<h3>💎 DIAMOND REWARD SYSTEM</h3>
+<div class="diamond-about-grid">
+<div class="diamond-about-item"><span>Daily login reward</span><strong>+5 💎</strong></div>
+<div class="diamond-about-item"><span>10 minutes active use</span><strong>+20 💎</strong></div>
+<div class="diamond-about-item"><span>Complete a chapter</span><strong>+5 💎</strong></div>
+<div class="diamond-about-item"><span>Planned Pro unlock</span><strong>500 💎</strong></div>
+</div>
+<p>Diamonds are stored locally in this browser. They do not automatically transfer between devices or browsers. Pro is planned as a lifetime unlock and is not currently available.</p>
+</div>
+<br>
+<p><strong>STUDYTRACK PRO</strong></p>
+<p>STUDYTRACK PRO is an upcoming advanced workspace and is currently under development.</p>
 <div class="founder-credit"><strong>Krishna Patil (Founder)</strong><span>NEXORA TECHNOLOGIES</span></div>
-<br><p><strong>Version:</strong> STUDYTRACK AI Tutor Edition</p><p><strong>Purpose:</strong> Learn. Organise. Improve.</p>
+<br>
+<p><strong>Version:</strong> STUDYTRACK PRO AI Edition</p>
+<p><strong>Purpose:</strong> Learn. Organise. Improve.</p>
 </div>
 </section>
-</main></div>
+
+</main>
+</div>
 
 <script>
-/* =========================================
-   STORAGE - EXISTING KEYS PRESERVED
-========================================= */
+/* STORAGE - EXISTING KEYS PRESERVED */
 const SUBJECT_KEY="studyTrackV15Subjects";
 const TASK_KEY="studyTrackV15Tasks";
 const TEST_KEY="studyTrackV15Tests";
@@ -322,7 +695,11 @@ const NAME_KEY="studyTrackStudentName";
 const PROFILE_KEY="studyTrackStudentProfile";
 const DIAMOND_KEY="studyTrackDiamondsV1";
 
-function load(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}}
+function load(key,fallback){
+try{return JSON.parse(localStorage.getItem(key))??fallback}
+catch(e){return fallback}
+}
+
 const defaults=[
 {name:"Mathematics",icon:"📐",chapters:["Real Numbers","Polynomials","Pair of Linear Equations"]},
 {name:"Science",icon:"🔬",chapters:["Chemical Reactions and Equations","Acids, Bases and Salts","Light – Reflection and Refraction"]},
@@ -331,290 +708,863 @@ const defaults=[
 {name:"Kannada",icon:"✍️",chapters:["Prose","Poetry","Grammar"]},
 {name:"Information Technology",icon:"💻",chapters:["Introduction to Styles","Working with Images","Advanced Features of Writer"]}
 ];
+
 let subjectData=load(SUBJECT_KEY,null);
-if(!Array.isArray(subjectData)||!subjectData.length)subjectData=defaults.map(s=>({name:s.name,icon:s.icon,chapters:s.chapters.map(name=>({name,done:false}))}));
-subjectData.forEach(s=>{if(!Array.isArray(s.chapters))s.chapters=[];s.chapters.forEach(c=>c.done=!!c.done);});
-let tasks=load(TASK_KEY,[]);if(!Array.isArray(tasks))tasks=[];
-let tests=load(TEST_KEY,[]);if(!Array.isArray(tests))tests=[];
+if(!Array.isArray(subjectData)||!subjectData.length){
+subjectData=defaults.map(s=>({name:s.name,icon:s.icon,chapters:s.chapters.map(name=>({name,done:false}))}));
+}
+
+/*
+Legacy migration:
+- Previously completed chapters are marked as already rewarded.
+- They do not earn another reward after this update.
+- Uncompleted chapters can earn their one-time reward when completed.
+*/
+subjectData.forEach(s=>{
+if(!Array.isArray(s.chapters))s.chapters=[];
+s.chapters.forEach(c=>{
+c.done=!!c.done;
+if(typeof c.diamondRewarded!=="boolean"){
+c.diamondRewarded=c.done;
+}
+});
+});
+
+let tasks=load(TASK_KEY,[]);
+if(!Array.isArray(tasks))tasks=[];
+let tests=load(TEST_KEY,[]);
+if(!Array.isArray(tests))tests=[];
 let studentName=localStorage.getItem(NAME_KEY)||"Student";
 let studentProfile=load(PROFILE_KEY,null);
-function saveAll(){localStorage.setItem(SUBJECT_KEY,JSON.stringify(subjectData));localStorage.setItem(TASK_KEY,JSON.stringify(tasks));localStorage.setItem(TEST_KEY,JSON.stringify(tests))}
-function todayString(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
-function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function getChapterStats(){let total=0,done=0;subjectData.forEach(s=>s.chapters.forEach(c=>{total++;if(c.done)done++}));return{total,done,remaining:total-done,percent:total?Math.round(done/total*100):0}}
-function getAverage(){return tests.length?tests.reduce((a,t)=>a+(Number(t.marks)/Number(t.max)*100),0)/tests.length:0}
 
-/* =========================================
-   DIAMOND SYSTEM - EXISTING BALANCE RETAINED
-========================================= */
+function saveAll(){
+localStorage.setItem(SUBJECT_KEY,JSON.stringify(subjectData));
+localStorage.setItem(TASK_KEY,JSON.stringify(tasks));
+localStorage.setItem(TEST_KEY,JSON.stringify(tests));
+}
+
+function todayString(){
+const d=new Date();
+return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+
+function escapeHTML(v){
+return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function getChapterStats(){
+let total=0,done=0;
+subjectData.forEach(s=>s.chapters.forEach(c=>{total++;if(c.done)done++}));
+return{total,done,remaining:total-done,percent:total?Math.round(done/total*100):0};
+}
+
+function getAverage(){
+return tests.length?tests.reduce((a,t)=>a+(Number(t.marks)/Number(t.max)*100),0)/tests.length:0;
+}
+
+/* DIAMOND SYSTEM */
 let diamondData=load(DIAMOND_KEY,null);
 let diamondQueue=[],diamondToastTimer=null,activityTimer=null,lastActivityTime=Date.now();
-function createDiamondData(){return{balance:0,lastLoginDate:"",usageDate:todayString(),activeSeconds:0,usageRewardDate:""}}
-function saveDiamonds(){localStorage.setItem(DIAMOND_KEY,JSON.stringify(diamondData));updateDiamondBalance()}
-function updateDiamondBalance(){const el=document.getElementById("diamondBalance");if(el)el.textContent=diamondData.balance}
+
+function createDiamondData(){
+return{balance:0,lastLoginDate:"",usageDate:todayString(),activeSeconds:0,usageRewardDate:""};
+}
+
+function saveDiamonds(){
+localStorage.setItem(DIAMOND_KEY,JSON.stringify(diamondData));
+updateDiamondBalance();
+}
+
+function updateDiamondBalance(){
+const el=document.getElementById("diamondBalance");
+const proEl=document.getElementById("proDiamondBalance");
+if(el)el.textContent=diamondData.balance;
+if(proEl)proEl.textContent=diamondData.balance;
+}
+
 function addDiamonds(amount,title,message){
 const previous=Number(diamondData.balance)||0;
 const next=Math.max(0,previous+Number(amount));
-const actual=next-previous;if(!actual)return;
-diamondData.balance=next;saveDiamonds();diamondQueue.push({title,message});displayNextDiamondMessage();
+const actual=next-previous;
+if(!actual)return;
+diamondData.balance=next;
+saveDiamonds();
+diamondQueue.push({title,message});
+displayNextDiamondMessage();
 }
+
 function displayNextDiamondMessage(){
-if(document.visibilityState!=="visible"||document.getElementById("setupOverlay").classList.contains("show")||diamondToastTimer||!diamondQueue.length)return;
-const item=diamondQueue.shift();document.getElementById("diamondToastTitle").textContent=item.title;document.getElementById("diamondToastMessage").textContent=item.message;
-const toast=document.getElementById("diamondToast");toast.classList.add("show");
-diamondToastTimer=setTimeout(()=>{toast.classList.remove("show");diamondToastTimer=null;setTimeout(displayNextDiamondMessage,400)},4000);
+if(document.visibilityState!=="visible"||
+document.getElementById("setupOverlay").classList.contains("show")||
+diamondToastTimer||!diamondQueue.length)return;
+
+const item=diamondQueue.shift();
+document.getElementById("diamondToastTitle").textContent=item.title;
+document.getElementById("diamondToastMessage").textContent=item.message;
+const toast=document.getElementById("diamondToast");
+toast.classList.add("show");
+
+diamondToastTimer=setTimeout(()=>{
+toast.classList.remove("show");
+diamondToastTimer=null;
+setTimeout(displayNextDiamondMessage,400);
+},4000);
 }
+
 function initialiseDiamonds(){
 if(!diamondData||typeof diamondData!=="object")diamondData=createDiamondData();
-/* Do not reset an existing balance. */
+
+/* Existing diamond balance is retained. */
 if(!Number.isFinite(Number(diamondData.balance)))diamondData.balance=0;
 diamondData.balance=Math.max(0,Number(diamondData.balance));
-if(diamondData.usageDate!==todayString()){diamondData.usageDate=todayString();diamondData.activeSeconds=0;diamondData.usageRewardDate=""}
+
+if(diamondData.usageDate!==todayString()){
+diamondData.usageDate=todayString();
+diamondData.activeSeconds=0;
+diamondData.usageRewardDate="";
+}
+
 if(!Number.isFinite(diamondData.activeSeconds))diamondData.activeSeconds=0;
 if(!diamondData.lastLoginDate)diamondData.lastLoginDate="";
 if(!diamondData.usageRewardDate)diamondData.usageRewardDate="";
+
 updateDiamondBalance();
+
 if(diamondData.lastLoginDate!==todayString()){
 diamondData.lastLoginDate=todayString();
 addDiamonds(5,"💎 Daily login reward!","You earned 5 diamonds for visiting STUDYTRACK today.");
 }
-saveDiamonds();startActiveUsageTracking();
+
+saveDiamonds();
+startActiveUsageTracking();
 }
+
 function recordUserActivity(){lastActivityTime=Date.now()}
+
 function countActiveUsage(){
 if(document.visibilityState!=="visible"||Date.now()-lastActivityTime>60000)return;
 const today=todayString();
-if(diamondData.usageDate!==today){diamondData.usageDate=today;diamondData.activeSeconds=0;diamondData.usageRewardDate=""}
-if(diamondData.usageRewardDate===today)return;
-diamondData.activeSeconds++;
-if(diamondData.activeSeconds>=600){diamondData.activeSeconds=600;diamondData.usageRewardDate=today;addDiamonds(20,"🏆 Active usage reward!","You earned 20 diamonds for 10 active minutes today.")}
-else if(diamondData.activeSeconds%10===0)saveDiamonds();
+
+if(diamondData.usageDate!==today){
+diamondData.usageDate=today;
+diamondData.activeSeconds=0;
+diamondData.usageRewardDate="";
 }
+
+if(diamondData.usageRewardDate===today)return;
+
+diamondData.activeSeconds++;
+
+if(diamondData.activeSeconds>=600){
+diamondData.activeSeconds=600;
+diamondData.usageRewardDate=today;
+addDiamonds(20,"🏆 Active usage reward!","You earned 20 diamonds for 10 active minutes today.");
+}else if(diamondData.activeSeconds%10===0){
+saveDiamonds();
+}
+}
+
 function startActiveUsageTracking(){
 ["mousemove","mousedown","keydown","scroll","touchstart","click"].forEach(e=>document.addEventListener(e,recordUserActivity,{passive:true}));
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){recordUserActivity();displayNextDiamondMessage()}else saveDiamonds()});
-if(activityTimer)clearInterval(activityTimer);activityTimer=setInterval(countActiveUsage,1000);
+
+document.addEventListener("visibilitychange",()=>{
+if(document.visibilityState==="visible"){
+recordUserActivity();
+displayNextDiamondMessage();
+}else saveDiamonds();
+});
+
+if(activityTimer)clearInterval(activityTimer);
+activityTimer=setInterval(countActiveUsage,1000);
 }
 
-/* =========================================
-   PROFILE
-========================================= */
+/* PROFILE */
 function showSetup(){document.getElementById("setupOverlay").classList.add("show")}
-function hideSetup(){document.getElementById("setupOverlay").classList.remove("show");setTimeout(displayNextDiamondMessage,500)}
-function fillProfileForm(p={}){setupCountry.value=p.country||"India";setupLanguage.value=p.language||"English";setupName.value=p.name||studentName||"";setupClass.value=p.studentClass||"";setupBoard.value=p.board||""}
-function editProfile(){fillProfileForm(studentProfile||{name:studentName});setupHeading.textContent="Edit Your Profile";setupDescription.textContent="Update your student information.";setupSaveButton.textContent="SAVE CHANGES";showSetup()}
+function hideSetup(){
+document.getElementById("setupOverlay").classList.remove("show");
+setTimeout(displayNextDiamondMessage,500);
+}
+
+function fillProfileForm(p={}){
+setupCountry.value=p.country||"India";
+setupLanguage.value=p.language||"English";
+setupName.value=p.name||studentName||"";
+setupClass.value=p.studentClass||"";
+setupBoard.value=p.board||"";
+}
+
+function editProfile(){
+fillProfileForm(studentProfile||{name:studentName});
+setupHeading.textContent="Edit Your Profile";
+setupDescription.textContent="Update your student information.";
+setupSaveButton.textContent="SAVE CHANGES";
+showSetup();
+}
+
 function saveStudentProfile(e){
-e.preventDefault();const country=setupCountry.value,language=setupLanguage.value,name=setupName.value.trim(),studentClass=setupClass.value,board=setupBoard.value;
-if(!country||!language||!name||!studentClass||!board)return alert("Please complete all profile fields.");
-studentProfile={country,language,name,studentClass,board};studentName=name;
-localStorage.setItem(PROFILE_KEY,JSON.stringify(studentProfile));localStorage.setItem(NAME_KEY,studentName);
-updateProfile();hideSetup();
+e.preventDefault();
+
+const country=setupCountry.value;
+const language=setupLanguage.value;
+const name=setupName.value.trim();
+const studentClass=setupClass.value;
+const board=setupBoard.value;
+
+if(!country||!language||!name||!studentClass||!board){
+return alert("Please complete all profile fields.");
 }
+
+studentProfile={country,language,name,studentClass,board};
+studentName=name;
+
+localStorage.setItem(PROFILE_KEY,JSON.stringify(studentProfile));
+localStorage.setItem(NAME_KEY,studentName);
+
+updateProfile();
+hideSetup();
+
+if(document.getElementById("aiClass"))aiClass.value=studentClass;
+if(document.getElementById("aiBoard"))aiBoard.value=board;
+if(document.getElementById("aiLanguage"))aiLanguage.value=language;
+}
+
 function checkFirstVisit(){
-if(studentProfile&&studentProfile.name){studentName=studentProfile.name;updateProfile();setTimeout(displayNextDiamondMessage,700);return}
-fillProfileForm({name:localStorage.getItem(NAME_KEY)||""});setupHeading.textContent="Welcome! 👋";setupDescription.textContent="Let's set up your student profile.";setupSaveButton.textContent="SAVE";showSetup();
+if(studentProfile&&studentProfile.name){
+studentName=studentProfile.name;
+updateProfile();
+setTimeout(displayNextDiamondMessage,700);
+return;
 }
-function updateProfile(){profileName.textContent=studentName;avatar.textContent=(studentName.trim()[0]||"S").toUpperCase()}
 
-/* =========================================
-   NAVIGATION
-========================================= */
-const pageLabels={dashboard:"Dashboard",planner:"Study Planner",subjects:"My Subjects",chapters:"Custom Chapters",tests:"Test Tracker",intelligence:"Study Intelligence",tutor:"STUDYTRACK AI Tutor",about:"About StudyTrack"};
+fillProfileForm({name:localStorage.getItem(NAME_KEY)||""});
+setupHeading.textContent="Welcome! 👋";
+setupDescription.textContent="Let's set up your student profile.";
+setupSaveButton.textContent="SAVE";
+showSetup();
+}
+
+function updateProfile(){
+profileName.textContent=studentName;
+avatar.textContent=(studentName.trim()[0]||"S").toUpperCase();
+}
+
+/* NAVIGATION */
+const pageLabels={
+dashboard:"Dashboard",
+planner:"Study Planner",
+subjects:"My Subjects",
+chapters:"Custom Chapters",
+tests:"Test Tracker",
+intelligence:"Study Intelligence",
+about:"About StudyTrack"
+};
+
 function showPage(name,button){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active-page"));document.getElementById(name).classList.add("active-page");
-document.querySelectorAll(".nav-link").forEach(b=>b.classList.remove("active"));
-if(button)button.classList.add("active");else{const b=[...document.querySelectorAll(".nav-link")].find(x=>x.getAttribute("onclick")?.includes("'"+name+"'"));if(b)b.classList.add("active")}
-breadcrumb.textContent="Workspace / "+pageLabels[name];sidebar.classList.remove("open");
-if(name==="dashboard")renderDashboard();if(name==="intelligence")renderIntelligence();if(name==="planner")renderTasks();if(name==="subjects")renderSubjects();if(name==="chapters")renderManageChapters();if(name==="tests")renderTests();
-}
-function toggleMenu(){sidebar.classList.toggle("open")}
-function openProPanel(){proOverlay.classList.add("show");proDrawer.classList.add("show");document.body.style.overflow="hidden"}
-function closeProPanel(){proOverlay.classList.remove("show");proDrawer.classList.remove("show");document.body.style.overflow=""}
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeProPanel()});
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active-page"));
+document.getElementById(name).classList.add("active-page");
 
-/* =========================================
-   SUBJECTS AND CHAPTERS
-========================================= */
-function subjectPercent(s){return s.chapters.length?Math.round(s.chapters.filter(c=>c.done).length/s.chapters.length*100):0}
+document.querySelectorAll(".nav-link").forEach(b=>b.classList.remove("active"));
+
+if(button)button.classList.add("active");
+else{
+const b=[...document.querySelectorAll(".nav-link")].find(x=>x.getAttribute("onclick")?.includes("'"+name+"'"));
+if(b)b.classList.add("active");
+}
+
+breadcrumb.textContent="Workspace / "+pageLabels[name];
+sidebar.classList.remove("open");
+
+if(name==="dashboard")renderDashboard();
+if(name==="intelligence")renderIntelligence();
+if(name==="planner")renderTasks();
+if(name==="subjects")renderSubjects();
+if(name==="chapters")renderManageChapters();
+if(name==="tests")renderTests();
+}
+
+function toggleMenu(){sidebar.classList.toggle("open")}
+
+function openProPanel(){
+updateDiamondBalance();
+proOverlay.classList.add("show");
+proDrawer.classList.add("show");
+document.body.style.overflow="hidden";
+}
+
+function closeProPanel(){
+proOverlay.classList.remove("show");
+proDrawer.classList.remove("show");
+document.body.style.overflow="";
+}
+
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape")closeProPanel();
+});
+
+/* SUBJECTS AND CHAPTERS */
+function subjectPercent(s){
+return s.chapters.length?Math.round(s.chapters.filter(c=>c.done).length/s.chapters.length*100):0;
+}
+
 function renderSubjectCard(s,i){
-const done=s.chapters.filter(c=>c.done).length,p=subjectPercent(s);
-return `<div class="subject-card"><div class="subject-icon">${escapeHTML(s.icon)}</div><h3>${escapeHTML(s.name)}</h3><p>${done} of ${s.chapters.length} chapters completed</p><div class="progress-track"><div class="progress-fill" style="width:${p}%"></div></div><p><strong>${p}% complete</strong></p><div class="chapter-list">${s.chapters.length?s.chapters.map((c,ci)=>`<label class="chapter ${c.done?"done":""}"><input type="checkbox" ${c.done?"checked":""} onchange="toggleChapter(${i},${ci},this.checked)"><span>${escapeHTML(c.name)}</span></label>`).join(""):'<p class="muted">No chapters added yet.</p>'}</div></div>`;
+const done=s.chapters.filter(c=>c.done).length;
+const p=subjectPercent(s);
+
+return `<div class="subject-card">
+<div class="subject-icon">${escapeHTML(s.icon)}</div>
+<h3>${escapeHTML(s.name)}</h3>
+<p>${done} of ${s.chapters.length} chapters completed</p>
+<div class="progress-track"><div class="progress-fill" style="width:${p}%"></div></div>
+<p><strong>${p}% complete</strong></p>
+<div class="chapter-list">
+${s.chapters.length?s.chapters.map((c,ci)=>`
+<label class="chapter ${c.done?"done":""}">
+<input type="checkbox" ${c.done?"checked":""} onchange="toggleChapter(${i},${ci},this.checked)">
+<span>${escapeHTML(c.name)}</span>
+</label>`).join(""):'<p class="muted">No chapters added yet.</p>'}
+</div>
+</div>`;
 }
-function renderSubjects(){subjectCards.innerHTML=subjectData.map(renderSubjectCard).join("");renderRemoveSubjectOptions()}
-function renderDashboardSubjects(){dashboardSubjects.innerHTML=subjectData.map(renderSubjectCard).join("")}
+
+function renderSubjects(){
+subjectCards.innerHTML=subjectData.map(renderSubjectCard).join("");
+renderRemoveSubjectOptions();
+}
+
+function renderDashboardSubjects(){
+dashboardSubjects.innerHTML=subjectData.map(renderSubjectCard).join("");
+}
+
 function renderDashboard(){
-const s=getChapterStats();totalChapters.textContent=s.total;completedChapters.textContent=s.done;overallPercent.textContent=s.percent+"%";progressLabel.textContent=s.percent+"% completed";overallBar.style.width=s.percent+"%";renderDashboardSubjects();updateReadiness();
+const s=getChapterStats();
+totalChapters.textContent=s.total;
+completedChapters.textContent=s.done;
+overallPercent.textContent=s.percent+"%";
+progressLabel.textContent=s.percent+"% completed";
+overallBar.style.width=s.percent+"%";
+renderDashboardSubjects();
+updateReadiness();
 }
+
+/*
+ONE-TIME CHAPTER REWARD:
+- Completing an unrewarded chapter grants +5.
+- Unchecking never deducts diamonds.
+- Rechecking a rewarded chapter grants nothing.
+- The reward marker is saved with chapter data.
+*/
 function toggleChapter(si,ci,checked){
-const c=subjectData[si]?.chapters[ci];if(!c||!!c.done===checked)return;
-c.done=checked;saveAll();
-if(checked)addDiamonds(5,"📚 Chapter completed!","You earned 5 diamonds for completing "+c.name+".");
-else addDiamonds(-5,"📖 Chapter uncompleted","5 diamonds have been deducted for uncompleting "+c.name+".");
-renderAll();renderSubjects();renderManageChapters();
+const c=subjectData[si]?.chapters[ci];
+if(!c||!!c.done===checked)return;
+
+c.done=checked;
+
+if(checked&&!c.diamondRewarded){
+c.diamondRewarded=true;
+addDiamonds(5,"📚 Chapter completed!","You earned 5 diamonds for completing "+c.name+".");
 }
+
+saveAll();
+renderAll();
+renderSubjects();
+renderManageChapters();
+}
+
 function renderManageChapters(){
-manageChapters.innerHTML=subjectData.map((s,si)=>`<div class="manage-chapter"><h3 style="font-size:13px;margin-bottom:9px">${escapeHTML(s.icon)} ${escapeHTML(s.name)}</h3>${s.chapters.map((c,ci)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #e7edff"><span style="font-size:11px">${escapeHTML(c.name)} ${c.done?"✅":""}</span><button class="btn danger-btn" onclick="deleteChapter(${si},${ci})">Delete</button></div>`).join("")}${!s.chapters.length?'<p class="muted">No chapters added yet.</p>':""}</div>`).join("");
+manageChapters.innerHTML=subjectData.map((s,si)=>`
+<div class="manage-chapter">
+<h3 style="font-size:13px;margin-bottom:9px">${escapeHTML(s.icon)} ${escapeHTML(s.name)}</h3>
+${s.chapters.map((c,ci)=>`
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #e7edff">
+<span style="font-size:11px">${escapeHTML(c.name)} ${c.done?"✅":""}</span>
+<button class="btn danger-btn" onclick="deleteChapter(${si},${ci})">Delete</button>
+</div>`).join("")}
+${!s.chapters.length?'<p class="muted">No chapters added yet.</p>':""}
+</div>`).join("");
 }
+
 function addChapter(){
-const si=Number(chapterSubject.value);if(!subjectData[si])return alert("Please choose a subject.");
-let highest=0;subjectData[si].chapters.forEach(c=>{const m=String(c.name).match(/^Chapter\s+(\d+)$/i);if(m)highest=Math.max(highest,Number(m[1]))});
-subjectData[si].chapters.push({name:"Chapter "+(highest+1),done:false});saveAll();refreshSubjectViews();chapterSubject.value=String(si);
+const si=Number(chapterSubject.value);
+if(!subjectData[si])return alert("Please choose a subject.");
+
+let highest=0;
+subjectData[si].chapters.forEach(c=>{
+const m=String(c.name).match(/^Chapter\s+(\d+)$/i);
+if(m)highest=Math.max(highest,Number(m[1]));
+});
+
+subjectData[si].chapters.push({name:"Chapter "+(highest+1),done:false,diamondRewarded:false});
+saveAll();
+refreshSubjectViews();
+chapterSubject.value=String(si);
 }
-function deleteChapter(si,ci){if(!confirm("Delete this chapter?"))return;subjectData[si].chapters.splice(ci,1);saveAll();refreshSubjectViews()}
+
+function deleteChapter(si,ci){
+if(!confirm("Delete this chapter?"))return;
+subjectData[si].chapters.splice(ci,1);
+saveAll();
+refreshSubjectViews();
+}
+
 function fillSubjectSelects(){
 ["taskSubject","chapterSubject","testSubject"].forEach(id=>{
-const el=document.getElementById(id),oldName=subjectData[Number(el.value)]?.name;
+const el=document.getElementById(id);
+const oldName=subjectData[Number(el.value)]?.name;
+
 el.innerHTML=subjectData.map((s,i)=>`<option value="${i}">${escapeHTML(s.name)}</option>`).join("");
-const idx=subjectData.findIndex(s=>s.name===oldName);if(idx>=0)el.value=String(idx);
+
+const idx=subjectData.findIndex(s=>s.name===oldName);
+if(idx>=0)el.value=String(idx);
 });
 }
+
 function addSubject(){
-const name=newSubjectName.value.trim(),icon=newSubjectIcon.value;if(!name)return alert("Please enter a subject name.");
-if(subjectData.some(s=>s.name.toLowerCase()===name.toLowerCase()))return alert("This subject already exists.");
-subjectData.push({name,icon,chapters:[]});newSubjectName.value="";saveAll();refreshSubjectViews();alert("Subject added!");
+const name=newSubjectName.value.trim();
+const icon=newSubjectIcon.value;
+
+if(!name)return alert("Please enter a subject name.");
+if(subjectData.some(s=>s.name.toLowerCase()===name.toLowerCase())){
+return alert("This subject already exists.");
 }
-function renderRemoveSubjectOptions(){removeSubjectSelect.innerHTML=subjectData.map((s,i)=>`<option value="${i}">${escapeHTML(s.icon)} ${escapeHTML(s.name)}</option>`).join("")}
+
+subjectData.push({name,icon,chapters:[]});
+newSubjectName.value="";
+saveAll();
+refreshSubjectViews();
+alert("Subject added!");
+}
+
+function renderRemoveSubjectOptions(){
+removeSubjectSelect.innerHTML=subjectData.map((s,i)=>`<option value="${i}">${escapeHTML(s.icon)} ${escapeHTML(s.name)}</option>`).join("");
+}
+
 function removeSubject(){
 if(subjectData.length<=1)return alert("You must keep at least one subject.");
-const i=Number(removeSubjectSelect.value),s=subjectData[i];if(!s)return alert("Select a valid subject.");
-if(!confirm('Remove "'+s.name+'" and its chapter progress?'))return;
-subjectData.splice(i,1);saveAll();refreshSubjectViews();alert("Subject removed.");
-}
-function refreshSubjectViews(){fillSubjectSelects();renderAll();renderSubjects();renderManageChapters()}
 
-/* =========================================
-   STUDY PLANNER
-========================================= */
-function addTask(){
-const name=taskName.value.trim(),si=Number(taskSubject.value),date=taskDate.value;
-if(!name||!date)return alert("Enter a task name and due date.");if(!subjectData[si])return alert("Choose a subject.");
-tasks.push({id:Date.now()+Math.random(),name,subject:subjectData[si].name,date,done:false,completedDate:null});taskName.value="";taskDate.value="";saveAll();renderTasks();renderIntelligence();
+const i=Number(removeSubjectSelect.value);
+const s=subjectData[i];
+
+if(!s)return alert("Select a valid subject.");
+if(!confirm('Remove "'+s.name+'" and its chapter progress?'))return;
+
+subjectData.splice(i,1);
+saveAll();
+refreshSubjectViews();
+alert("Subject removed.");
 }
-function toggleTask(id,checked){const t=tasks.find(x=>x.id===id);if(!t)return;t.done=checked;t.completedDate=checked?todayString():null;saveAll();renderTasks();renderIntelligence()}
-function deleteTask(id){tasks=tasks.filter(t=>t.id!==id);saveAll();renderTasks();renderIntelligence()}
-function taskStatus(t){if(t.done)return["Completed","status-done"];if(t.date<todayString())return["Overdue","status-overdue"];if(t.date===todayString())return["Due today","status-today"];return["Upcoming","status-upcoming"]}
-function taskHTML(t){const st=taskStatus(t);return `<div class="task-item ${t.done?"completed":""}"><div><h4>${escapeHTML(t.name)}</h4><p>${escapeHTML(t.subject)} · ${escapeHTML(t.date)}</p><span class="status ${st[1]}">${st[0]}</span></div><div class="task-actions"><label style="font-size:10px"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${t.id},this.checked)"> Done</label><button class="danger-btn" onclick="deleteTask(${t.id})">Delete</button></div></div>`}
+
+function refreshSubjectViews(){
+fillSubjectSelects();
+renderAll();
+renderSubjects();
+renderManageChapters();
+}
+
+/* STUDY PLANNER */
+function addTask(){
+const name=taskName.value.trim();
+const si=Number(taskSubject.value);
+const date=taskDate.value;
+
+if(!name||!date)return alert("Enter a task name and due date.");
+if(!subjectData[si])return alert("Choose a subject.");
+
+tasks.push({
+id:Date.now()+Math.random(),
+name,
+subject:subjectData[si].name,
+date,
+done:false,
+completedDate:null
+});
+
+taskName.value="";
+taskDate.value="";
+saveAll();
+renderTasks();
+renderIntelligence();
+}
+
+function toggleTask(id,checked){
+const t=tasks.find(x=>x.id===id);
+if(!t)return;
+t.done=checked;
+t.completedDate=checked?todayString():null;
+saveAll();
+renderTasks();
+renderIntelligence();
+}
+
+function deleteTask(id){
+tasks=tasks.filter(t=>t.id!==id);
+saveAll();
+renderTasks();
+renderIntelligence();
+}
+
+function taskStatus(t){
+if(t.done)return["Completed","status-done"];
+if(t.date<todayString())return["Overdue","status-overdue"];
+if(t.date===todayString())return["Due today","status-today"];
+return["Upcoming","status-upcoming"];
+}
+
+function taskHTML(t){
+const st=taskStatus(t);
+return `<div class="task-item ${t.done?"completed":""}">
+<div>
+<h4>${escapeHTML(t.name)}</h4>
+<p>${escapeHTML(t.subject)} · ${escapeHTML(t.date)}</p>
+<span class="status ${st[1]}">${st[0]}</span>
+</div>
+<div class="task-actions">
+<label style="font-size:10px"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${t.id},this.checked)"> Done</label>
+<button class="danger-btn" onclick="deleteTask(${t.id})">Delete</button>
+</div>
+</div>`;
+}
+
 function renderTasks(){
-const pending=tasks.filter(t=>!t.done).sort((a,b)=>a.date.localeCompare(b.date)),completed=tasks.filter(t=>t.done);
-const today=tasks.filter(t=>t.date===todayString()),done=today.filter(t=>t.done).length,p=today.length?Math.round(done/today.length*100):0;
-todayCount.textContent=today.length;doneToday.textContent=done;dailyPercent.textContent=p+"%";dailyBar.style.width=p+"%";pendingCount.textContent=pending.length+" tasks";
+const pending=tasks.filter(t=>!t.done).sort((a,b)=>a.date.localeCompare(b.date));
+const completed=tasks.filter(t=>t.done);
+const today=tasks.filter(t=>t.date===todayString());
+const done=today.filter(t=>t.done).length;
+const p=today.length?Math.round(done/today.length*100):0;
+
+todayCount.textContent=today.length;
+doneToday.textContent=done;
+dailyPercent.textContent=p+"%";
+dailyBar.style.width=p+"%";
+pendingCount.textContent=pending.length+" tasks";
+
 pendingTasks.innerHTML=pending.length?pending.map(taskHTML).join(""):'<div class="empty">No pending tasks. Great work!</div>';
 completedTasks.innerHTML=completed.length?completed.map(taskHTML).join(""):'<div class="empty">Your completed tasks will appear here.</div>';
 }
+
 function rescueTasks(){
 const overdue=tasks.filter(t=>!t.done&&t.date<todayString()).sort((a,b)=>a.date.localeCompare(b.date));
-if(!overdue.length){rescueMessage.textContent="🎉 No overdue tasks found.";return}
-overdue.forEach((t,i)=>{const d=new Date();d.setDate(d.getDate()+i);t.date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`});
-saveAll();renderTasks();rescueMessage.textContent="✅ Rescheduled "+overdue.length+" overdue task(s).";
+
+if(!overdue.length){
+rescueMessage.textContent="🎉 No overdue tasks found.";
+return;
 }
 
-/* =========================================
-   TEST TRACKER
-========================================= */
+overdue.forEach((t,i)=>{
+const d=new Date();
+d.setDate(d.getDate()+i);
+t.date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+});
+
+saveAll();
+renderTasks();
+rescueMessage.textContent="✅ Rescheduled "+overdue.length+" overdue task(s).";
+}
+
+/* TEST TRACKER */
 function addTest(){
-const name=testName.value.trim(),si=Number(testSubject.value),marks=Number(testMarks.value),max=Number(maxMarks.value);
-if(!name||!Number.isFinite(marks)||!Number.isFinite(max)||max<=0||marks<0||marks>max)return alert("Enter a test name and valid marks.");
+const name=testName.value.trim();
+const si=Number(testSubject.value);
+const marks=Number(testMarks.value);
+const max=Number(maxMarks.value);
+
+if(!name||!Number.isFinite(marks)||!Number.isFinite(max)||max<=0||marks<0||marks>max){
+return alert("Enter a test name and valid marks.");
+}
 if(!subjectData[si])return alert("Choose a subject.");
-tests.push({id:Date.now()+Math.random(),name,subject:subjectData[si].name,marks,max});
-["testName","testMarks","maxMarks"].forEach(id=>document.getElementById(id).value="");saveAll();renderTests();renderIntelligence();
+
+tests.push({
+id:Date.now()+Math.random(),
+name,
+subject:subjectData[si].name,
+marks,
+max
+});
+
+["testName","testMarks","maxMarks"].forEach(id=>document.getElementById(id).value="");
+saveAll();
+renderTests();
+renderIntelligence();
 }
-function deleteTest(id){tests=tests.filter(t=>t.id!==id);saveAll();renderTests();renderIntelligence()}
+
+function deleteTest(id){
+tests=tests.filter(t=>t.id!==id);
+saveAll();
+renderTests();
+renderIntelligence();
+}
+
 function renderTests(){
-const avg=getAverage(),best=tests.length?Math.max(...tests.map(t=>t.marks/t.max*100)):0;
-testCount.textContent=tests.length;average.textContent=avg.toFixed(1)+"%";bestScore.textContent=best.toFixed(1)+"%";
-testHistory.innerHTML=tests.length?[...tests].reverse().map(t=>`<div class="result"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><strong style="font-size:12px">${escapeHTML(t.name)}</strong><p class="muted">${escapeHTML(t.subject)} · ${t.marks}/${t.max} marks</p></div><div style="text-align:right"><strong style="color:#6d4be8">${(t.marks/t.max*100).toFixed(1)}%</strong><br><button class="btn danger-btn" style="margin-top:6px" onclick="deleteTest(${t.id})">Delete</button></div></div></div>`).join(""):'<div class="empty">No test results recorded yet.</div>';
+const avg=getAverage();
+const best=tests.length?Math.max(...tests.map(t=>t.marks/t.max*100)):0;
+
+testCount.textContent=tests.length;
+average.textContent=avg.toFixed(1)+"%";
+bestScore.textContent=best.toFixed(1)+"%";
+
+testHistory.innerHTML=tests.length?[...tests].reverse().map(t=>`
+<div class="result">
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+<div>
+<strong style="font-size:12px">${escapeHTML(t.name)}</strong>
+<p class="muted">${escapeHTML(t.subject)} · ${t.marks}/${t.max} marks</p>
+</div>
+<div style="text-align:right">
+<strong style="color:#6d4be8">${(t.marks/t.max*100).toFixed(1)}%</strong><br>
+<button class="btn danger-btn" style="margin-top:6px" onclick="deleteTest(${t.id})">Delete</button>
+</div>
+</div>
+</div>`).join(""):'<div class="empty">No test results recorded yet.</div>';
 }
+
 function updateReadiness(){
-const s=getChapterStats(),avg=getAverage(),r=tests.length?Math.min(100,Math.round(s.percent*.7+avg*.3)):Math.round(s.percent*.7);
-readinessScore.textContent=r+"%";readinessBar.style.width=r+"%";readinessText.textContent=tests.length?"Based on chapter completion (70%) and recorded test average (30%). This is a planning indicator, not an exam prediction.":"Based on chapter completion. Add tests to include your test performance.";
+const s=getChapterStats();
+const avg=getAverage();
+const r=tests.length?Math.min(100,Math.round(s.percent*.7+avg*.3)):Math.round(s.percent*.7);
+
+readinessScore.textContent=r+"%";
+readinessBar.style.width=r+"%";
+readinessText.textContent=tests.length
+?"Based on chapter completion (70%) and recorded test average (30%). This is a planning indicator, not an exam prediction."
+:"Based on chapter completion. Add tests to include your test performance.";
 }
 
-/* =========================================
-   STUDY INTELLIGENCE
-========================================= */
+/* STUDY INTELLIGENCE */
 function renderIntelligence(){
-const s=getChapterStats(),avg=getAverage();dnaCompletion.textContent=s.percent+"%";dnaAverage.textContent=avg.toFixed(1)+"%";dnaRemaining.textContent=s.remaining;dnaTasks.textContent=tasks.filter(t=>t.done).length;
-focusAreas.innerHTML=[...subjectData].sort((a,b)=>subjectPercent(a)-subjectPercent(b)).map(x=>`<div class="manage-chapter"><div style="display:flex;justify-content:space-between"><strong style="font-size:11px">${escapeHTML(x.icon)} ${escapeHTML(x.name)}</strong><strong style="font-size:11px;color:#5749d5">${subjectPercent(x)}%</strong></div><div class="progress-track"><div class="progress-fill" style="width:${subjectPercent(x)}%"></div></div><p class="muted">${x.chapters.filter(c=>!c.done).length} chapter(s) remaining</p></div>`).join("");
-knowledgeTree.innerHTML=subjectData.map(x=>{let next=false;return `<div class="tree-subject"><h4>${escapeHTML(x.icon)} ${escapeHTML(x.name)}</h4><div class="tree-nodes">${x.chapters.map(c=>{let cls="tree-node";if(c.done)cls+=" unlocked";else if(!next){cls+=" current";next=true}return `<span class="${cls}">${escapeHTML(c.name)}</span>`}).join("")||'<span class="muted">No chapters added</span>'}</div></div>`}).join("");
+const s=getChapterStats();
+const avg=getAverage();
+
+dnaCompletion.textContent=s.percent+"%";
+dnaAverage.textContent=avg.toFixed(1)+"%";
+dnaRemaining.textContent=s.remaining;
+dnaTasks.textContent=tasks.filter(t=>t.done).length;
+
+focusAreas.innerHTML=[...subjectData].sort((a,b)=>subjectPercent(a)-subjectPercent(b)).map(x=>`
+<div class="manage-chapter">
+<div style="display:flex;justify-content:space-between">
+<strong style="font-size:11px">${escapeHTML(x.icon)} ${escapeHTML(x.name)}</strong>
+<strong style="font-size:11px;color:#5749d5">${subjectPercent(x)}%</strong>
+</div>
+<div class="progress-track"><div class="progress-fill" style="width:${subjectPercent(x)}%"></div></div>
+<p class="muted">${x.chapters.filter(c=>!c.done).length} chapter(s) remaining</p>
+</div>`).join("");
+
+knowledgeTree.innerHTML=subjectData.map(x=>{
+let next=false;
+return `<div class="tree-subject">
+<h4>${escapeHTML(x.icon)} ${escapeHTML(x.name)}</h4>
+<div class="tree-nodes">
+${x.chapters.map(c=>{
+let cls="tree-node";
+if(c.done)cls+=" unlocked";
+else if(!next){cls+=" current";next=true}
+return `<span class="${cls}">${escapeHTML(c.name)}</span>`;
+}).join("")||'<span class="muted">No chapters added</span>'}
+</div>
+</div>`;
+}).join("");
 }
+
 function simulateFuture(){
-const per=Number(chaptersPerWeek.value),remaining=getChapterStats().remaining;if(!Number.isFinite(per)||per<1)return alert("Enter at least 1 chapter per week.");
-const weeks=Math.ceil(remaining/per),d=new Date();d.setDate(d.getDate()+weeks*7);
-simResult.innerHTML=`<h3>✨ Your Future Study Scenario</h3><p><strong>Remaining chapters:</strong> ${remaining}<br><strong>Weekly target:</strong> ${per}<br><strong>Estimated time:</strong> ${weeks} week(s)<br><strong>Estimated finish:</strong> ${remaining?d.toLocaleDateString():"Already complete"}<br><br>This is a mathematical estimate, not a guarantee.</p>`;
+const per=Number(chaptersPerWeek.value);
+const remaining=getChapterStats().remaining;
+
+if(!Number.isFinite(per)||per<1)return alert("Enter at least 1 chapter per week.");
+
+const weeks=Math.ceil(remaining/per);
+const d=new Date();
+d.setDate(d.getDate()+weeks*7);
+
+simResult.innerHTML=`<h3>✨ Your Future Study Scenario</h3>
+<p>
+<strong>Remaining chapters:</strong> ${remaining}<br>
+<strong>Weekly target:</strong> ${per}<br>
+<strong>Estimated time:</strong> ${weeks} week(s)<br>
+<strong>Estimated finish:</strong> ${remaining?d.toLocaleDateString():"Already complete"}<br><br>
+This is a mathematical estimate, not a guarantee.
+</p>`;
 }
-function renderAll(){renderDashboard();renderTasks();renderTests();renderIntelligence()}
+
+function renderAll(){
+renderDashboard();
+renderTasks();
+renderTests();
+renderIntelligence();
+}
 
 /* =========================================
-   AI TUTOR FRONTEND
-   Secure backend endpoint is configured here.
-   Never put an API key in this public file.
+   STUDYTRACK AI FRONTEND
+   Never place an AI API key in this file.
 ========================================= */
+
+/*
+IMPORTANT:
+The AI interface is now inside STUDYTRACK PRO.
+For actual AI responses, deploy a secure backend
+and replace the placeholder URL below.
+*/
 const AI_API_URL="PASTE_YOUR_SECURE_BACKEND_URL_HERE";
+
 let aiHistory=[];
+
 function setAITool(tool,button){
-["chat","solver","quiz","evaluate"].forEach(x=>document.getElementById("ai-"+x+"-tool").style.display=x===tool?"block":"none");
-document.querySelectorAll(".ai-tab").forEach(x=>x.classList.remove("active"));button.classList.add("active");
+["chat","solver","quiz","evaluate"].forEach(x=>{
+const panel=document.getElementById("ai-"+x+"-tool");
+panel.classList.toggle("active",x===tool);
+});
+
+document.querySelectorAll(".pro-ai-sidebar .ai-tab").forEach(x=>x.classList.remove("active"));
+button.classList.add("active");
 aiStatus.textContent="";
 }
+
 function getAIContext(){
-return{class:aiClass.value,subject:aiSubject.value,board:aiBoard.value,language:aiLanguage.value};
+return{
+class:aiClass.value,
+subject:aiSubject.value,
+board:aiBoard.value,
+language:aiLanguage.value
+};
 }
+
 function appendChat(role,message){
-const el=document.createElement("div");el.className="ai-message "+role;el.textContent=message;aiChatLog.appendChild(el);aiChatLog.scrollTop=aiChatLog.scrollHeight;
+const el=document.createElement("div");
+el.className="ai-message "+role;
+el.textContent=message;
+aiChatLog.appendChild(el);
+aiChatLog.scrollTop=aiChatLog.scrollHeight;
 }
+
 async function callTutor(payload){
-if(!AI_API_URL||AI_API_URL.includes("PASTE_YOUR"))throw new Error("The secure AI backend is not connected yet. We need to deploy the backend and add its URL to AI_API_URL.");
-const response=await fetch(AI_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...payload,context:getAIContext()})});
-let data;try{data=await response.json()}catch(e){throw new Error("The AI service returned an unreadable response.")}
-if(!response.ok)throw new Error(data.error||"The AI service request failed.");
-if(typeof data.answer!=="string")throw new Error("The AI service response did not contain an answer.");
+if(!AI_API_URL||AI_API_URL.includes("PASTE_YOUR")){
+throw new Error("The secure AI backend is not connected yet. We need to deploy the backend and add its URL to AI_API_URL.");
+}
+
+const response=await fetch(AI_API_URL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({...payload,context:getAIContext()})
+});
+
+let data;
+
+try{
+data=await response.json();
+}catch(e){
+throw new Error("The AI service returned an unreadable response.");
+}
+
+if(!response.ok){
+throw new Error(data.error||"The AI service request failed.");
+}
+
+if(typeof data.answer!=="string"){
+throw new Error("The AI service response did not contain an answer.");
+}
+
 return data.answer;
 }
+
 async function sendAI(tool){
-const status=document.getElementById("aiStatus");status.textContent="Connecting to your AI Tutor...";
+const status=document.getElementById("aiStatus");
+status.textContent="Connecting to your AI Tutor...";
+
 let payload={tool};
+
 if(tool==="chat"){
-const q=aiChatInput.value.trim();if(!q)return alert("Enter your question first.");
-appendChat("user",q);aiChatInput.value="";payload.message=q;payload.history=aiHistory.slice(-12);
+const q=aiChatInput.value.trim();
+if(!q)return alert("Enter your question first.");
+
+appendChat("user",q);
+aiChatInput.value="";
+payload.message=q;
+payload.history=aiHistory.slice(-12);
+
 }else if(tool==="solver"){
-const q=aiSolverInput.value.trim();if(!q)return alert("Enter a problem first.");payload.question=q;aiSolverOutput.textContent="Working on your solution...";
+const q=aiSolverInput.value.trim();
+if(!q)return alert("Enter a problem first.");
+
+payload.question=q;
+aiSolverOutput.textContent="Working on your solution...";
+
 }else if(tool==="quiz"){
-const topic=aiQuizTopic.value.trim();if(!topic)return alert("Enter a topic or chapter.");
-payload.topic=topic;payload.count=Number(aiQuizCount.value);payload.difficulty=aiQuizDifficulty.value;payload.questionType=aiQuizType.value;aiQuizOutput.textContent="Generating your quiz...";
+const topic=aiQuizTopic.value.trim();
+if(!topic)return alert("Enter a topic or chapter.");
+
+payload.topic=topic;
+payload.count=Number(aiQuizCount.value);
+payload.difficulty=aiQuizDifficulty.value;
+payload.questionType=aiQuizType.value;
+aiQuizOutput.textContent="Generating your quiz...";
+
 }else if(tool==="evaluate"){
-const question=aiEvalQuestion.value.trim(),answer=aiEvalAnswer.value.trim(),marks=Number(aiEvalMarks.value);
-if(!question||!answer||!Number.isFinite(marks)||marks<1)return alert("Enter the question, your answer and valid maximum marks.");
-payload.question=question;payload.studentAnswer=answer;payload.maxMarks=marks;aiEvalOutput.textContent="Evaluating your answer...";
+const question=aiEvalQuestion.value.trim();
+const answer=aiEvalAnswer.value.trim();
+const marks=Number(aiEvalMarks.value);
+
+if(!question||!answer||!Number.isFinite(marks)||marks<1){
+return alert("Enter the question, your answer and valid maximum marks.");
 }
-const buttons=[...document.querySelectorAll("#tutor button")];buttons.forEach(b=>b.disabled=true);
+
+payload.question=question;
+payload.studentAnswer=answer;
+payload.maxMarks=marks;
+aiEvalOutput.textContent="Evaluating your answer...";
+}
+
+const buttons=[...document.querySelectorAll("#proDrawer button")];
+buttons.forEach(b=>b.disabled=true);
+
 try{
 const answer=await callTutor(payload);
-if(tool==="chat"){appendChat("assistant",answer);aiHistory.push({role:"user",content:payload.message},{role:"assistant",content:answer});}
+
+if(tool==="chat"){
+appendChat("assistant",answer);
+aiHistory.push(
+{role:"user",content:payload.message},
+{role:"assistant",content:answer}
+);
+}
+
 if(tool==="solver")aiSolverOutput.textContent=answer;
 if(tool==="quiz")aiQuizOutput.textContent=answer;
 if(tool==="evaluate")aiEvalOutput.textContent=answer;
+
 status.textContent="Response received. Check the answer and verify important details with your learning materials.";
+
 }catch(err){
 status.textContent=err.message;
+
 if(tool==="chat")appendChat("assistant","AI connection unavailable: "+err.message);
 if(tool==="solver")aiSolverOutput.textContent=err.message;
 if(tool==="quiz")aiQuizOutput.textContent=err.message;
 if(tool==="evaluate")aiEvalOutput.textContent=err.message;
-}finally{buttons.forEach(b=>b.disabled=false)}
+
+}finally{
+buttons.forEach(b=>b.disabled=false);
 }
 
-/* =========================================
-   STARTUP
-========================================= */
+/* Keep the close button and Pro controls usable after requests. */
+}
+
+/* STARTUP */
 function init(){
 setupForm.addEventListener("submit",saveStudentProfile);
-fillSubjectSelects();renderAll();renderSubjects();renderManageChapters();
+
+fillSubjectSelects();
+renderAll();
+renderSubjects();
+renderManageChapters();
+
 taskDate.min=todayString();
+
 if(studentProfile?.studentClass)aiClass.value=studentProfile.studentClass;
 if(studentProfile?.board)aiBoard.value=studentProfile.board;
 if(studentProfile?.language)aiLanguage.value=studentProfile.language;
-initialiseDiamonds();checkFirstVisit();
+
+initialiseDiamonds();
+checkFirstVisit();
 }
+
 init();
 </script>
 </body>
