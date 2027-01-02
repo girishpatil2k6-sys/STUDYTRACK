@@ -30,8 +30,30 @@ button{cursor:pointer;border:0}
 .nav-link{width:100%;padding:12px 13px;border-radius:11px;background:transparent;color:#66738e;text-align:left;margin:3px 0;font-size:13px;font-weight:600;transition:.2s}
 .nav-link:hover{background:#e9edff;color:#4359d8}
 .nav-link.active{background:linear-gradient(100deg,#4169f5,#8655ed);color:white;box-shadow:0 5px 15px #4169f533}
-.sidebar-bottom{margin-top:auto;padding:15px;border-radius:14px;background:linear-gradient(135deg,#e5edff,#f5eaff);color:#5362a0;font-size:11px;line-height:1.7}
 
+/* STUDYTRACK PRO BUTTON */
+.pro-sidebar-button{
+  margin-top:auto;
+  width:100%;
+  padding:15px 12px;
+  border-radius:13px;
+  color:white;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.6px;
+  background:linear-gradient(120deg,#650000,#a00018,#d7193f);
+  box-shadow:0 6px 18px #8b001f40;
+  border:1px solid #d94b5f;
+  transition:.25s;
+}
+.pro-sidebar-button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 9px 22px #8b001f55;
+  background:linear-gradient(120deg,#85000c,#bd1029,#ed3152);
+}
+.pro-sidebar-button span{display:block;font-size:9px;font-weight:600;opacity:.85;margin-top:4px;letter-spacing:.3px}
+
+/* MAIN */
 .main{margin-left:250px;width:calc(100% - 250px);padding:26px 32px 45px;max-width:1600px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}
 .breadcrumb{font-size:12px;color:#8490aa}
@@ -48,11 +70,121 @@ button{cursor:pointer;border:0}
 .diamond-label{font-size:9px;color:#9a7618;font-weight:800;letter-spacing:.5px}
 .diamond-balance{font-size:14px;color:#805c00;font-weight:800}
 
-/* DIAMOND REWARD NOTIFICATION */
+/* DIAMOND TOAST */
 .diamond-toast{position:fixed;right:20px;bottom:20px;z-index:2000;width:min(340px,calc(100vw - 30px));padding:15px 17px;border-radius:14px;background:linear-gradient(120deg,#263b78,#6848d8);color:white;box-shadow:0 10px 30px #17255440;opacity:0;transform:translateY(15px);pointer-events:none;transition:opacity .3s,transform .3s}
 .diamond-toast.show{opacity:1;transform:translateY(0)}
 .diamond-toast strong{display:block;font-size:13px;margin-bottom:5px}
 .diamond-toast span{font-size:11px;line-height:1.5;color:#eeeaff}
+
+/* PRO SIDE PANEL */
+.pro-overlay{
+  position:fixed;
+  inset:0;
+  background:#11182766;
+  z-index:1500;
+  opacity:0;
+  visibility:hidden;
+  transition:.3s;
+}
+.pro-overlay.show{opacity:1;visibility:visible}
+
+.pro-drawer{
+  position:fixed;
+  top:0;
+  right:0;
+  height:100vh;
+  width:min(390px,90vw);
+  z-index:1501;
+  background:linear-gradient(160deg,#fff,#fff3f4,#f5f0ff);
+  box-shadow:-12px 0 40px #17255430;
+  padding:27px 23px;
+  transform:translateX(110%);
+  transition:transform .35s ease;
+  overflow-y:auto;
+}
+.pro-drawer.show{transform:translateX(0)}
+.pro-drawer-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:27px;
+}
+.pro-drawer-header h2{
+  color:#920018;
+  font-size:19px;
+  font-weight:800;
+}
+.pro-close{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  background:#ffe4e8;
+  color:#9c1830;
+  font-size:20px;
+  font-weight:700;
+}
+.pro-hero{
+  padding:25px 19px;
+  border-radius:17px;
+  text-align:center;
+  background:linear-gradient(135deg,#64000c,#a40020,#d51b43);
+  color:white;
+  box-shadow:0 8px 22px #97002035;
+  margin-bottom:20px;
+}
+.pro-hero .pro-diamond{font-size:38px;margin-bottom:12px}
+.pro-hero h1{font-size:22px;font-weight:800;margin-bottom:9px}
+.pro-hero p{font-size:11px;line-height:1.7;color:#ffe5e9}
+.coming-soon{
+  display:inline-block;
+  margin-top:14px;
+  padding:7px 12px;
+  border-radius:20px;
+  background:#ffffff22;
+  border:1px solid #ffffff55;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.pro-cost{
+  padding:18px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#fff7dc,#fff);
+  border:1px solid #f3d77d;
+  text-align:center;
+  margin-bottom:17px;
+}
+.pro-cost span{font-size:10px;color:#94721b;font-weight:700}
+.pro-cost strong{display:block;font-size:32px;color:#805c00;margin-top:5px}
+.pro-cost small{font-size:10px;color:#9b812e}
+.pro-info-card{
+  padding:17px;
+  background:white;
+  border:1px solid #e9e5f5;
+  border-radius:13px;
+  margin-bottom:13px;
+}
+.pro-info-card h3{font-size:12px;color:#37446b;margin-bottom:10px}
+.pro-info-card p{font-size:11px;color:#71809d;line-height:1.8}
+.pro-reward-line{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:9px 0;
+  border-bottom:1px solid #f0eff7;
+  font-size:11px;
+  color:#64718b;
+}
+.pro-reward-line:last-child{border-bottom:0}
+.pro-reward-line strong{color:#7652d8;font-size:12px;white-space:nowrap}
+.pro-footer-note{
+  margin-top:18px;
+  font-size:10px;
+  line-height:1.7;
+  text-align:center;
+  color:#8992a7;
+}
 
 .page{display:none}
 .page.active-page{display:block}
@@ -164,11 +296,39 @@ button{cursor:pointer;border:0}
 .empty{padding:22px;text-align:center;color:#929db3;font-size:11px;background:#f8faff;border-radius:11px}
 .about-box{background:linear-gradient(145deg,#fff,#f0f4ff);border:1px solid #dce5ff;padding:24px;border-radius:16px;line-height:1.9;font-size:12px;color:#66738e}
 .about-box h2{color:#315bea;margin-bottom:12px;font-size:19px}
+.about-box h3{color:#4d56a3;font-size:14px;margin:8px 0}
+.about-box ul{padding-left:20px}
+.about-box li{margin:5px 0}
 .founder-credit{width:fit-content;max-width:100%;margin:18px 0 0 auto;padding:10px 14px;border:1px solid #dce5ff;border-radius:11px;background:linear-gradient(135deg,#f4f7ff,#f8f0ff);text-align:right;line-height:1.5}
 .founder-credit strong{display:block;color:#4659c7;font-size:11px}
 .founder-credit span{display:block;color:#8792aa;font-size:9px}
 
-/* Profile setup and editing */
+/* ABOUT DIAMOND INFORMATION */
+.diamond-about{
+  margin-top:22px;
+  padding:19px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#fff8df,#fff,#f5f0ff);
+  border:1px solid #f0dfaa;
+}
+.diamond-about h3{font-size:15px;color:#805c00;margin:0 0 12px}
+.diamond-about p{font-size:11px;line-height:1.8;color:#776b4c}
+.diamond-about-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:13px 0;
+}
+.diamond-about-item{
+  padding:13px;
+  background:#ffffffc9;
+  border:1px solid #f1e5c1;
+  border-radius:10px;
+}
+.diamond-about-item span{display:block;font-size:10px;color:#927b38}
+.diamond-about-item strong{display:block;font-size:19px;color:#805c00;margin-top:5px}
+
+/* PROFILE SETUP */
 .setup-overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(24,35,70,.55);backdrop-filter:blur(7px);overflow-y:auto}
 .setup-overlay.show{display:flex}
 .setup-card{width:100%;max-width:460px;max-height:calc(100vh - 36px);overflow-y:auto;background:linear-gradient(145deg,#fff,#f8f9ff);border:1px solid #e1e8ff;border-radius:22px;padding:27px;box-shadow:0 20px 60px #17255435}
@@ -212,6 +372,7 @@ button{cursor:pointer;border:0}
 .profile-name{font-size:10px}
 .avatar{width:30px;height:30px}
 .diamond-toast{right:15px;bottom:15px}
+.diamond-about-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -256,7 +417,7 @@ button{cursor:pointer;border:0}
       </div>
       <div class="field">
         <label for="setupName">Your Name</label>
-        <input type="text" id="setupName" placeholder="e.g. Krishna" maxlength="40" required>
+        <input type="text" id="setupName" placeholder="e.g. Student" maxlength="40" required>
       </div>
       <div class="field">
         <label for="setupClass">Your Class</label>
@@ -296,22 +457,79 @@ button{cursor:pointer;border:0}
   <span id="diamondToastMessage"></span>
 </div>
 
+<!-- STUDYTRACK PRO DRAWER -->
+<div class="pro-overlay" id="proOverlay" onclick="closeProPanel()"></div>
+
+<aside class="pro-drawer" id="proDrawer" aria-label="STUDYTRACK Pro preview">
+  <div class="pro-drawer-header">
+    <h2>💎 STUDYTRACK PRO</h2>
+    <button class="pro-close" onclick="closeProPanel()" aria-label="Close">×</button>
+  </div>
+
+  <div class="pro-hero">
+    <div class="pro-diamond">💎</div>
+    <h1>STUDYTRACK PRO</h1>
+    <p>A new level of your student workspace is on its way.</p>
+    <div class="coming-soon">COMING SOON</div>
+  </div>
+
+  <div class="pro-cost">
+    <span>PRO UNLOCK REQUIREMENT</span>
+    <strong>500 💎</strong>
+    <small>Diamonds required to unlock Pro</small>
+  </div>
+
+  <div class="pro-info-card">
+    <h3>🚀 Get ready for Pro</h3>
+    <p>STUDYTRACK Pro is currently under development. Start collecting diamonds now so you can be prepared when Pro becomes available.</p>
+  </div>
+
+  <div class="pro-info-card">
+    <h3>💎 How to collect diamonds</h3>
+    <div class="pro-reward-line">
+      <span>Daily login</span>
+      <strong>+5 💎</strong>
+    </div>
+    <div class="pro-reward-line">
+      <span>10 minutes of active use</span>
+      <strong>+20 💎</strong>
+    </div>
+    <div class="pro-reward-line">
+      <span>Complete a chapter</span>
+      <strong>+5 💎</strong>
+    </div>
+  </div>
+
+  <div class="pro-info-card">
+    <h3>📌 Remember</h3>
+    <p>Daily login rewards are available once per day. Active-use rewards are earned once per day after 10 minutes of active website use. Chapter rewards are given when you newly mark a chapter as completed.</p>
+  </div>
+
+  <p class="pro-footer-note">Keep learning, keep completing chapters and keep collecting diamonds. STUDYTRACK PRO is coming soon! ✨</p>
+</aside>
+
 <div class="app">
 <aside class="sidebar" id="sidebar">
   <div class="brand">
     <img class="logo" src="1798431481522.png" alt="STUDYTRACK Logo">
     <div><h2>STUDYTRACK</h2><small>BY NEXORA TECHNOLOGIES</small></div>
   </div>
+
   <div class="nav-label">WORKSPACE</div>
   <button class="nav-link active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
   <button class="nav-link" onclick="showPage('planner',this)">📅 Study Planner</button>
   <button class="nav-link" onclick="showPage('subjects',this)">📚 My Subjects</button>
   <button class="nav-link" onclick="showPage('chapters',this)">✏️ Custom Chapters</button>
   <button class="nav-link" onclick="showPage('tests',this)">📊 Test Tracker</button>
+
   <div class="nav-label">SMART TOOLS</div>
   <button class="nav-link" onclick="showPage('intelligence',this)">🧠 Study Intelligence</button>
   <button class="nav-link" onclick="showPage('about',this)">ℹ️ About StudyTrack</button>
-  <div class="sidebar-bottom">✨ <strong>Greatness is built through discipline.</strong><br>Stay focused, keep learning, and make every day count.</div>
+
+  <button class="pro-sidebar-button" onclick="openProPanel()">
+    💎 STUDYTRACK PRO
+    <span>YOUR NEXT LEVEL IS COMING</span>
+  </button>
 </aside>
 
 <main class="main">
@@ -340,7 +558,7 @@ button{cursor:pointer;border:0}
     </div>
   </div>
 
-  <!-- DASHBOARD: READINESS METER + ORIGINAL DASHBOARD CONTENT -->
+  <!-- DASHBOARD -->
   <section class="page active-page" id="dashboard">
 
     <div class="readiness-panel">
@@ -518,19 +736,57 @@ button{cursor:pointer;border:0}
     <div class="about-box">
       <h2>STUDYTRACK ✨</h2>
       <p><strong>STUDYTRACK</strong> is a student productivity and academic progress management web application designed to help learners organise their subjects, structure their study activities and monitor their learning progress through one workspace.</p><br>
+
       <p><strong>Key Features</strong></p>
-      <ul style="padding-left:20px">
+      <ul>
         <li>Academic organisation through subject and chapter tracking.</li>
         <li>Daily study planning with task management and overdue task rescheduling.</li>
         <li>Assessment tracking through test records and score summaries.</li>
         <li>Study insights, including completion summaries, focus areas and the Knowledge Tree.</li>
         <li>A planning-based readiness indicator and Future Self Simulator.</li>
       </ul><br>
+
       <p><strong>Technology & Data</strong></p>
-      <p>The current release is a browser-based front-end application built using HTML, CSS and JavaScript. User-created subjects, tasks, test records and profile information are stored locally in the browser using local storage.</p>
+      <p>The current release is a browser-based front-end application built using HTML, CSS and JavaScript. User-created subjects, tasks, test records, profile information and diamond balance are stored locally in the browser using local storage.</p>
       <p>This version does not provide user accounts, server-side storage or automatic cross-device synchronisation. Clearing browser data may remove locally stored records.</p><br>
+
+      <div class="diamond-about">
+        <h3>💎 DIAMOND REWARD SYSTEM</h3>
+        <p>STUDYTRACK includes a diamond reward system. Collect diamonds through your daily learning activity and save them towards STUDYTRACK PRO.</p>
+
+        <div class="diamond-about-grid">
+          <div class="diamond-about-item">
+            <span>Daily login reward</span>
+            <strong>+5 💎</strong>
+          </div>
+          <div class="diamond-about-item">
+            <span>10 minutes active use</span>
+            <strong>+20 💎</strong>
+          </div>
+          <div class="diamond-about-item">
+            <span>Complete a chapter</span>
+            <strong>+5 💎</strong>
+          </div>
+          <div class="diamond-about-item">
+            <span>STUDYTRACK PRO unlock</span>
+            <strong>500 💎</strong>
+          </div>
+        </div>
+
+        <p><strong>Daily Login:</strong> Earn 5 diamonds once each calendar day when you open STUDYTRACK.</p>
+        <p><strong>Active Usage:</strong> Earn 20 diamonds after accumulating 10 minutes of active website use in a day. Active use is counted while the website is visible and you have interacted with it recently. This reward can be earned once per day.</p>
+        <p><strong>Chapter Completion:</strong> Earn 5 diamonds when you newly mark a chapter as completed. Repeatedly unchecking and checking an already rewarded chapter will not give additional diamonds.</p>
+        <p><strong>Pro Unlock:</strong> STUDYTRACK PRO is planned to require 500 diamonds. Save your diamonds through daily login, active use and chapter completion.</p>
+        <p><strong>Important:</strong> Diamonds are currently stored locally in this browser. They are not an online account balance and do not automatically transfer between devices or browsers.</p>
+      </div>
+
+      <br>
+      <p><strong>STUDYTRACK PRO</strong></p>
+      <p>STUDYTRACK PRO is an upcoming version of the STUDYTRACK experience. It is currently under development and is not yet available to unlock. The Pro preview can be opened using the STUDYTRACK PRO button in the sidebar.</p><br>
+
       <p><strong>Development Status</strong></p>
       <p>STUDYTRACK is under active development. Its features, design and capabilities may continue to evolve through future updates.</p>
+
       <div class="founder-credit"><strong>Krishna Patil (Founder)</strong><span>NEXORA TECHNOLOGIES</span></div>
       <br>
       <p><strong>Version:</strong> STUDYTRACK 1.7</p>
@@ -634,18 +890,13 @@ function addDiamonds(amount,title,message){
   diamondData.balance+=amount;
   saveDiamonds();
 
-  diamondQueue.push({
-    title:title,
-    message:message
-  });
-
+  diamondQueue.push({title,message});
   displayNextDiamondMessage();
 }
 
 function displayNextDiamondMessage(){
   const overlay=document.getElementById("setupOverlay");
 
-  // Wait until the page is visible and the profile setup is closed.
   if(document.visibilityState!=="visible")return;
   if(overlay&&overlay.classList.contains("show"))return;
   if(diamondToastTimer||diamondQueue.length===0)return;
@@ -661,7 +912,6 @@ function displayNextDiamondMessage(){
   diamondToastTimer=setTimeout(()=>{
     toast.classList.remove("show");
     diamondToastTimer=null;
-
     setTimeout(displayNextDiamondMessage,400);
   },4000);
 }
@@ -675,7 +925,6 @@ function initialiseDiamonds(){
 
   const today=todayString();
 
-  // Reset daily usage tracking when a new day begins.
   if(diamondData.usageDate!==today){
     diamondData.usageDate=today;
     diamondData.activeSeconds=0;
@@ -696,7 +945,7 @@ function initialiseDiamonds(){
 
   updateDiamondBalance();
 
-  // Daily login reward: +5 diamonds, once per day.
+  // Daily login reward: +5 diamonds once per calendar day.
   if(diamondData.lastLoginDate!==today){
     diamondData.lastLoginDate=today;
     addDiamonds(
@@ -717,7 +966,6 @@ function recordUserActivity(){
 function countActiveUsage(){
   if(document.visibilityState!=="visible")return;
 
-  // Count active use only when there has been recent interaction.
   const recentlyActive=(Date.now()-lastActivityTime)<=60000;
   if(!recentlyActive)return;
 
@@ -742,11 +990,8 @@ function countActiveUsage(){
       "🏆 Active usage reward!",
       "You earned 20 diamonds for spending 10 active minutes on STUDYTRACK today."
     );
-  }else{
-    // Save progress periodically so it can continue after reopening.
-    if(diamondData.activeSeconds%10===0){
-      saveDiamonds();
-    }
+  }else if(diamondData.activeSeconds%10===0){
+    saveDiamonds();
   }
 }
 
@@ -774,9 +1019,30 @@ function startActiveUsageTracking(){
   });
 
   if(activityTimer)clearInterval(activityTimer);
-
   activityTimer=setInterval(countActiveUsage,1000);
 }
+
+// ======================================
+// STUDYTRACK PRO PANEL
+// ======================================
+
+function openProPanel(){
+  document.getElementById("proOverlay").classList.add("show");
+  document.getElementById("proDrawer").classList.add("show");
+  document.body.style.overflow="hidden";
+}
+
+function closeProPanel(){
+  document.getElementById("proOverlay").classList.remove("show");
+  document.getElementById("proDrawer").classList.remove("show");
+  document.body.style.overflow="";
+}
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"){
+    closeProPanel();
+  }
+});
 
 // ======================================
 // PROFILE SETUP AND EDITING
@@ -787,8 +1053,6 @@ function showSetup(){
 }
 function hideSetup(){
   document.getElementById("setupOverlay").classList.remove("show");
-
-  // Display queued diamond rewards only after the setup screen closes.
   setTimeout(displayNextDiamondMessage,500);
 }
 
@@ -835,8 +1099,6 @@ function checkFirstVisit(){
   if(studentProfile&&studentProfile.name){
     studentName=studentProfile.name;
     updateProfile();
-
-    // Existing profile: allow queued rewards to appear after page startup.
     setTimeout(displayNextDiamondMessage,700);
     return;
   }
@@ -863,7 +1125,16 @@ function showPage(name,button){
     if(match)match.classList.add("active");
   }
 
-  const labels={dashboard:"Dashboard",planner:"Study Planner",subjects:"My Subjects",chapters:"Custom Chapters",tests:"Test Tracker",intelligence:"Study Intelligence",about:"About StudyTrack"};
+  const labels={
+    dashboard:"Dashboard",
+    planner:"Study Planner",
+    subjects:"My Subjects",
+    chapters:"Custom Chapters",
+    tests:"Test Tracker",
+    intelligence:"Study Intelligence",
+    about:"About StudyTrack"
+  };
+
   document.getElementById("breadcrumb").textContent="Workspace / "+labels[name];
   document.getElementById("sidebar").classList.remove("open");
 
@@ -874,7 +1145,10 @@ function showPage(name,button){
   if(name==="chapters")renderManageChapters();
   if(name==="tests")renderTests();
 }
-function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
+
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("open");
+}
 
 // ======================================
 // PROFILE DISPLAY
@@ -944,8 +1218,22 @@ function renderDashboard(){
 
 function toggleChapter(si,ci,checked){
   if(!subjectData[si]||!subjectData[si].chapters[ci])return;
-  subjectData[si].chapters[ci].done=checked;
+
+  const chapter=subjectData[si].chapters[ci];
+  const wasCompleted=chapter.done;
+
+  chapter.done=checked;
   saveAll();
+
+  // Reward only when a chapter changes from incomplete to complete.
+  if(checked&&!wasCompleted){
+    addDiamonds(
+      5,
+      "📚 Chapter completed!",
+      "Great work! You earned 5 diamonds for completing "+chapter.name+"."
+    );
+  }
+
   renderAll();
   renderSubjects();
   renderManageChapters();
@@ -1085,18 +1373,21 @@ function toggleTask(id,checked){
   renderTasks();
   renderIntelligence();
 }
+
 function deleteTask(id){
   tasks=tasks.filter(t=>t.id!==id);
   saveAll();
   renderTasks();
   renderIntelligence();
 }
+
 function taskStatus(task){
   if(task.done)return ["Completed","status-done"];
   if(task.date<todayString())return ["Overdue","status-overdue"];
   if(task.date===todayString())return ["Due today","status-today"];
   return ["Upcoming","status-upcoming"];
 }
+
 function taskHTML(task){
   const status=taskStatus(task);
   return `
@@ -1114,6 +1405,7 @@ function taskHTML(task){
     </div>
   </div>`;
 }
+
 function renderTasks(){
   const pending=tasks.filter(t=>!t.done).sort((a,b)=>a.date.localeCompare(b.date));
   const completed=tasks.filter(t=>t.done).sort((a,b)=>(b.completedDate||"").localeCompare(a.completedDate||""));
@@ -1129,17 +1421,20 @@ function renderTasks(){
   document.getElementById("pendingTasks").innerHTML=pending.length?pending.map(taskHTML).join(""):'<div class="empty">No pending tasks. Great work!</div>';
   document.getElementById("completedTasks").innerHTML=completed.length?completed.map(taskHTML).join(""):'<div class="empty">Your completed tasks will appear here.</div>';
 }
+
 function rescueTasks(){
   const overdue=tasks.filter(t=>!t.done&&t.date<todayString()).sort((a,b)=>a.date.localeCompare(b.date));
   if(!overdue.length){
     document.getElementById("rescueMessage").textContent="🎉 No overdue tasks found. You're up to date!";
     return;
   }
+
   overdue.forEach((task,index)=>{
     const d=new Date();
     d.setDate(d.getDate()+index);
     task.date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
   });
+
   saveAll();
   renderTasks();
   document.getElementById("rescueMessage").textContent="✅ Successfully rescheduled "+overdue.length+" overdue task(s). Your completed and future tasks were left unchanged.";
@@ -1165,12 +1460,14 @@ function addTest(){
   renderTests();
   renderIntelligence();
 }
+
 function deleteTest(id){
   tests=tests.filter(t=>t.id!==id);
   saveAll();
   renderTests();
   renderIntelligence();
 }
+
 function renderTests(){
   const avg=getAverage();
   const best=tests.length?Math.max(...tests.map(t=>t.marks/t.max*100)):0;
@@ -1292,10 +1589,7 @@ function init(){
 
   document.getElementById("taskDate").min=todayString();
 
-  // Start the diamond system before checking the profile.
-  // Notifications remain queued until the website is ready.
   initialiseDiamonds();
-
   checkFirstVisit();
 }
 
