@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -102,9 +103,7 @@ opacity:0;transform:translateY(15px);pointer-events:none;transition:.3s
 .diamond-toast strong{display:block;font-size:13px;margin-bottom:5px}
 .diamond-toast span{font-size:11px;line-height:1.5}
 
-/* ==================================================
-   STUDYTRACK PRO — FULL-SCREEN LIGHT WORKSPACE
-================================================== */
+/* STUDYTRACK PRO */
 
 .pro-overlay{
 position:fixed;inset:0;background:#fff;
@@ -652,22 +651,11 @@ backdrop-filter:blur(7px);overflow-y:auto
 <div class="pro-unlock-icon">💎</div>
 <h2>Unlock STUDYTRACK PRO</h2>
 <p>Unlock the complete advanced learning workspace with a one-time diamond payment.</p>
-
 <div class="unlock-balance-box">
-<div class="unlock-balance-row">
-<span>Your diamond balance</span>
-<strong id="unlockCurrentBalance">0 💎</strong>
+<div class="unlock-balance-row"><span>Your diamond balance</span><strong id="unlockCurrentBalance">0 💎</strong></div>
+<div class="unlock-balance-row"><span>Pro lifetime unlock</span><strong>500 💎</strong></div>
+<div class="unlock-balance-row total"><span>Balance after unlocking</span><strong id="unlockRemainingBalance">0 💎</strong></div>
 </div>
-<div class="unlock-balance-row">
-<span>Pro lifetime unlock</span>
-<strong>500 💎</strong>
-</div>
-<div class="unlock-balance-row total">
-<span>Balance after unlocking</span>
-<strong id="unlockRemainingBalance">0 💎</strong>
-</div>
-</div>
-
 <p id="unlockDescription">This is a one-time unlock. You will not be charged again.</p>
 <div class="unlock-actions">
 <button class="unlock-cancel" onclick="cancelProUnlock()">Cancel</button>
@@ -681,7 +669,6 @@ backdrop-filter:blur(7px);overflow-y:auto
 
 <!-- FULL-SCREEN STUDYTRACK PRO -->
 <section class="pro-drawer" id="proDrawer" aria-label="STUDYTRACK PRO workspace">
-
 <header class="pro-topbar">
 <div class="pro-brand">
 <div class="pro-brand-icon">💎</div>
@@ -694,8 +681,6 @@ backdrop-filter:blur(7px);overflow-y:auto
 </header>
 
 <div class="pro-content">
-
-<!-- PRO DASHBOARD -->
 <section id="proDashboardSection">
 <div class="pro-hero">
 <div>
@@ -704,91 +689,38 @@ backdrop-filter:blur(7px);overflow-y:auto
 <div class="pro-hero-tag">✦ PRO LEARNING EXPERIENCE</div>
 </div>
 <div class="pro-cost">
-<span>LIFETIME UNLOCK</span>
-<strong>500 💎</strong>
+<span>LIFETIME UNLOCK</span><strong>500 💎</strong>
 <small>One-time diamond requirement</small>
 </div>
 </div>
 
-<div class="pro-section-heading">
-<div><h2>Your Pro Workspace</h2><p>Choose a learning tool to get started.</p></div>
-</div>
+<div class="pro-section-heading"><div><h2>Your Pro Workspace</h2><p>Choose a learning tool to get started.</p></div></div>
 
 <div class="pro-dashboard-grid">
-<div class="pro-feature-card">
-<div class="pro-feature-icon">🤖</div>
-<h3>AI Tutor</h3>
-<p>Ask academic questions and get explanations based on your class, subject, board and preferred language.</p>
-<button class="btn primary-btn" onclick="openAITool('chat')">Open AI Tutor →</button>
+<div class="pro-feature-card"><div class="pro-feature-icon">🤖</div><h3>AI Tutor</h3><p>Ask academic questions and get explanations based on your class, subject, board and preferred language.</p><button class="btn primary-btn" onclick="openAITool('chat')">Open AI Tutor →</button></div>
+<div class="pro-feature-card"><div class="pro-feature-icon">🧮</div><h3>Step Solver</h3><p>Enter a question and receive a structured explanation of the method and solution.</p><button class="btn primary-btn" onclick="openAITool('solver')">Open Step Solver →</button></div>
+<div class="pro-feature-card"><div class="pro-feature-icon">📝</div><h3>Quiz Generator</h3><p>Create practice quizzes by topic, difficulty, question count and question type.</p><button class="btn primary-btn" onclick="openAITool('quiz')">Create a Quiz →</button></div>
+<div class="pro-feature-card"><div class="pro-feature-icon">🎯</div><h3>Answer Evaluator</h3><p>Submit an answer and receive structured feedback, improvement suggestions and marking guidance.</p><button class="btn primary-btn" onclick="openAITool('evaluate')">Evaluate an Answer →</button></div>
 </div>
 
-<div class="pro-feature-card">
-<div class="pro-feature-icon">🧮</div>
-<h3>Step Solver</h3>
-<p>Enter a question and receive a structured explanation of the method and solution.</p>
-<button class="btn primary-btn" onclick="openAITool('solver')">Open Step Solver →</button>
-</div>
-
-<div class="pro-feature-card">
-<div class="pro-feature-icon">📝</div>
-<h3>Quiz Generator</h3>
-<p>Create practice quizzes by topic, difficulty, question count and question type.</p>
-<button class="btn primary-btn" onclick="openAITool('quiz')">Create a Quiz →</button>
-</div>
-
-<div class="pro-feature-card">
-<div class="pro-feature-icon">🎯</div>
-<h3>Answer Evaluator</h3>
-<p>Submit an answer and receive structured feedback, improvement suggestions and marking guidance.</p>
-<button class="btn primary-btn" onclick="openAITool('evaluate')">Evaluate an Answer →</button>
-</div>
-</div>
-
-<div class="pro-section-heading">
-<div><h2>✨ What STUDYTRACK PRO Includes</h2><p>Advanced tools in one organised workspace.</p></div>
-</div>
-
+<div class="pro-section-heading"><div><h2>✨ What STUDYTRACK PRO Includes</h2><p>Advanced tools in one organised workspace.</p></div></div>
 <div class="pro-info-grid">
-<div class="pro-info-card">
-<h3>🤖 AI Learning Assistant</h3>
-<p>Academic explanations tailored to your class, subject, curriculum and selected language.</p>
-</div>
-<div class="pro-info-card">
-<h3>🧮 Structured Solutions</h3>
-<p>Step-by-step academic problem solving to help you understand the method.</p>
-</div>
-<div class="pro-info-card">
-<h3>📝 Practice and Feedback</h3>
-<p>Generate quizzes and receive feedback on written answers.</p>
-</div>
+<div class="pro-info-card"><h3>🤖 AI Learning Assistant</h3><p>Academic explanations tailored to your class, subject, curriculum and selected language.</p></div>
+<div class="pro-info-card"><h3>🧮 Structured Solutions</h3><p>Step-by-step academic problem solving to help you understand the method.</p></div>
+<div class="pro-info-card"><h3>📝 Practice and Feedback</h3><p>Generate quizzes and receive feedback on written answers.</p></div>
 </div>
 
-<div class="pro-section-heading">
-<div><h2>💎 Diamond Rewards</h2><p>Collect diamonds through your study activity.</p></div>
-</div>
+<div class="pro-section-heading"><div><h2>💎 Diamond Rewards</h2><p>Collect diamonds through your study activity.</p></div></div>
 <div class="pro-info-grid">
-<div class="pro-info-card">
-<h3>Daily login</h3>
-<p>Earn +5 diamonds once per day.</p>
-</div>
-<div class="pro-info-card">
-<h3>Active usage</h3>
-<p>Earn +20 diamonds after 10 active minutes in a day.</p>
-</div>
-<div class="pro-info-card">
-<h3>Chapter completion</h3>
-<p>Earn +5 diamonds the first time you complete each chapter.</p>
-</div>
+<div class="pro-info-card"><h3>Daily login</h3><p>Earn +5 diamonds once per day.</p></div>
+<div class="pro-info-card"><h3>Active usage</h3><p>Earn +20 diamonds after 10 active minutes in a day.</p></div>
+<div class="pro-info-card"><h3>Chapter completion</h3><p>Earn +5 diamonds when you complete a chapter. Undoing completion reverses that reward.</p></div>
 </div>
 </section>
 
-<!-- AI LEARNING CENTRE -->
 <section id="proAISection" style="display:none">
 <div class="pro-section-heading" style="margin-top:5px">
-<div>
-<h2>🤖 AI Learning Centre</h2>
-<p>Choose one AI tool at a time. Your dashboard stays organised.</p>
-</div>
+<div><h2>🤖 AI Learning Centre</h2><p>Choose one AI tool at a time. Your dashboard stays organised.</p></div>
 <button class="btn secondary-btn" onclick="showProDashboard()">← Back to Pro Dashboard</button>
 </div>
 
@@ -802,7 +734,6 @@ backdrop-filter:blur(7px);overflow-y:auto
 </nav>
 
 <div class="pro-ai-main">
-
 <div class="pro-ai-settings">
 <h3>⚙️ Learning Preferences</h3>
 <div class="form-grid">
@@ -813,39 +744,27 @@ backdrop-filter:blur(7px);overflow-y:auto
 </div>
 </div>
 
-<!-- AI CHAT -->
 <div class="ai-panel active" id="ai-chat-tool">
 <div class="ai-box">
 <h3>💬 Ask your AI Tutor</h3>
 <div class="ai-chat-log" id="aiChatLog">
 <div class="ai-message assistant">Hello! Welcome to the STUDYTRACK AI Tutor interface. Once the secure AI service is connected, you can ask questions about your studies here.</div>
 </div>
-<div class="field">
-<label>Your question</label>
-<textarea id="aiChatInput" placeholder="Ask a question, request an explanation or tell me what you are finding difficult..."></textarea>
-</div>
+<div class="field"><label>Your question</label><textarea id="aiChatInput" placeholder="Ask a question, request an explanation or tell me what you are finding difficult..."></textarea></div>
 <button class="btn primary-btn" id="aiChatButton" onclick="sendAI('chat')">Send Question</button>
 </div>
 </div>
 
-<!-- STEP SOLVER -->
 <div class="ai-panel" id="ai-solver-tool">
 <div class="ai-box">
 <h3>🧮 Step-by-step Solver</h3>
 <p class="muted">Enter a question or problem. The tutor will be asked to explain the method step by step.</p>
-<div class="field" style="margin-top:15px">
-<label>Question / Problem</label>
-<textarea id="aiSolverInput" placeholder="Enter your maths, science or other subject problem..."></textarea>
-</div>
+<div class="field" style="margin-top:15px"><label>Question / Problem</label><textarea id="aiSolverInput" placeholder="Enter your maths, science or other subject problem..."></textarea></div>
 <button class="btn primary-btn" onclick="sendAI('solver')">Solve Step by Step</button>
-<div class="ai-output-box">
-<h3>Solution</h3>
-<div class="ai-output" id="aiSolverOutput">Your solution will appear here.</div>
-</div>
+<div class="ai-output-box"><h3>Solution</h3><div class="ai-output" id="aiSolverOutput">Your solution will appear here.</div></div>
 </div>
 </div>
 
-<!-- QUIZ GENERATOR -->
 <div class="ai-panel" id="ai-quiz-tool">
 <div class="ai-box">
 <h3>📝 Quiz Generator</h3>
@@ -856,14 +775,10 @@ backdrop-filter:blur(7px);overflow-y:auto
 <div class="field"><label>Question type</label><select id="aiQuizType"><option>Mixed</option><option>Multiple choice</option><option>Short answer</option><option>Long answer</option></select></div>
 </div>
 <button class="btn primary-btn" onclick="sendAI('quiz')">Generate Quiz</button>
-<div class="ai-output-box">
-<h3>Your Quiz</h3>
-<div class="ai-output" id="aiQuizOutput">Your generated quiz will appear here.</div>
-</div>
+<div class="ai-output-box"><h3>Your Quiz</h3><div class="ai-output" id="aiQuizOutput">Your generated quiz will appear here.</div></div>
 </div>
 </div>
 
-<!-- ANSWER EVALUATOR -->
 <div class="ai-panel" id="ai-evaluate-tool">
 <div class="ai-box">
 <h3>🎯 Answer Evaluator</h3>
@@ -871,16 +786,12 @@ backdrop-filter:blur(7px);overflow-y:auto
 <div class="field"><label>Your answer</label><textarea id="aiEvalAnswer" placeholder="Write or paste your answer here..."></textarea></div>
 <div class="field"><label>Maximum marks</label><input type="number" id="aiEvalMarks" min="1" max="100" value="5"></div>
 <button class="btn primary-btn" onclick="sendAI('evaluate')">Evaluate My Answer</button>
-<div class="ai-output-box">
-<h3>Feedback and Improvements</h3>
-<div class="ai-output" id="aiEvalOutput">Your evaluation will appear here.</div>
-</div>
+<div class="ai-output-box"><h3>Feedback and Improvements</h3><div class="ai-output" id="aiEvalOutput">Your evaluation will appear here.</div></div>
 </div>
 </div>
 
 <p class="ai-disclaimer">AI-generated explanations and evaluations can contain mistakes. Use your textbook, teacher’s guidance and official marking scheme to verify important academic answers. Do not enter passwords or private personal information.</p>
 <div class="ai-status" id="aiStatus" aria-live="polite"></div>
-
 </div>
 </div>
 </section>
@@ -926,7 +837,6 @@ backdrop-filter:blur(7px);overflow-y:auto
 </div>
 </div>
 
-<!-- DASHBOARD -->
 <section class="page active-page" id="dashboard">
 <div class="readiness-panel">
 <div class="panel-heading"><h2>🎯 Exam Readiness</h2><span>YOUR CURRENT INDICATOR</span></div>
@@ -951,7 +861,6 @@ backdrop-filter:blur(7px);overflow-y:auto
 </div>
 </section>
 
-<!-- PLANNER -->
 <section class="page" id="planner">
 <div class="page-heading"><h1>📅 Daily Study Planner</h1><p>Organise your study tasks and daily goals.</p></div>
 <div class="daily-grid">
@@ -979,7 +888,6 @@ backdrop-filter:blur(7px);overflow-y:auto
 <div class="panel"><div class="panel-heading"><h2>🏆 Completed Tasks</h2></div><div id="completedTasks"></div></div>
 </section>
 
-<!-- SUBJECTS -->
 <section class="page" id="subjects">
 <div class="page-heading"><h1>📚 My Subjects</h1><p>Track chapter completion and manage your learning areas.</p></div>
 <div class="panel">
@@ -999,7 +907,6 @@ backdrop-filter:blur(7px);overflow-y:auto
 <div class="panel"><div class="panel-heading"><h2>📖 All Your Subjects & Chapters</h2></div><div class="subject-grid" id="subjectCards"></div></div>
 </section>
 
-<!-- CHAPTERS -->
 <section class="page" id="chapters">
 <div class="page-heading"><h1>✏️ Custom Chapter Manager</h1><p>Add numbered chapters to your subjects.</p></div>
 <div class="panel">
@@ -1010,7 +917,6 @@ backdrop-filter:blur(7px);overflow-y:auto
 <div class="panel"><div class="panel-heading"><h2>📖 Manage Chapters</h2></div><div id="manageChapters"></div></div>
 </section>
 
-<!-- TEST TRACKER -->
 <section class="page" id="tests">
 <div class="page-heading"><h1>📊 Test Tracker</h1><p>Record test results and monitor your performance.</p></div>
 <div class="stats">
@@ -1031,7 +937,6 @@ backdrop-filter:blur(7px);overflow-y:auto
 <div class="panel"><div class="panel-heading"><h2>📋 Test History</h2></div><div id="testHistory"></div></div>
 </section>
 
-<!-- STUDY INTELLIGENCE -->
 <section class="page" id="intelligence">
 <div class="page-heading"><h1>🧠 Study Intelligence</h1><p>Understand your progress and discover focus areas.</p></div>
 <div class="panel">
@@ -1053,7 +958,6 @@ backdrop-filter:blur(7px);overflow-y:auto
 </div>
 </section>
 
-<!-- ABOUT -->
 <section class="page" id="about">
 <div class="page-heading"><h1>ℹ️ About STUDYTRACK</h1><p>Learn more about this student-focused application.</p></div>
 <div class="about-box">
@@ -1077,7 +981,7 @@ backdrop-filter:blur(7px);overflow-y:auto
 <div class="diamond-about-item"><span>Complete a chapter</span><strong>+5 💎</strong></div>
 <div class="diamond-about-item"><span>Pro lifetime unlock</span><strong>500 💎</strong></div>
 </div>
-<p>Diamonds are stored locally in this browser. They do not automatically transfer between devices or browsers. STUDYTRACK PRO is a one-time lifetime unlock.</p>
+<p>Diamonds are stored locally in this browser. They do not automatically transfer between devices or browsers. Chapter rewards are reversed when a completed chapter is unchecked. STUDYTRACK PRO is a one-time lifetime unlock.</p>
 </div>
 <br>
 <p><strong>STUDYTRACK PRO</strong></p>
@@ -1093,9 +997,7 @@ backdrop-filter:blur(7px);overflow-y:auto
 </div>
 
 <script>
-/* ==================================================
-   STORAGE — EXISTING KEYS PRESERVED
-================================================== */
+/* STORAGE — EXISTING KEYS PRESERVED */
 
 const SUBJECT_KEY="studyTrackV15Subjects";
 const TASK_KEY="studyTrackV15Tasks";
@@ -1103,8 +1005,6 @@ const TEST_KEY="studyTrackV15Tests";
 const NAME_KEY="studyTrackStudentName";
 const PROFILE_KEY="studyTrackStudentProfile";
 const DIAMOND_KEY="studyTrackDiamondsV1";
-
-/* New key used only for the permanent Pro unlock. */
 const PRO_UNLOCK_KEY="studyTrackProUnlockedV1";
 const PRO_COST=500;
 
@@ -1180,9 +1080,7 @@ return tests.length
 :0;
 }
 
-/* ==================================================
-   DIAMOND SYSTEM
-================================================== */
+/* DIAMOND SYSTEM */
 
 let diamondData=load(DIAMOND_KEY,null);
 let diamondQueue=[],diamondToastTimer=null;
@@ -1316,15 +1214,7 @@ if(activityTimer)clearInterval(activityTimer);
 activityTimer=setInterval(countActiveUsage,1000);
 }
 
-/* ==================================================
-   STUDYTRACK PRO UNLOCK SYSTEM
-================================================== */
-
-/*
-The default is a 500-diamond lifetime unlock.
-The unlock is saved in this browser and is not recurring.
-Do not clear localStorage if you want to retain the unlock.
-*/
+/* STUDYTRACK PRO UNLOCK SYSTEM */
 
 let proUnlocked=localStorage.getItem(PRO_UNLOCK_KEY)==="true";
 
@@ -1388,11 +1278,9 @@ const confirmed=confirm(
 
 if(!confirmed)return;
 
-/* Deduct only after the user confirms. */
 diamondData.balance=balance-PRO_COST;
 saveDiamonds();
 
-/* Save permanent unlock. */
 proUnlocked=true;
 localStorage.setItem(PRO_UNLOCK_KEY,"true");
 
@@ -1405,20 +1293,16 @@ alert("🎉 STUDYTRACK PRO unlocked permanently!");
 
 function showProWorkspace(){
 updateDiamondBalance();
-
 document.getElementById("proOverlay").classList.add("show");
 document.getElementById("proDrawer").classList.add("show");
-
 document.body.style.overflow="hidden";
 document.documentElement.style.overflow="hidden";
-
 showProDashboard();
 }
 
 function closeProPanel(){
 document.getElementById("proOverlay").classList.remove("show");
 document.getElementById("proDrawer").classList.remove("show");
-
 document.body.style.overflow="";
 document.documentElement.style.overflow="";
 }
@@ -1426,8 +1310,6 @@ document.documentElement.style.overflow="";
 function showProDashboard(){
 document.getElementById("proDashboardSection").style.display="block";
 document.getElementById("proAISection").style.display="none";
-
-/* Return to the top of the Pro workspace. */
 document.getElementById("proDrawer").scrollTop=0;
 }
 
@@ -1452,9 +1334,7 @@ closeProPanel();
 }
 });
 
-/* ==================================================
-   PROFILE
-================================================== */
+/* PROFILE */
 
 function showSetup(){
 document.getElementById("setupOverlay").classList.add("show");
@@ -1528,9 +1408,7 @@ profileName.textContent=studentName;
 avatar.textContent=(studentName.trim()[0]||"S").toUpperCase();
 }
 
-/* ==================================================
-   NORMAL APP NAVIGATION
-================================================== */
+/* NORMAL APP NAVIGATION */
 
 const pageLabels={
 dashboard:"Dashboard",
@@ -1571,9 +1449,7 @@ function toggleMenu(){
 sidebar.classList.toggle("open");
 }
 
-/* ==================================================
-   SUBJECTS AND CHAPTERS
-================================================== */
+/* SUBJECTS AND CHAPTERS */
 
 function subjectPercent(s){
 return s.chapters.length
@@ -1621,17 +1497,59 @@ renderDashboardSubjects();
 updateReadiness();
 }
 
+/*
+CHAPTER DIAMOND REWARD FIX
+
+The reward is tracked individually for every chapter.
+Completing an unrewarded chapter adds 5 diamonds.
+Unchecking a rewarded chapter removes 5 diamonds.
+The reward flag is reset so completing it again earns 5.
+*/
+
 function toggleChapter(si,ci,checked){
 const c=subjectData[si]?.chapters[ci];
-if(!c||!!c.done===checked)return;
 
-c.done=checked;
+if(!c)return;
 
-if(checked&&!c.diamondRewarded){
+/* Ignore duplicate checkbox events. */
+if(!!c.done===checked)return;
+
+if(checked){
+
+/* Mark chapter completed. */
+c.done=true;
+
+/* Award exactly once for this completion cycle. */
+if(!c.diamondRewarded){
 c.diamondRewarded=true;
-addDiamonds(5,"📚 Chapter completed!","You earned 5 diamonds for completing "+c.name+".");
+
+addDiamonds(
+5,
+"📚 Chapter completed!",
+"You earned 5 diamonds for completing "+c.name+"."
+);
 }
 
+}else{
+
+/* Mark chapter incomplete. */
+c.done=false;
+
+/* Reverse the previous chapter reward. */
+if(c.diamondRewarded){
+
+c.diamondRewarded=false;
+
+addDiamonds(
+-5,
+"↩️ Chapter reward reversed",
+"5 diamonds were deducted because you unchecked "+c.name+"."
+);
+}
+
+}
+
+/* Save chapter state and refresh all progress displays. */
 saveAll();
 renderAll();
 renderSubjects();
@@ -1737,9 +1655,7 @@ renderSubjects();
 renderManageChapters();
 }
 
-/* ==================================================
-   STUDY PLANNER
-================================================== */
+/* STUDY PLANNER */
 
 function addTask(){
 const name=taskName.value.trim();
@@ -1846,9 +1762,7 @@ renderTasks();
 rescueMessage.textContent="✅ Rescheduled "+overdue.length+" overdue task(s).";
 }
 
-/* ==================================================
-   TEST TRACKER
-================================================== */
+/* TEST TRACKER */
 
 function addTest(){
 const name=testName.value.trim();
@@ -1923,9 +1837,7 @@ readinessText.textContent=tests.length
 :"Based on chapter completion. Add tests to include your test performance.";
 }
 
-/* ==================================================
-   STUDY INTELLIGENCE
-================================================== */
+/* STUDY INTELLIGENCE */
 
 function renderIntelligence(){
 const s=getChapterStats();
@@ -1993,17 +1905,9 @@ renderTests();
 renderIntelligence();
 }
 
-/* ==================================================
-   STUDYTRACK AI FRONTEND
-   Never place an AI API key in this file.
-================================================== */
+/* STUDYTRACK AI FRONTEND */
 
-/*
-For actual AI responses, deploy a secure backend
-and replace the placeholder URL below.
-*/
 const AI_API_URL="PASTE_YOUR_SECURE_BACKEND_URL_HERE";
-
 let aiHistory=[];
 
 function setAITool(tool,button){
@@ -2148,9 +2052,7 @@ buttons.forEach(b=>b.disabled=false);
 }
 }
 
-/* ==================================================
-   STARTUP
-================================================== */
+/* STARTUP */
 
 function init(){
 setupForm.addEventListener("submit",saveStudentProfile);
