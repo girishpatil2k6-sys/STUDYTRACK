@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,10 +32,13 @@ button{cursor:pointer;border:0}
 .nav-link:hover{background:#e9edff;color:#4359d8}
 .nav-link.active{background:linear-gradient(100deg,#4169f5,#8655ed);color:white;box-shadow:0 5px 15px #4169f533}
 
-/* STUDYTRACK PRO BUTTON */
+/* FIXED PRO BUTTON */
 .pro-sidebar-button{
-  margin-top:auto;
-  width:100%;
+  position:fixed;
+  left:15px;
+  bottom:16px;
+  width:220px;
+  z-index:1200;
   padding:15px 12px;
   border-radius:13px;
   color:white;
@@ -346,12 +350,14 @@ button{cursor:pointer;border:0}
 
 @media(max-width:950px){
 .sidebar{width:215px}
+.pro-sidebar-button{width:185px;left:15px}
 .main{margin-left:215px;width:calc(100% - 215px);padding:22px}
 .subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:650px){
 .sidebar{display:none;width:250px;box-shadow:10px 0 30px #17255422}
 .sidebar.open{display:flex}
+.pro-sidebar-button{width:220px;left:15px;bottom:15px}
 .main{margin-left:0;width:100%;padding:16px}
 .mobile-menu{display:block}
 .subject-grid{grid-template-columns:1fr}
@@ -502,7 +508,7 @@ button{cursor:pointer;border:0}
 
   <div class="pro-info-card">
     <h3>📌 Remember</h3>
-    <p>Daily login rewards are available once per day. Active-use rewards are earned once per day after 10 minutes of active website use. Chapter rewards are given when you newly mark a chapter as completed.</p>
+    <p>Daily login rewards are available once per day. Active-use rewards are earned once per day after 10 minutes of active website use. Chapter rewards are added when a chapter is completed and deducted when it is uncompleted.</p>
   </div>
 
   <p class="pro-footer-note">Keep learning, keep completing chapters and keep collecting diamonds. STUDYTRACK PRO is coming soon! ✨</p>
@@ -775,7 +781,7 @@ button{cursor:pointer;border:0}
 
         <p><strong>Daily Login:</strong> Earn 5 diamonds once each calendar day when you open STUDYTRACK.</p>
         <p><strong>Active Usage:</strong> Earn 20 diamonds after accumulating 10 minutes of active website use in a day. Active use is counted while the website is visible and you have interacted with it recently. This reward can be earned once per day.</p>
-        <p><strong>Chapter Completion:</strong> Earn 5 diamonds when you newly mark a chapter as completed. Repeatedly unchecking and checking an already rewarded chapter will not give additional diamonds.</p>
+        <p><strong>Chapter Completion:</strong> Earn 5 diamonds when you mark a chapter as completed. Unmarking it deducts 5 diamonds. Marking it completed again adds 5 diamonds again.</p>
         <p><strong>Pro Unlock:</strong> STUDYTRACK PRO is planned to require 500 diamonds. Save your diamonds through daily login, active use and chapter completion.</p>
         <p><strong>Important:</strong> Diamonds are currently stored locally in this browser. They are not an online account balance and do not automatically transfer between devices or browsers.</p>
       </div>
@@ -827,6 +833,12 @@ let subjectData=load(SUBJECT_KEY,null);
 if(!Array.isArray(subjectData)||subjectData.length===0){
   subjectData=subjects.map(s=>({name:s.name,icon:s.icon,chapters:s.chapters.map(name=>({name,done:false}))}));
 }
+subjectData.forEach(s=>{
+  (s.chapters||[]).forEach(c=>{
+    c.done=!!c.done;
+  });
+});
+
 let tasks=load(TASK_KEY,[]);
 let tests=load(TEST_KEY,[]);
 let studentName=localStorage.getItem(NAME_KEY)||"Student";
@@ -887,7 +899,17 @@ function updateDiamondBalance(){
 }
 
 function addDiamonds(amount,title,message){
-  diamondData.balance+=amount;
+  const change=Number(amount);
+  if(!Number.isFinite(change)||change===0)return;
+
+  // Prevent negative balances.
+  const previousBalance=Number(diamondData.balance)||0;
+  const newBalance=Math.max(0,previousBalance+change);
+  const actualChange=newBalance-previousBalance;
+
+  if(actualChange===0)return;
+
+  diamondData.balance=newBalance;
   saveDiamonds();
 
   diamondQueue.push({title,message});
@@ -922,6 +944,7 @@ function initialiseDiamonds(){
   }
 
   if(!Number.isFinite(diamondData.balance))diamondData.balance=0;
+  diamondData.balance=Math.max(0,diamondData.balance);
 
   const today=todayString();
 
@@ -1216,21 +1239,30 @@ function renderDashboard(){
   updateReadiness();
 }
 
+/* FIXED CHAPTER REWARD LOGIC */
 function toggleChapter(si,ci,checked){
   if(!subjectData[si]||!subjectData[si].chapters[ci])return;
 
   const chapter=subjectData[si].chapters[ci];
-  const wasCompleted=chapter.done;
+  const wasCompleted=!!chapter.done;
+
+  // Ignore unchanged checkbox state.
+  if(wasCompleted===checked)return;
 
   chapter.done=checked;
   saveAll();
 
-  // Reward only when a chapter changes from incomplete to complete.
-  if(checked&&!wasCompleted){
+  if(checked){
     addDiamonds(
       5,
       "📚 Chapter completed!",
       "Great work! You earned 5 diamonds for completing "+chapter.name+"."
+    );
+  }else{
+    addDiamonds(
+      -5,
+      "📖 Chapter uncompleted",
+      "5 diamonds have been deducted for uncompleting "+chapter.name+"."
     );
   }
 
